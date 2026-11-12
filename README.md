@@ -1,0 +1,122 @@
+# XXlcoll Bot
+
+Discord-Bot für Gaming-/Deal-Server: **Gratis-Spiele und Rabatte** von Steam, Epic Games, GOG, Humble, Fanatical, Ubisoft, EA, PlayStation, Xbox, Switch u. a., **Honeypot** gegen Spam-Bots und gehackte Accounts, **Automod** und komplettes **Server-Management** (Moderation, Logs, Begrüßung, Rollen, Tickets, Gewinnspiele) – dazu Level-System, Reaktionsrollen, Auto-Antworten, Starboard, YouTube-Benachrichtigungen, geplante Nachrichten, Zähler-Kanäle und Server-Statistiken. Alles lässt sich im **Web-Dashboard im Discord-Stil** einstellen, die Anmeldung läuft über das eigene Discord-Konto.
+
+## Einrichtung (einmalig, ca. 5 Minuten)
+
+1. **Bot anlegen:** <https://discord.com/developers/applications> → *New Application* → Name „XXlcoll Bot“.
+2. **General Information:** die *Application ID* kopieren.
+3. **Bot** (linke Leiste):
+   - *Reset Token* → Token kopieren (nur einmal sichtbar, niemandem zeigen).
+   - Unter *Privileged Gateway Intents* **Server Members Intent** und **Message Content Intent** einschalten → *Save*.
+4. Im Projektordner `start-bot.bat` doppelklicken. Beim ersten Start öffnet sich `.env` im Editor:
+   - `DISCORD_TOKEN=` Token eintragen
+   - `CLIENT_ID=` Application ID eintragen
+   - `GUILD_ID=` (optional) ID deines Haupt-Servers. Die Befehle werden global registriert und gelten auf jedem Server mit dem Bot. `npm run deploy -- --guild` registriert sie zum schnellen Testen nur dort.
+5. **Einladen:** `npm run invite` ausführen und den Link öffnen (oder der Bot zeigt ihn beim Start an).
+6. **Wichtig:** In den Server-Einstellungen → *Rollen* die Rolle **XXlcoll Bot** möglichst weit nach oben ziehen. Der Bot kann nur Mitglieder bestrafen und Rollen vergeben, die **unter** seiner Rolle stehen.
+7. `start-bot.bat` erneut starten. Das Fenster muss offen bleiben, solange der Bot laufen soll (bei Absturz startet er nach 10 s neu).
+
+## Empfohlene Erst-Einrichtung im Discord
+
+```
+/setup log kanal:#mod-log
+/setup nachrichtenlog kanal:#nachrichten-log
+/honeypot erstellen name:chat-regeln-2
+/dealfeed gratis-kanal kanal:#gratis-spiele
+/dealfeed rabatt-kanal kanal:#deals
+/dealfeed jetzt
+/setup willkommen kanal:#willkommen
+/rollenpanel kanal:#rollen titel:Benachrichtigungen rolle1:@Epic-Gratis rolle2:@Steam-Deals
+/dealfeed rolle fuer:Epic Games rolle:@Epic-Gratis
+```
+
+`/hilfe` zeigt alle Befehle, `/setup uebersicht` alle Einstellungen.
+
+## Funktionen
+
+| Bereich | Befehle | Was passiert |
+|---|---|---|
+| **Gratis-Spiele** | `/gratis [plattform]`, `/epic` | Epic (jetzt + nächste Woche), Steam, GOG, Ubisoft, EA, Battle.net, itch.io, PlayStation, Xbox, Switch, Mobile |
+| **Rabatte** | `/deals [shop] [min_rabatt] [max_preis]`, `/steam-angebote`, `/preis spiel` | Top-Deals aus 14 Shops, Steam mit Euro-Preisen, Preisvergleich mit Allzeit-Tiefstpreis |
+| **Deal-Feed** | `/dealfeed …` | Postet neue Gratis-Spiele/Rabatte automatisch (alle 30 Min), mit Rollen-Ping je Plattform, ohne Dubletten |
+| **Honeypot** | `/honeypot erstellen/setzen/aktion/ausnahme/dm/aus/status` | Wer in den Köder-Kanal schreibt, wird automatisch softgebannt (Standard), gebannt, gekickt oder stummgeschaltet; seine Nachrichten werden gelöscht |
+| **Automod** | `/automod …` | Scam-/Phishing-Links (Fake-Discord/Steam, IP-Logger, Nitro-Köder), gleiche Nachricht in ≥3 Kanälen (gehackter Account), Spam-Flut, Massen-Erwähnungen, fremde Einladungen, Wortfilter, Mindest-Kontoalter |
+| **Moderation** | `/ban /softban /unban /kick /timeout /untimeout /warn /verwarnungen /verwarnung-entfernen /clear /purge-user /slowmode /lock /unlock /nick` | mit Rollen-Hierarchie-Prüfung, DM an Betroffene und Log |
+| **Logs** | `/setup log`, `/setup nachrichtenlog` | Moderationsaktionen, Beitritte/Austritte (mit Kontoalter), gelöschte und bearbeitete Nachrichten |
+| **Begrüßung** | `/setup willkommen/abschied/autorolle` | Platzhalter `{user} {name} {server} {count}` |
+| **Rollen** | `/rollenpanel`, `/verifizierung` | Selbst-Rollen per Button, Verifizierungs-Button |
+| **Tickets** | `/ticket panel/kategorie/support-rolle/hinzufuegen/schliessen` | privater Kanal pro Ticket, Verlauf als Datei ins Log |
+| **Gewinnspiele** | `/giveaway start/ende/reroll/liste` | z. B. Spiele-Keys verlosen, Teilnahme per Button |
+| **Level-System** | `/rang [mitglied]`, `/rangliste` | XP pro Nachricht mit Abklingzeit, Level-Up-Nachricht (gleicher Kanal, fester Kanal oder DM), Belohnungsrollen ab Level X |
+| **Tags** | `/tag name [fuer]` | Textbausteine aus dem Dashboard, mit Autovervollständigung |
+| **Nur im Dashboard** | – | Reaktionsrollen (normal / nur eine / nur hinzufügen), Auto-Antworten, Starboard, YouTube-Benachrichtigungen, geplante Nachrichten (einmalig/täglich/wöchentlich), Zähler-Kanäle, automatische Strafen ab X Verwarnungen, Statistiken |
+| **Sonstiges** | `/ankuendigung`, `/sag`, `/userinfo`, `/serverinfo`, `/avatar`, `/ping`, `/hilfe` | |
+
+## Dashboard
+
+Das Web-Dashboard ist im Stil von Discord gebaut: links eine Server-Leiste, daneben die Bereiche, die Einstellungen als Karten. Es läuft automatisch mit, sobald der Bot gestartet ist: <http://localhost:3080>.
+
+**Anmelden**
+
+- **Mit Discord (empfohlen):** Du meldest dich mit deinem Discord-Konto an und siehst alle Server, auf denen du *Server verwalten* darfst.
+  - Bei Servern mit Bot öffnet *Dashboard öffnen* die Einstellungen.
+  - Bei Servern ohne Bot lädt *Bot einladen* ihn direkt dorthin ein. Der Server ist dabei schon vorausgewählt.
+  - Der Bot prüft bei jedem Zugriff noch einmal selbst, ob du auf dem Server das Recht hast.
+- **Mit Besitzer-Schlüssel:** `dashboard-oeffnen.bat` öffnet das Dashboard mit Zugriff auf alle Server des Bots. Der Schlüssel liegt in `data\dashboard.key`. Gib den Link mit `#key=…` nicht weiter.
+
+**Discord-Anmeldung einrichten (einmalig)**
+
+1. Öffne <https://discord.com/developers/applications>, wähle deine App und dann den Bereich **OAuth2**.
+2. Unter **Redirects** *Add Redirect* klicken, `http://localhost:3080/auth/callback` eintragen und speichern.
+3. Unter **Client Secret** auf *Reset Secret* klicken, den Wert kopieren und in die `.env` eintragen: `DISCORD_CLIENT_SECRET=…`. Das Secret ist geheim wie der Token.
+4. Damit andere den Bot einladen dürfen, muss unter **Bot** der Schalter **Public Bot** an sein.
+5. Bot neu starten. Auf der Anmeldeseite erscheint dann *Mit Discord anmelden*.
+
+**Andere Leute über das Internet:** `localhost` funktioniert nur auf diesem PC. Damit Freunde das Dashboard nutzen können, gehören Bot und Dashboard auf einen Rechner, der dauerhaft läuft. Dazu kommt eine HTTPS-Adresse, z. B. per Cloudflare Tunnel oder Reverse-Proxy mit eigener Domain. Diese Adresse trägst du als `DASHBOARD_URL=https://…` in die `.env` und als Redirect `https://…/auth/callback` im Developer Portal ein. Das Dashboard selbst lauscht weiter nur lokal, der Tunnel bzw. Proxy leitet die Anfragen weiter.
+
+**Bereiche**
+
+| Gruppe | Bereiche |
+|---|---|
+| Übersicht | Übersicht, **Statistiken** (Mitgliederverlauf, Nachrichten pro Tag, Beitritte/Austritte, aktivste Zeiten als Heatmap, Top-Kanäle und -Mitglieder, beliebteste Befehle; 7/30/90 Tage, auch als Tabelle), Aktivitätsprotokoll |
+| Schutz | Honeypot, Automod, Moderation (automatische Strafen ab X Verwarnungen, Verwarnungen verwalten) |
+| Community | Begrüßung, Level-System mit Rangliste, Reaktionsrollen, Auto-Antworten & Tags, Starboard |
+| Inhalte | Deal-Feed, YouTube, Nachricht senden, geplante Nachrichten, Gewinnspiele |
+| Server | Logs & Tickets, Zähler-Kanäle |
+
+Änderungen gelten sofort. Ungespeicherte Änderungen zeigt die Leiste unten, gespeichert wird mit *Änderungen speichern* oder Strg+S.
+
+**Gespeicherte Daten:** Statistiken sind nur Zähler pro Tag, Nachrichteninhalte speichert der Bot nicht. Sie werden 120 Tage aufbewahrt und beginnen mit diesem Update.
+
+**Sicherheit**
+
+- Das Dashboard lauscht nur auf `127.0.0.1`.
+- Sitzungen laufen über HttpOnly-Cookies, gespeichert wird nur ein Hash der Sitzung.
+- Änderungen sind gegen CSRF geschützt (eigener Header und Prüfung der Herkunft).
+- Eine Content-Security-Policy (CSP) erlaubt nur die Skripte und Styles der Seite selbst, per Hash.
+- **Neuer Besitzer-Schlüssel:** `data\dashboard.key` löschen und den Bot neu starten.
+
+**Weitere Einstellungen in `.env`**
+
+- `DASHBOARD_PORT` wählt einen anderen Port.
+- `DASHBOARD=aus` schaltet das Dashboard ab.
+- `STATS_TZ` legt die Zeitzone der Statistiken fest (Standard `Europe/Berlin`).
+
+## Datenquellen (alle ohne API-Schlüssel)
+
+- **Epic Games Store** – offizielle Gratis-Spiele-Schnittstelle
+- **Steam Store** – Angebote und Suche mit deutschen Preisen
+- **GamerPower** – Gratis-Aktionen aller Plattformen
+- **CheapShark** – Preise aus ~30 PC-Shops (in USD; im Shop gilt der Euro-Preis)
+
+## Dauerbetrieb
+
+Der Bot läuft nur, solange `start-bot.bat` offen ist. Für 24/7 entweder einen Rechner/Raspberry Pi durchlaufen lassen oder auf einen kleinen Server/VPS legen (Node ≥ 22, `npm install`, `npm run deploy`, dann `npm start`, z. B. mit `pm2`). Daten liegen in `data/db.json` – diese Datei sichern.
+
+## Tests
+
+```
+npm test          # offline: Dauer-Parser, Scam-Erkennung, Speicher, Befehle, Embeds, Dashboard (Prüfung, Sicherheit)
+npm run test:live # online: alle Deal-Quellen + simulierter Feed-Durchlauf
+```
