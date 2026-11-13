@@ -44,6 +44,7 @@ code { font: 14px/1.5 var(--mono); background: var(--accent-soft); color: var(--
 .nav-links { display: flex; gap: 24px; margin-left: auto; font-size: 15px; }
 .nav-links a { text-decoration: none; color: var(--muted); }
 .nav-links a:hover { color: var(--ink); }
+.nav-dash + .btn { margin-left: -18px; }
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font: 600 16px/1 var(--sans); text-decoration: none; border: 1px solid transparent; transition: transform .2s, background-color .2s, box-shadow .2s; }
@@ -52,6 +53,7 @@ code { font: 14px/1.5 var(--mono); background: var(--accent-soft); color: var(--
 .btn-ghost { border-color: var(--line); background: var(--surface); }
 .btn-ghost:hover { transform: translateY(-2px); border-color: var(--ink); }
 .btn-sm { padding: 10px 18px; font-size: 14px; }
+.btn, .brand { white-space: nowrap; }
 .btn svg { width: 18px; height: 18px; }
 
 /* Hero */
@@ -163,7 +165,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: 
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .nav-links { display: none; }
-  .nav .btn { margin-left: auto; }
+  .nav .nav-dash { margin-left: auto; }
+  .nav .wrap { gap: 8px; }
+  .nav .nav-dash + .btn { margin-left: 0; }
+  .nav .btn-sm { padding: 9px 13px; font-size: 13px; }
+  .brand { font-size: 15px; gap: 8px; }
+  .brand svg { width: 28px; height: 28px; }
   .grid, .steps { grid-template-columns: 1fr; }
   .dash { grid-template-columns: 44px 1fr; }
   .dash .menu { display: none; }
@@ -192,9 +199,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: 
     <a class="brand" href="#top" aria-label="XXlcoll Bot – zum Seitenanfang"><svg><use href="#logo"/></svg>XXlcoll Bot</a>
     <nav class="nav-links" aria-label="Abschnitte">
       <a href="#funktionen">Funktionen</a>
-      <a href="#dashboard">Dashboard</a>
       <a href="#start">Loslegen</a>
     </nav>
+    <a class="btn btn-ghost btn-sm nav-dash" href="https://dashboard.xxlcoll.com">Dashboard</a>
     <a class="btn btn-primary btn-sm" data-invite href="#">Bot einladen</a>
   </div>
 </header>
@@ -361,6 +368,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: 
           <li class="reveal"><svg><use href="#check"/></svg><span><b>Doppelt geprüft:</b> Der Bot kontrolliert bei jedem Zugriff selbst, ob du das Recht hast.</span></li>
           <li class="reveal"><svg><use href="#check"/></svg><span><b>Mehr als Befehle:</b> Reaktionsrollen, Auto-Antworten, Zeitpläne und Zähler gibt es nur hier.</span></li>
         </ul>
+        <div class="cta reveal" style="margin-top:34px">
+          <a class="btn btn-primary" href="https://dashboard.xxlcoll.com">Dashboard öffnen</a>
+          <a class="btn btn-ghost" data-invite href="#">Erst den Bot einladen</a>
+        </div>
       </div>
     </div>
   </section>
@@ -387,7 +398,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: 
         <p>Kostenlos einladen, in wenigen Minuten eingerichtet, jederzeit wieder entfernbar.</p>
         <div class="cta">
           <a class="btn btn-primary" data-invite href="#"><svg><use href="#plus"/></svg>Zu Discord hinzufügen</a>
-          <a class="btn btn-ghost" href="#funktionen">Alle Funktionen</a>
+          <a class="btn btn-ghost" href="https://dashboard.xxlcoll.com">Dashboard öffnen</a>
         </div>
       </div>
     </div>
