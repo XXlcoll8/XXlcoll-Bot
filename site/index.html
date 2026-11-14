@@ -4,445 +4,375 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XXlcoll Bot – Gratis-Spiele, Deals und Schutz für deinen Discord-Server</title>
-<meta name="description" content="Discord-Bot für Gaming-Server: Gratis-Spiele und Rabatte aus 14 Shops, Honeypot gegen Spam-Bots, Automod, Moderation, Level-System, Social-Media-Meldungen und ein Web-Dashboard.">
+<meta name="description" content="Discord-Bot für Gaming-Server: Gratis-Spiele und Rabatte aus 14 Shops, Honeypot gegen Spam-Bots, Automod, Moderation, Level-System, Social-Media-Meldungen und ein Web-Dashboard – alles auf Deutsch.">
 <meta property="og:title" content="XXlcoll Bot">
 <meta property="og:description" content="Gratis-Spiele, Deals und Schutz für deinen Discord-Server – alles auf Deutsch.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#fbfaf7">
+<meta name="theme-color" content="#1e1f22" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235865f2'/%3E%3Cpath d='M18 20l12 12-12 12M34 44h12' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<style>
-:root {
-  --bg: #fbfaf7; --surface: #ffffff; --ink: #16181a; --muted: #5d6166; --line: #e6e3dc;
-  --accent: #5865f2; --accent-ink: #3d47c9; --accent-soft: #eef0fe; --ok: #2f9e6b; --warn: #c27c1f;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
-  --radius: 18px; --max: 1320px;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
-img, svg { display: block; }
-a { color: inherit; }
-.wrap { width: min(var(--max), 100% - 32px); margin-inline: auto; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; line-height: 1.08; margin: 0; }
-h1 { font-size: clamp(42px, 7vw, 88px); }
-h2 { font-size: clamp(32px, 4.6vw, 56px); }
-h3 { font-size: 22px; letter-spacing: -0.01em; }
-em { font-style: italic; color: var(--accent-ink); }
-p { margin: 0; }
-.eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-code { font: 14px/1.5 var(--mono); background: var(--accent-soft); color: var(--accent-ink); padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-
-/* Navigation */
-.nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: 1px solid transparent; transition: border-color .3s; }
-.nav.scrolled { border-bottom-color: var(--line); }
-.nav .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; letter-spacing: -.01em; }
-.brand svg { width: 32px; height: 32px; }
-.nav-links { display: flex; gap: 24px; margin-left: auto; font-size: 15px; }
-.nav-links a { text-decoration: none; color: var(--muted); }
-.nav-links a:hover { color: var(--ink); }
-.nav-dash + .btn { margin-left: -18px; }
-
-/* Buttons */
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font: 600 16px/1 var(--sans); text-decoration: none; border: 1px solid transparent; transition: transform .2s, background-color .2s, box-shadow .2s; }
-.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 24px -10px var(--accent); }
-.btn-primary:hover { background: var(--accent-ink); transform: translateY(-2px); }
-.btn-ghost { border-color: var(--line); background: var(--surface); }
-.btn-ghost:hover { transform: translateY(-2px); border-color: var(--ink); }
-.btn-sm { padding: 10px 18px; font-size: 14px; }
-.btn, .brand { white-space: nowrap; }
-.btn svg { width: 18px; height: 18px; }
-
-/* Hero */
-.hero { padding: clamp(48px, 8vw, 110px) 0 clamp(60px, 8vw, 120px); }
-.hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
-.hero p.lead { font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); max-width: 34em; margin: 26px 0 34px; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.facts { display: flex; flex-wrap: wrap; gap: 28px 40px; margin-top: 46px; padding-top: 26px; border-top: 1px solid var(--line); }
-.facts b { display: block; font: 500 30px/1.1 var(--serif); }
-.facts span { font-size: 14px; color: var(--muted); }
-
-/* Nachbildung einer Discord-Nachricht im Hero */
-.chat { background: #313338; color: #dbdee1; border-radius: var(--radius); padding: 22px 22px 26px; box-shadow: 0 40px 80px -40px rgba(22,24,26,.55); font-size: 15px; line-height: 1.45; transform: rotate(-1.2deg); }
-.chat-top { display: flex; align-items: center; gap: 8px; color: #949ba4; font-size: 14px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid #3f4147; }
-.chat-top b { color: #f2f3f5; }
-.msg { display: grid; grid-template-columns: 42px 1fr; gap: 14px; }
-.msg + .msg { margin-top: 18px; }
-.avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
-.avatar svg { width: 22px; height: 22px; }
-.who { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
-.who b { color: #f2f3f5; }
-.tag { background: var(--accent); color: #fff; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; }
-.who small { color: #949ba4; font-size: 12px; }
-.embed { margin-top: 8px; background: #2b2d31; border-left: 4px solid var(--ok); border-radius: 4px; padding: 12px 16px 14px; }
-.embed.deal { border-left-color: var(--warn); }
-.embed .t { color: #00a8fc; font-weight: 600; }
-.embed .row { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 8px; font-size: 14px; }
-.embed .row span b { display: block; color: #f2f3f5; font-size: 13px; }
-.embed .free { color: #23a55a; font-weight: 700; }
-.embed s { color: #949ba4; }
-.pill { display: inline-block; margin-top: 10px; background: #4e5058; color: #fff; padding: 6px 14px; border-radius: 4px; font-size: 14px; font-weight: 500; }
-
-/* Laufband */
-.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 18px 0; background: var(--surface); }
-.marquee-track { display: flex; gap: 48px; width: max-content; animation: run 40s linear infinite; font: 500 22px/1 var(--serif); color: var(--muted); }
-.marquee-track span::after { content: "·"; margin-left: 48px; color: var(--accent); }
-@keyframes run { to { transform: translateX(-50%); } }
-
-/* Abschnitte */
-.section { padding: clamp(80px, 10vw, 160px) 0; }
-.section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 60px; align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
-.section-head p { color: var(--muted); max-width: 32em; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 28px 32px; transition: transform .3s, box-shadow .3s; }
-.card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -32px rgba(22,24,26,.35); }
-.card .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; margin-bottom: 22px; }
-.card .ic svg { width: 22px; height: 22px; stroke: var(--accent-ink); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.card p { color: var(--muted); margin-top: 10px; font-size: 16px; }
-.card .cmds { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
-
-/* Kennzahlen */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: clamp(40px, 5vw, 64px); }
-.stat { border-top: 1px solid var(--ink); padding-top: 18px; }
-.stat b { font: 500 clamp(40px, 5vw, 64px)/1 var(--serif); letter-spacing: -.03em; }
-.stat span { display: block; color: var(--muted); font-size: 15px; margin-top: 8px; }
-.statement { font: 400 clamp(26px, 3.2vw, 42px)/1.25 var(--serif); letter-spacing: -.015em; max-width: 26em; }
-
-/* Ablauf */
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
-.step { position: relative; padding-top: 64px; }
-.step::before { counter-increment: s; content: counter(s); position: absolute; top: 0; left: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; font: 500 18px/1 var(--serif); background: var(--bg); }
-.step::after { content: ""; position: absolute; top: 22px; left: 56px; right: -6px; height: 1px; background: var(--line); }
-.step:last-child::after { display: none; }
-.step p { color: var(--muted); margin-top: 10px; font-size: 16px; }
-
-/* Dashboard-Abschnitt */
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
-.dash { background: #1e1f22; border-radius: var(--radius); padding: 14px; display: grid; grid-template-columns: 56px 150px 1fr; gap: 10px; min-height: 340px; box-shadow: 0 40px 80px -40px rgba(22,24,26,.55); }
-.dash .servers { display: flex; flex-direction: column; gap: 10px; align-items: center; padding-top: 4px; }
-.dash .servers i { width: 42px; height: 42px; border-radius: 50%; background: #313338; }
-.dash .servers i:first-child { background: var(--accent); border-radius: 14px; }
-.dash .menu { background: #2b2d31; border-radius: 10px; padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; }
-.dash .menu i { height: 12px; border-radius: 4px; background: #3f4147; }
-.dash .menu i.on { background: #4e5058; }
-.dash .main { background: #313338; border-radius: 10px; padding: 16px; display: grid; gap: 10px; align-content: start; }
-.dash .set { background: #2b2d31; border-radius: 8px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; color: #dbdee1; font-size: 13px; }
-.dash .sw { width: 34px; height: 20px; border-radius: 999px; background: #23a55a; position: relative; flex: none; }
-.dash .sw::after { content: ""; position: absolute; top: 3px; right: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
-.dash .sw.off { background: #4e5058; }
-.dash .sw.off::after { right: auto; left: 3px; }
-.list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
-.list li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; color: var(--muted); }
-.list li svg { width: 22px; height: 22px; stroke: var(--ok); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-top: 3px; }
-.list li b { color: var(--ink); font-weight: 600; }
-
-/* Abschluss */
-.final { background: var(--ink); color: #f4f2ee; border-radius: calc(var(--radius) * 1.6); padding: clamp(48px, 7vw, 100px) clamp(24px, 6vw, 90px); text-align: center; }
-.final h2 { color: #fff; }
-.final em { color: #aab1ff; }
-.final p { color: #b9bcc0; margin: 20px auto 34px; max-width: 34em; }
-.final .btn-ghost { background: transparent; color: #fff; border-color: #4a4d52; }
-.final .btn-ghost:hover { border-color: #fff; }
-.final .cta { justify-content: center; }
-footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: center; }
-
-/* Einblenden */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
-.reveal.in { opacity: 1; transform: none; }
-.no-js .reveal { opacity: 1; transform: none; }
-
-@media (max-width: 980px) {
-  .hero .wrap, .split, .section-head { grid-template-columns: 1fr; }
-  .grid { grid-template-columns: repeat(2, 1fr); }
-  .stats, .steps { grid-template-columns: repeat(2, 1fr); }
-  .step::after { display: none; }
-  .chat { transform: none; }
-}
-@media (max-width: 640px) {
-  body { font-size: 16px; }
-  .nav-links { display: none; }
-  .nav .nav-dash { margin-left: auto; }
-  .nav .wrap { gap: 8px; }
-  .nav .nav-dash + .btn { margin-left: 0; }
-  .nav .btn-sm { padding: 9px 13px; font-size: 13px; }
-  .brand { font-size: 15px; gap: 8px; }
-  .brand svg { width: 28px; height: 28px; }
-  .grid, .steps { grid-template-columns: 1fr; }
-  .dash { grid-template-columns: 44px 1fr; }
-  .dash .menu { display: none; }
-  .dash .servers i { width: 34px; height: 34px; }
-  .facts { gap: 20px 28px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .marquee-track { animation: none; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .btn, .card { transition: none; }
-}
-</style>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
 </head>
-<body class="no-js">
+<body class="is-loading">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#5865f2"/><path d="M18 20l12 12-12 12M34 44h12" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="mark" viewBox="0 0 24 24"><path d="M6 7l6 5-6 5M13 17h5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="hash" viewBox="0 0 24 24"><path d="M10.9 3.4a1 1 0 0 0-2 .3l.5 3.3H6a1 1 0 1 0 0 2h3.7l.6 4H7a1 1 0 1 0 0 2h3.6l.5 3.3a1 1 0 0 0 2-.3l-.5-3h4l.5 3.3a1 1 0 0 0 2-.3l-.5-3H21a1 1 0 1 0 0-2h-2.7l-.6-4H21a1 1 0 1 0 0-2h-3.6l-.5-3.3a1 1 0 0 0-2 .3l.5 3h-4zM11.7 9h4l.6 4h-4z"/></symbol>
   <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
 </svg>
 
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="XXlcoll Bot – zum Seitenanfang"><svg><use href="#logo"/></svg>XXlcoll Bot</a>
-    <nav class="nav-links" aria-label="Abschnitte">
-      <a href="#funktionen">Funktionen</a>
-      <a href="#start">Loslegen</a>
-    </nav>
-    <a class="btn btn-ghost btn-sm nav-dash" href="https://dashboard.xxlcoll.com">Dashboard</a>
-    <a class="btn btn-primary btn-sm" data-invite href="#">Bot einladen</a>
+<!-- Ladebildschirm -->
+<div class="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <svg class="loader-mark" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="15" pathLength="1"/><path d="M19 21l11 11-11 11M34 43h11" pathLength="1"/></svg>
+    <span class="loader-brand">XXlcoll Bot</span>
+    <span class="loader-bar"><span></span></span>
   </div>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="XXlcoll Bot – nach oben"><svg><use href="#logo"/></svg><span>XXlcoll Bot</span></a>
+  <nav class="nav-links" id="nav-links" aria-label="Hauptnavigation">
+    <a href="#schutz">Schutz</a>
+    <a href="#einblicke">Einblicke</a>
+    <a href="#funktionen">Funktionen</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#start">Loslegen</a>
+    <a class="only-mobile" href="https://dashboard.xxlcoll.com">Dashboard öffnen ↗</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="btn btn-ghost btn-small magnetic" href="https://dashboard.xxlcoll.com">Dashboard</a>
+    <a class="btn btn-primary btn-small magnetic" data-invite href="#start">Bot einladen</a>
+  </div>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow reveal">Discord-Bot für Gaming- und Deal-Server</p>
-        <h1 class="reveal" style="margin-top:18px">Gratis-Spiele finden. <em>Spam-Bots</em> loswerden.</h1>
-        <p class="lead reveal">XXlcoll Bot meldet neue Gratis-Spiele und echte Rabatte aus 14 Shops, fängt gehackte Accounts mit einem Köder-Kanal ab und
-          übernimmt Moderation, Rollen, Tickets und Level – komplett auf Deutsch und im Web-Dashboard einstellbar.</p>
-        <div class="cta reveal">
-          <a class="btn btn-primary" data-invite href="#"><svg><use href="#plus"/></svg>Zu Discord hinzufügen</a>
-          <a class="btn btn-ghost" href="#funktionen">Funktionen ansehen</a>
-        </div>
-        <div class="facts reveal">
-          <div><b>14</b><span>Shops im Deal-Feed</span></div>
-          <div><b>13</b><span>Social-Media-Quellen</span></div>
-          <div><b>30 Min.</b><span>Takt für neue Deals</span></div>
-        </div>
-      </div>
+<nav class="dots" id="dots" aria-label="Abschnitte"></nav>
 
-      <div class="chat reveal" role="img" aria-label="Beispiel: XXlcoll Bot postet ein Gratis-Spiel und einen Rabatt in einen Discord-Kanal">
-        <div class="chat-top"># <b>gratis-spiele</b></div>
-        <div class="msg">
-          <div class="avatar"><svg><use href="#mark"/></svg></div>
-          <div>
-            <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Heute um 17:00</small></div>
-            <div>@Epic-Gratis Neues Gratis-Spiel!</div>
-            <div class="embed">
-              <div class="t">Beispielspiel – Deluxe Edition</div>
-              <div class="row">
-                <span><b>Preis</b><s>29,99 €</s> <span class="free">GRATIS</span></span>
-                <span><b>Shop</b>Epic Games</span>
-                <span><b>Bis</b>Do., 17:00</span>
-              </div>
-              <span class="pill">Jetzt holen</span>
-            </div>
-          </div>
-        </div>
-        <div class="msg">
-          <div class="avatar"><svg><use href="#mark"/></svg></div>
-          <div>
-            <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Heute um 17:30</small></div>
-            <div class="embed deal">
-              <div class="t">−80 % · Beispiel-Strategiespiel</div>
-              <div class="row">
-                <span><b>Preis</b><s>39,99 €</s> 7,99 €</span>
-                <span><b>Shop</b>Steam</span>
-                <span><b>Tiefstpreis</b>ja</span>
-              </div>
-            </div>
-          </div>
-        </div>
+<main>
+
+<!-- HERO -->
+<section class="hero" id="top" aria-label="Einführung">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Discord-Bot für Gaming-Server</p>
+      <h1 class="hero-title"><span class="line"><span>Gratis-Spiele.</span></span><span class="line"><span>Echte Deals.</span></span><span class="line"><span><em>Kein Spam.</em></span></span></h1>
+      <p class="hero-sub">XXlcoll Bot meldet neue Gratis-Spiele und Rabatte aus 14 Shops, fängt gehackte Accounts mit einem Köder-Kanal ab und übernimmt Moderation, Rollen, Tickets und Level – komplett auf Deutsch.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary magnetic" data-invite href="#start"><svg><use href="#plus"/></svg>Zu Discord hinzufügen</a>
+        <a class="btn btn-ghost magnetic" href="https://dashboard.xxlcoll.com">Dashboard öffnen<svg><use href="#arrow"/></svg></a>
       </div>
+      <ul class="hero-facts" aria-label="Eckdaten">
+        <li><b>14</b>Shops</li>
+        <li><b>39</b>Befehle</li>
+        <li><b>24/7</b>online</li>
+      </ul>
     </div>
-  </section>
 
+    <figure class="hero-media tilt" aria-label="Beispiel: XXlcoll Bot postet Gratis-Spiele und Deals in einen Discord-Kanal">
+      <span class="chip"><i></i>Läuft rund um die Uhr</span>
+      <div class="dc">
+        <div class="dc-head"><svg><use href="#hash"/></svg><b>gratis-spiele</b></div>
+        <div class="dc-body">
+          <div class="msg">
+            <div class="av av-bot"><svg><use href="#mark"/></svg></div>
+            <div>
+              <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Heute um 17:00</small></div>
+              <span class="mention">@Epic-Gratis</span> Neues Gratis-Spiel!
+              <div class="embed">
+                <div class="t">Beispielspiel – Deluxe Edition</div>
+                <div class="fields">
+                  <span><b>Preis</b><span class="old">29,99 €</span> <span class="free">GRATIS</span></span>
+                  <span><b>Shop</b>Epic Games</span>
+                  <span><b>Bis</b>Do., 17:00</span>
+                </div>
+                <span class="dbtn">Jetzt holen ↗</span>
+              </div>
+            </div>
+          </div>
+          <div class="msg">
+            <div class="av av-a">M</div>
+            <div>
+              <div class="who"><b class="n-a">Mara</b><small>Heute um 17:02</small></div>
+              Danke, direkt geholt 🎉
+              <div class="reacts"><span class="me">🔥 12</span><span>❤️ 4</span></div>
+            </div>
+          </div>
+          <div class="msg">
+            <div class="av av-bot"><svg><use href="#mark"/></svg></div>
+            <div>
+              <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Heute um 17:30</small></div>
+              <div class="embed e-yellow">
+                <div class="t">−80 % · Beispiel-Strategiespiel</div>
+                <div class="fields">
+                  <span><b>Preis</b><span class="old">39,99 €</span> 7,99 €</span>
+                  <span><b>Shop</b>Steam</span>
+                  <span><b>Allzeit-Tiefstpreis</b>ja</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="typing"><i><span></span></i><span><b>XXlcoll Bot</b> schreibt …</span></div>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro section" id="bot" data-nav="Der Bot">
+  <div class="wrap">
+    <p class="eyebrow reveal">Der Bot</p>
+    <h2 class="statement" data-split>Ein Bot statt fünf – Deals, Schutz und Verwaltung greifen <em>ineinander.</em></h2>
+    <div class="intro-grid">
+      <p class="lead reveal">Gratis-Spiele von Epic, Steam, GOG und Co. landen automatisch im richtigen Kanal, mit Rollen-Ping je Plattform und ohne Dubletten. Wer schnell sein will, fragt einfach <code>/gratis</code> oder vergleicht mit <code>/preis</code>.</p>
+      <p class="reveal">Im Hintergrund hält der Bot den Server sauber: Ein Köder-Kanal entlarvt Spam-Bots, Automod löscht Phishing-Links, und jede Moderation landet nachvollziehbar im Log.</p>
+    </div>
+    <dl class="stats" id="stats">
+      <div class="stat reveal"><dt>Shops im Deal-Feed</dt><dd><span data-count="14">0</span></dd></div>
+      <div class="stat reveal" style="--d:.08s"><dt>Social-Media-Quellen</dt><dd><span data-count="13">0</span></dd></div>
+      <div class="stat reveal" style="--d:.16s"><dt>Slash-Befehle</dt><dd><span data-count="39">0</span></dd></div>
+      <div class="stat reveal" style="--d:.24s"><dt>Takt für neue Deals</dt><dd><span data-count="30">0</span><small>Min.</small></dd></div>
+    </dl>
+  </div>
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>Steam</span><span>Epic Games</span><span>GOG</span><span>Humble</span><span>Fanatical</span><span>Ubisoft</span><span>EA</span><span>PlayStation</span><span>Xbox</span><span>Switch</span><span>itch.io</span><span>Battle.net</span>
-      <span>Steam</span><span>Epic Games</span><span>GOG</span><span>Humble</span><span>Fanatical</span><span>Ubisoft</span><span>EA</span><span>PlayStation</span><span>Xbox</span><span>Switch</span><span>itch.io</span><span>Battle.net</span>
+      <span>Steam</span><i></i><span>Epic Games</span><i></i><span>GOG</span><i></i><span>Humble</span><i></i><span>Fanatical</span><i></i><span>Ubisoft</span><i></i><span>PlayStation</span><i></i><span>Xbox</span><i></i><span>Switch</span><i></i><span>itch.io</span><i></i>
+      <span>Steam</span><i></i><span>Epic Games</span><i></i><span>GOG</span><i></i><span>Humble</span><i></i><span>Fanatical</span><i></i><span>Ubisoft</span><i></i><span>PlayStation</span><i></i><span>Xbox</span><i></i><span>Switch</span><i></i><span>itch.io</span><i></i>
     </div>
   </div>
+</section>
 
-  <section class="section">
-    <div class="wrap">
-      <p class="statement reveal">Ein Bot statt fünf: Deals, Schutz und Server-Verwaltung greifen ineinander – eingerichtet mit ein paar
-        <em>Slash-Befehlen</em> oder per Klick im Dashboard.</p>
-      <div class="stats">
-        <div class="stat reveal"><b data-count="14">14</b><span>Shops mit Rabatten und Allzeit-Tiefstpreis</span></div>
-        <div class="stat reveal"><b data-count="13">13</b><span>Plattformen für Video-, Beitrags- und Live-Meldungen</span></div>
-        <div class="stat reveal"><b data-count="2" data-suffix=" Min.">2 Min.</b><span>bis ein Livestream gemeldet wird</span></div>
-        <div class="stat reveal"><b data-count="3" data-prefix="≥ ">≥ 3</b><span>Kanäle mit gleicher Nachricht = gehackter Account erkannt</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="funktionen" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="reveal">Alles, was ein <em>Gaming-Server</em> braucht</h2>
-        <p class="reveal">Jede Funktion lässt sich einzeln ein- und ausschalten. <code>/hilfe</code> zeigt alle Befehle, <code>/setup uebersicht</code> alle Einstellungen.</p>
-      </div>
-      <div class="grid">
-        <article class="card reveal">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></div>
-          <h3>Gratis-Spiele</h3>
-          <p>Epic (jetzt und nächste Woche), Steam, GOG, Ubisoft, EA, Battle.net, itch.io, Konsolen und Mobile – automatisch gepostet, ohne Dubletten, mit Rollen-Ping je Plattform.</p>
-          <div class="cmds"><code>/gratis</code><code>/epic</code><code>/dealfeed</code></div>
-        </article>
-        <article class="card reveal">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8zM7 7h.01"/></svg></div>
-          <h3>Rabatte &amp; Preisvergleich</h3>
-          <p>Top-Deals aus 14 Shops, Steam-Angebote in Euro und ein Preisvergleich mit Allzeit-Tiefstpreis – filterbar nach Shop, Mindestrabatt und Höchstpreis.</p>
-          <div class="cmds"><code>/deals</code><code>/preis</code></div>
-        </article>
-        <article class="card reveal">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <h3>Honeypot</h3>
-          <p>Ein Köder-Kanal, in den kein Mensch schreibt. Wer es doch tut, ist ein Spam-Bot oder gehackter Account – und wird automatisch entfernt, samt Nachrichten.</p>
-          <div class="cmds"><code>/honeypot</code></div>
-        </article>
-        <article class="card reveal">
-          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
-          <h3>Automod</h3>
-          <p>Scam- und Phishing-Links, Nitro-Köder, Spam-Fluten, Massen-Erwähnungen, fremde Einladungen, Wortfilter und Mindest-Kontoalter.</p>
-          <div class="cmds"><code>/automod</code></div>
-        </article>
-        <article class="card reveal">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M14 4l6 6M4 20l7-7M12.5 5.5l6 6-3 3-6-6zM9.5 8.5l-6 6 2 2 6-6"/></svg></div>
-          <h3>Moderation &amp; Logs</h3>
-          <p>Bann, Softban, Kick, Timeout, Verwarnungen mit automatischen Strafen, Kanal sperren – mit Rollen-Prüfung, Nachricht an Betroffene und lückenlosem Log.</p>
-          <div class="cmds"><code>/ban</code><code>/warn</code><code>/clear</code></div>
-        </article>
-        <article class="card reveal">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16V10M11 16V6M16 16v-4M21 16V8"/></svg></div>
-          <h3>Level &amp; Community</h3>
-          <p>XP pro Nachricht, Rangliste und Belohnungsrollen, Selbst-Rollen per Button, Tickets, Gewinnspiele, Starboard und Auto-Antworten.</p>
-          <div class="cmds"><code>/rang</code><code>/giveaway</code><code>/ticket</code></div>
-        </article>
-        <article class="card reveal">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg></div>
-          <h3>Social Media</h3>
-          <p>Neue Videos, Beiträge und Livestreams von YouTube, Twitch, Kick, TikTok, Instagram, X, Bluesky, Reddit und mehr – je Konto mit eigenem Kanal, Rolle und Text.</p>
-          <div class="cmds"><code>/socials</code></div>
-        </article>
-        <article class="card reveal">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M15 8a3 3 0 1 0-6 0 3 3 0 0 0 6 0zM3 21a7 7 0 0 1 14 0M17 11l2 2 4-4"/></svg></div>
-          <h3>Begrüßung &amp; Rollen</h3>
-          <p>Willkommens- und Abschiedsnachrichten mit Platzhaltern, Auto-Rolle für Neue und ein Verifizierungs-Button gegen Bots.</p>
-          <div class="cmds"><code>/setup willkommen</code><code>/verifizierung</code></div>
-        </article>
-        <article class="card reveal">
-          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3"/></svg></div>
-          <h3>Planen &amp; Zählen</h3>
-          <p>Geplante Nachrichten (einmalig, täglich, wöchentlich), Zähler-Kanäle für Mitglieder und Statistiken über die Aktivität deines Servers.</p>
-          <div class="cmds"><code>/ankuendigung</code></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="dashboard" style="padding-top:0">
-    <div class="wrap split">
-      <div class="dash reveal" role="img" aria-label="Schema des Web-Dashboards: Server-Leiste, Bereiche, Einstellungen als Schalter">
-        <div class="servers"><i></i><i></i><i></i><i></i></div>
-        <div class="menu"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="main">
-          <div class="set">Deal-Feed: Gratis-Spiele<span class="sw"></span></div>
-          <div class="set">Honeypot-Kanal aktiv<span class="sw"></span></div>
-          <div class="set">Fremde Einladungen löschen<span class="sw"></span></div>
-          <div class="set">Level-Up per DM<span class="sw off"></span></div>
-          <div class="set">Starboard ab 5 Sternen<span class="sw"></span></div>
-        </div>
-      </div>
+<!-- VERGLEICH: derselbe Kanal ohne und mit Bot -->
+<section class="section" id="schutz" data-nav="Schutz">
+  <div class="wrap">
+    <div class="section-head">
       <div>
-        <p class="eyebrow reveal">Web-Dashboard</p>
-        <h2 class="reveal" style="margin-top:14px">Einstellen wie in <em>Discord</em> selbst</h2>
-        <p class="reveal" style="color:var(--muted);margin-top:22px">Server-Leiste links, Bereiche daneben, Einstellungen als Karten. Die Anmeldung läuft über dein eigenes Discord-Konto.</p>
-        <ul class="list">
-          <li class="reveal"><svg><use href="#check"/></svg><span><b>Nur deine Server:</b> Du siehst alle Server, auf denen du „Server verwalten“ darfst.</span></li>
-          <li class="reveal"><svg><use href="#check"/></svg><span><b>Doppelt geprüft:</b> Der Bot kontrolliert bei jedem Zugriff selbst, ob du das Recht hast.</span></li>
-          <li class="reveal"><svg><use href="#check"/></svg><span><b>Mehr als Befehle:</b> Reaktionsrollen, Auto-Antworten, Zeitpläne und Zähler gibt es nur hier.</span></li>
-        </ul>
-        <div class="cta reveal" style="margin-top:34px">
-          <a class="btn btn-primary" href="https://dashboard.xxlcoll.com">Dashboard öffnen</a>
-          <a class="btn btn-ghost" data-invite href="#">Erst den Bot einladen</a>
+        <p class="eyebrow reveal">Vorher &amp; nachher</p>
+        <h2 data-split>Derselbe Kanal, nur <em>sauber.</em></h2>
+      </div>
+      <p class="reveal muted">Zieh die Linie: links ein Server ohne Schutz, rechts derselbe Abend mit XXlcoll Bot – Honeypot, Automod und Log arbeiten von selbst.</p>
+    </div>
+    <div class="cmp reveal" id="compare">
+      <div class="dc cmp-a" aria-label="Kanal ohne Bot: Spam und Phishing-Links">
+        <div class="dc-head"><svg><use href="#hash"/></svg><b>allgemein</b><small>ohne Schutz</small></div>
+        <div class="dc-body">
+          <div class="msg"><div class="av av-x">N</div><div><div class="who"><b>nitro-gift</b><small>21:04</small></div><span class="mention">@everyone</span> 3 Monate Nitro gratis! 👉 <span class="link">dlscord-gift.com/claim</span></div></div>
+          <div class="msg"><div class="av av-c">S</div><div><div class="who"><b>Sven</b><small>21:05</small></div>Hey, probier mal mein neues Spiel und gib Feedback 🙏 <span class="link">steamcommunnity.ru/app/48121</span></div></div>
+          <div class="msg"><div class="av av-b">J</div><div><div class="who"><b class="n-b">Jonas</b><small>21:06</small></div>Sven, wurdest du gehackt? Das kam in jedem Kanal …</div></div>
+          <div class="msg"><div class="av av-x">N</div><div><div class="who"><b>nitro-gift</b><small>21:07</small></div><span class="mention">@everyone</span> LETZTE CHANCE 🎁 <span class="link">dlscord-gift.com/claim</span></div></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="start" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="reveal">In vier Schritten <em>startklar</em></h2>
-        <p class="reveal">Danach läuft alles von selbst – neue Deals kommen alle 30 Minuten, Livestreams nach spätestens zwei.</p>
-      </div>
-      <div class="steps">
-        <div class="step reveal"><h3>Einladen</h3><p>„Zu Discord hinzufügen“ klicken, Server wählen, Rechte bestätigen.</p></div>
-        <div class="step reveal"><h3>Rolle nach oben</h3><p>In den Server-Einstellungen die Rolle <b>XXlcoll Bot</b> möglichst weit nach oben ziehen.</p></div>
-        <div class="step reveal"><h3>Kanäle festlegen</h3><p><code>/dealfeed gratis-kanal</code>, <code>/setup log</code> und <code>/honeypot erstellen</code>.</p></div>
-        <div class="step reveal"><h3>Feinschliff</h3><p>Rollen-Pings, Begrüßung und Level im Dashboard einstellen – fertig.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="final reveal">
-        <h2>Bereit für <em>weniger Spam</em> und mehr Gratis-Spiele?</h2>
-        <p>Kostenlos einladen, in wenigen Minuten eingerichtet, jederzeit wieder entfernbar.</p>
-        <div class="cta">
-          <a class="btn btn-primary" data-invite href="#"><svg><use href="#plus"/></svg>Zu Discord hinzufügen</a>
-          <a class="btn btn-ghost" href="https://dashboard.xxlcoll.com">Dashboard öffnen</a>
+      <div class="dc cmp-b" aria-label="Derselbe Kanal mit XXlcoll Bot: Spam wurde automatisch entfernt">
+        <div class="dc-head"><svg><use href="#hash"/></svg><b>allgemein</b><small>mit XXlcoll Bot</small></div>
+        <div class="dc-body">
+          <div class="sys"><span class="ic" style="background:var(--accent-soft)">🛡️</span><span><b>Automod</b> hat eine Nachricht von nitro-gift gelöscht – Phishing-Link <span class="bad">dlscord-gift.com</span>. Timeout 24 h.</span></div>
+          <div class="sys"><span class="ic" style="background:var(--accent-soft)">🍯</span><span><b>Honeypot:</b> Sven hat in #chat-regeln-2 geschrieben → gehackter Account, softgebannt, 14 Nachrichten entfernt.</span></div>
+          <div class="msg"><div class="av av-b">J</div><div><div class="who"><b class="n-b">Jonas</b><small>21:06</small></div>Ist ja ruhig heute 😄 Hat jemand das Epic-Spiel schon?</div></div>
+          <div class="msg"><div class="av av-bot"><svg><use href="#mark"/></svg></div><div><div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>21:07</small></div>Gratis bis Donnerstag – <code>/epic</code> zeigt auch die nächste Woche.</div></div>
         </div>
       </div>
+      <span class="cmp-label cmp-label-a">Ohne Bot</span>
+      <span class="cmp-label cmp-label-b">Mit XXlcoll Bot</span>
+      <input class="cmp-range" type="range" min="3" max="97" value="50" aria-label="Trennlinie zwischen Kanal ohne und mit Bot">
+      <div class="cmp-handle" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></i></div>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- GALERIE: horizontal gepinnt -->
+<section class="rooms" id="einblicke" data-nav="Einblicke">
+  <div class="rooms-sticky">
+    <div class="rooms-head wrap">
+      <p class="eyebrow">Einblicke</p>
+      <h2>Ein Abend auf <em>deinem</em> Server.</h2>
+    </div>
+    <div class="rooms-track" id="rooms-track">
+
+      <article class="room">
+        <div class="room-art"><div class="dc"><div class="dc-body"><div class="msg"><div class="av av-bot"><svg><use href="#mark"/></svg></div><div>
+          <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span></div><span class="mention">@Epic-Gratis</span> Neues Gratis-Spiel!
+          <div class="embed"><div class="t">Beispiel-Abenteuer</div><div class="fields"><span><b>Preis</b><span class="old">19,99 €</span> <span class="free">GRATIS</span></span><span><b>Bis</b>Do., 17:00</span></div><span class="dbtn">Jetzt holen ↗</span></div>
+        </div></div></div></div></div>
+        <div class="room-meta"><h3>Gratis-Spiele</h3><span>/dealfeed</span></div>
+        <p><span class="room-num">01 · </span>Epic, Steam, GOG, Konsolen und Mobile – automatisch gepostet, mit Rollen-Ping je Plattform.</p>
+      </article>
+
+      <article class="room">
+        <div class="room-art"><div class="dc"><div class="dc-body"><div class="msg"><div class="av av-bot"><svg><use href="#mark"/></svg></div><div>
+          <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span></div>
+          <div class="embed e-blurple"><div class="t">Preisvergleich · Beispiel-Shooter</div><div class="d">Steam <b>24,99 €</b> · GOG 27,49 € · Humble 26,99 €</div><div class="fields"><span><b>Allzeit-Tiefstpreis</b>19,99 €</span><span><b>Rabatt</b>−50 %</span></div></div>
+        </div></div></div></div></div>
+        <div class="room-meta"><h3>Preisvergleich</h3><span>/preis</span></div>
+        <p><span class="room-num">02 · </span>Aktueller Preis in vielen Shops und der Allzeit-Tiefstpreis – vor dem Kauf eine Sekunde.</p>
+      </article>
+
+      <article class="room">
+        <div class="room-art"><div class="dc"><div class="dc-body"><div class="msg"><div class="av av-bot"><svg><use href="#mark"/></svg></div><div>
+          <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>#mod-log</small></div>
+          <div class="embed e-red"><div class="t">🍯 Honeypot ausgelöst</div><div class="d">Sven hat in <b>#chat-regeln-2</b> geschrieben.</div><div class="fields"><span><b>Aktion</b>Softban</span><span><b>Gelöscht</b>14 Nachrichten</span></div></div>
+        </div></div></div></div></div>
+        <div class="room-meta"><h3>Honeypot</h3><span>/honeypot</span></div>
+        <p><span class="room-num">03 · </span>Ein Kanal, in den kein Mensch schreibt. Wer es doch tut, ist ein Bot – und fliegt automatisch.</p>
+      </article>
+
+      <article class="room">
+        <div class="room-art"><div class="dc"><div class="dc-body">
+          <div class="sys"><span class="ic" style="background:var(--accent-soft)">🛡️</span><span><b>Automod:</b> Nachricht gelöscht – gleiche Nachricht in 3 Kanälen (gehackter Account).</span></div>
+          <div class="sys"><span class="ic" style="background:var(--accent-soft)">🔗</span><span><b>Automod:</b> fremde Einladung entfernt.</span></div>
+        </div></div></div>
+        <div class="room-meta"><h3>Automod</h3><span>/automod</span></div>
+        <p><span class="room-num">04 · </span>Scam-Links, Nitro-Köder, Spam-Fluten, Massen-Erwähnungen und Wortfilter – einzeln schaltbar.</p>
+      </article>
+
+      <article class="room">
+        <div class="room-art"><div class="dc"><div class="dc-body"><div class="msg"><div class="av av-bot"><svg><use href="#mark"/></svg></div><div>
+          <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span></div>
+          <span class="mention">@Mara</span> ist jetzt <b>Level 12</b> 🎉
+          <div class="embed e-blurple"><div class="d">2.840 / 3.900 XP · Rang 3 auf dem Server</div><div class="xp"><span></span></div><div class="d">Belohnung: Rolle <b>Stammgast</b></div></div>
+        </div></div></div></div></div>
+        <div class="room-meta"><h3>Level-System</h3><span>/rang</span></div>
+        <p><span class="room-num">05 · </span>XP pro Nachricht mit Abklingzeit, Rangliste und Belohnungsrollen ab einem bestimmten Level.</p>
+      </article>
+
+      <article class="room">
+        <div class="room-art"><div class="dc"><div class="dc-body"><div class="msg"><div class="av av-bot"><svg><use href="#mark"/></svg></div><div>
+          <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span></div>
+          <span class="mention">@Stream-Ping</span> Beispielkanal ist live!
+          <div class="embed e-twitch"><div class="t">Ranked bis zum Morgengrauen</div><div class="fields"><span><b>Spiel</b>Beispiel-Shooter</span><span><b>Plattform</b>Twitch</span></div><span class="dbtn" style="background:var(--twitch)">Zuschauen ↗</span></div>
+        </div></div></div></div></div>
+        <div class="room-meta"><h3>Live-Meldungen</h3><span>/socials</span></div>
+        <p><span class="room-num">06 · </span>Videos, Beiträge und Livestreams von YouTube, Twitch, Kick, TikTok, Bluesky und mehr.</p>
+      </article>
+
+      <article class="room">
+        <div class="room-art"><div class="dc"><div class="dc-body"><div class="msg"><div class="av av-bot"><svg><use href="#mark"/></svg></div><div>
+          <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span></div>
+          <div class="embed e-yellow"><div class="t">🎁 Gewinnspiel: 3 Spiele-Keys</div><div class="d">Endet in 2 Tagen · 3 Gewinner</div><span class="dbtn blue">🎉 Teilnehmen · 37</span></div>
+        </div></div></div></div></div>
+        <div class="room-meta"><h3>Gewinnspiele</h3><span>/giveaway</span></div>
+        <p><span class="room-num">07 · </span>Keys verlosen per Knopfdruck – Teilnahme per Button, Gewinner werden automatisch gezogen.</p>
+      </article>
+
+      <article class="room">
+        <div class="room-art"><div class="dc"><div class="dc-body"><div class="msg"><div class="av av-bot"><svg><use href="#mark"/></svg></div><div>
+          <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span></div>
+          <div class="embed e-blurple"><div class="t">Support</div><div class="d">Frage, Meldung oder Bewerbung? Öffne ein Ticket – nur du und das Team sehen es.</div><span class="dbtn green">📩 Ticket öffnen</span></div>
+        </div></div></div></div></div>
+        <div class="room-meta"><h3>Tickets</h3><span>/ticket</span></div>
+        <p><span class="room-num">08 · </span>Privater Kanal pro Ticket, der Verlauf landet beim Schließen als Datei im Log.</p>
+      </article>
+
+    </div>
+    <div class="rooms-progress" aria-hidden="true"><span id="rooms-bar"></span></div>
+  </div>
+</section>
+
+<!-- EIGENSCHAFTEN -->
+<section class="section" id="funktionen" data-nav="Funktionen">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow reveal">Funktionen</p>
+        <h2 data-split>Gebaut für <em>Gaming-Server.</em></h2>
+      </div>
+      <p class="reveal muted"><code>/hilfe</code> zeigt alle Befehle, <code>/setup uebersicht</code> alle Einstellungen.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature reveal"><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><h3>Deal-Feed ohne Dubletten</h3><p>Gratis-Spiele und Rabatte getrennt in eigene Kanäle, jedes Angebot genau einmal – gerade gratis Spiele nie doppelt als Rabatt.</p><div class="cmds"><code>/gratis</code><code>/deals</code></div></div>
+      <div class="feature reveal" style="--d:.1s"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><h3>Schutz ab Minute eins</h3><p>Honeypot, Automod und Mindest-Kontoalter halten Spam-Bots und gehackte Accounts draußen.</p><div class="cmds"><code>/honeypot</code><code>/automod</code></div></div>
+      <div class="feature reveal" style="--d:.2s"><svg viewBox="0 0 24 24"><path d="M14 4l6 6M4 20l7-7M12.5 5.5l6 6-3 3-6-6zM9.5 8.5l-6 6 2 2 6-6"/></svg><h3>Moderation mit Log</h3><p>Bann, Timeout, Verwarnungen mit automatischen Strafen – Rollen-Hierarchie geprüft, Betroffene informiert.</p><div class="cmds"><code>/ban</code><code>/warn</code></div></div>
+      <div class="feature reveal"><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg><h3>13 Social-Media-Quellen</h3><p>Pro Konto eigener Kanal, eigene Rolle, eigener Text. Bei Stream-Ende wird die Meldung angepasst.</p><div class="cmds"><code>/socials</code></div></div>
+      <div class="feature reveal" style="--d:.1s"><svg viewBox="0 0 24 24"><path d="M15 8a3 3 0 1 0-6 0 3 3 0 0 0 6 0zM3 21a7 7 0 0 1 14 0M17 11l2 2 4-4"/></svg><h3>Community, die bleibt</h3><p>Begrüßung, Selbst-Rollen, Reaktionsrollen, Starboard, Auto-Antworten und geplante Nachrichten.</p><div class="cmds"><code>/rollenpanel</code><code>/tag</code></div></div>
+      <div class="feature reveal" style="--d:.2s"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h12"/></svg><h3>Komplett auf Deutsch</h3><p>Befehle, Antworten, Dashboard und Anleitung – ohne Übersetzungslücken, mit deutschen Preisen in Euro.</p><div class="cmds"><code>/hilfe</code></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="section dash-sec" id="dashboard" data-nav="Dashboard">
+  <div class="wrap dash-grid">
+    <div class="dash reveal tilt" role="img" aria-label="Ansicht des Web-Dashboards: Server-Leiste, Bereiche, Einstellungen als Schalter">
+      <div class="dash-rail"><i class="on">X</i><hr><i>G</i><i>R</i><i>+</i></div>
+      <div class="dash-side">
+        <b>Gaming Lounge</b>
+        <small>Schutz</small><span class="on">Honeypot</span><span>Automod</span><span>Moderation</span>
+        <small>Deals</small><span>Deal-Feed</span><span>Preisalarm</span>
+        <small>Community</small><span>Level</span><span>Social Media</span>
+      </div>
+      <div class="dash-main">
+        <h4>Honeypot</h4>
+        <div class="set"><span>Köder-Kanal aktiv<small>#chat-regeln-2</small></span><i class="sw"></i></div>
+        <div class="set"><span>Aktion bei Auslösung<small>Softban + 24 h Nachrichten löschen</small></span><i class="sw"></i></div>
+        <div class="set"><span>Hinweis per DM<small>Betroffene erfahren den Grund</small></span><i class="sw off"></i></div>
+        <div class="savebar"><span>Ungespeicherte Änderungen</span><span class="dbtn green">Speichern</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow reveal">Web-Dashboard</p>
+      <h2 data-split>Einstellen wie in <em>Discord.</em></h2>
+      <p class="lead reveal">Server-Leiste links, Bereiche daneben, Einstellungen als Karten – angemeldet wird mit dem eigenen Discord-Konto.</p>
+      <ul class="checks">
+        <li class="reveal"><svg><use href="#check"/></svg><span><b>Nur deine Server:</b> Du siehst alle Server, auf denen du „Server verwalten“ darfst.</span></li>
+        <li class="reveal" style="--d:.08s"><svg><use href="#check"/></svg><span><b>Doppelt geprüft:</b> Der Bot kontrolliert bei jedem Zugriff selbst, ob du das Recht hast.</span></li>
+        <li class="reveal" style="--d:.16s"><svg><use href="#check"/></svg><span><b>Mehr als Befehle:</b> Reaktionsrollen, Auto-Antworten, Zeitpläne und Zähler gibt es nur hier.</span></li>
+      </ul>
+      <div class="dash-cta reveal">
+        <a class="btn btn-primary magnetic" href="https://dashboard.xxlcoll.com">Dashboard öffnen<svg><use href="#arrow"/></svg></a>
+        <a class="btn btn-ghost magnetic" data-invite href="#start">Erst den Bot einladen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABLAUF -->
+<section class="section" id="start" data-nav="Loslegen">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow reveal">So geht es los</p>
+        <h2 data-split>In vier Schritten <em>startklar.</em></h2>
+      </div>
+      <p class="reveal muted">Danach läuft alles von selbst – neue Deals alle 30 Minuten, Livestreams nach spätestens zwei.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li class="step reveal"><span class="step-num">01</span><h3>Einladen</h3><p>„Zu Discord hinzufügen“ klicken, Server wählen, Rechte bestätigen.</p></li>
+      <li class="step reveal" style="--d:.12s"><span class="step-num">02</span><h3>Rolle nach oben</h3><p>In den Server-Einstellungen die Rolle <b>XXlcoll Bot</b> möglichst weit nach oben ziehen.</p></li>
+      <li class="step reveal" style="--d:.24s"><span class="step-num">03</span><h3>Kanäle festlegen</h3><p><code>/dealfeed gratis-kanal</code>, <code>/setup log</code> und <code>/honeypot erstellen</code>.</p></li>
+      <li class="step reveal" style="--d:.36s"><span class="step-num">04</span><h3>Feinschliff</h3><p>Rollen-Pings, Begrüßung und Level im Dashboard einstellen – fertig.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ABSCHLUSS -->
+<section class="section final" aria-label="Bot einladen">
+  <div class="wrap">
+    <div class="final-card reveal">
+      <h2 data-split>Bereit für weniger Spam und mehr <em>Gratis-Spiele?</em></h2>
+      <p>Kostenlos einladen, in wenigen Minuten eingerichtet, jederzeit wieder entfernbar.</p>
+      <div class="final-cta">
+        <a class="btn btn-primary magnetic" data-invite href="#start"><svg><use href="#plus"/></svg>Zu Discord hinzufügen</a>
+        <a class="btn btn-ghost magnetic" href="https://dashboard.xxlcoll.com">Dashboard öffnen<svg><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer>
-  <div class="wrap">
-    <a class="brand" href="#top"><svg><use href="#logo"/></svg>XXlcoll Bot</a>
-    <span>Nicht mit Discord Inc. verbunden. Spielnamen und Preise in den Beispielen sind fiktiv.</span>
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <a class="brand" href="#top"><svg><use href="#logo"/></svg><span>XXlcoll Bot</span></a>
+    <span class="muted">Nicht mit Discord Inc. verbunden · Spielnamen, Preise und Personen in den Beispielen sind fiktiv.</span>
+    <nav class="footer-links" aria-label="Weitere Links"><a href="https://dashboard.xxlcoll.com">Dashboard</a><a data-invite href="#start">Bot einladen</a></nav>
   </div>
 </footer>
 
-<script>
-(() => {
-  document.body.classList.remove('no-js');
-
-  // Einladungslink (Application-ID und Rechte wie in src/invite.js)
-  const INVITE = 'https://discord.com/oauth2/authorize?client_id=1570358812039192576&permissions=1374792707318&scope=bot+applications.commands';
-  document.querySelectorAll('[data-invite]').forEach(a => { a.href = INVITE; a.target = '_blank'; a.rel = 'noopener'; });
-
-  // Rand unter der Navigation, sobald gescrollt wurde
-  const nav = document.getElementById('nav');
-  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const els = document.querySelectorAll('.reveal');
-  if (reduced || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
-
-  // Hochzählen der Kennzahlen
-  const count = el => {
-    const end = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1100;
-    const step = t => { const k = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3))); el.textContent = pre + v + suf; if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  };
-  const io = new IntersectionObserver(entries => entries.forEach(en => {
-    if (!en.isIntersecting) return;
-    en.target.classList.add('in');
-    en.target.querySelectorAll('[data-count]').forEach(count);
-    io.unobserve(en.target);
-  }), { rootMargin: '0px 0px -8% 0px' });
-  els.forEach(e => io.observe(e));
-})();
-</script>
 </body>
 </html>
