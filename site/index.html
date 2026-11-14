@@ -11,12 +11,12 @@
 <meta name="theme-color" content="#1e1f22" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235865f2'/%3E%3Cpath d='M18 20l12 12-12 12M34 44h12' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=a11f09705a">
+<link rel="stylesheet" href="styles.css?v=f6d48fa287">
 <script src="app.js?v=ff4b9819b2" defer></script>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" class="defs" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#5865f2"/><path d="M18 20l12 12-12 12M34 44h12" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="mark" viewBox="0 0 24 24"><path d="M6 7l6 5-6 5M13 17h5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="hash" viewBox="0 0 24 24"><path d="M10.9 3.4a1 1 0 0 0-2 .3l.5 3.3H6a1 1 0 1 0 0 2h3.7l.6 4H7a1 1 0 1 0 0 2h3.6l.5 3.3a1 1 0 0 0 2-.3l-.5-3h4l.5 3.3a1 1 0 0 0 2-.3l-.5-3H21a1 1 0 1 0 0-2h-2.7l-.6-4H21a1 1 0 1 0 0-2h-3.6l-.5-3.3a1 1 0 0 0-2 .3l.5 3h-4zM11.7 9h4l.6 4h-4z"/></symbol>
@@ -289,12 +289,12 @@
       <p><code>/hilfe</code> zeigt alle Befehle. Jede Funktion lässt sich einzeln ein- und ausschalten.</p>
     </div>
     <div class="more">
-      <div><span class="ic" style="background:#da373c"><svg viewBox="0 0 24 24"><path d="M14 4l6 6M4 20l7-7M12.5 5.5l6 6-3 3-6-6zM9.5 8.5l-6 6 2 2 6-6"/></svg></span><h3>Moderation</h3><p>Bann, Softban, Kick, Timeout und Verwarnungen mit automatischen Strafen – Rollen-Hierarchie geprüft.</p></div>
-      <div><span class="ic" style="background:#248046"><svg viewBox="0 0 24 24"><path d="M15 8a3 3 0 1 0-6 0 3 3 0 0 0 6 0zM3 21a7 7 0 0 1 14 0M17 11l2 2 4-4"/></svg></span><h3>Begrüßung &amp; Rollen</h3><p>Willkommensnachrichten, Auto-Rolle, Selbst-Rollen per Button und Verifizierung.</p></div>
-      <div><span class="ic" style="background:#c27c0e"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.3 6.6 19.2l1.3-6-4.5-4 6-.6z"/></svg></span><h3>Reaktionsrollen &amp; Starboard</h3><p>Rollen per Reaktion, beliebte Nachrichten landen im Starboard.</p></div>
-      <div><span class="ic" style="background:#5865f2"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span><h3>Auto-Antworten &amp; Tags</h3><p>Feste Antworten auf Stichwörter und Textbausteine per <code>/tag</code>.</p></div>
-      <div><span class="ic" style="background:#c03782"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><h3>Geplante Nachrichten</h3><p>Einmalig, täglich oder wöchentlich – dazu Zähler-Kanäle für Mitglieder.</p></div>
-      <div><span class="ic" style="background:#2a78d6"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V7M16 16v-3M21 16V9"/></svg></span><h3>Statistiken</h3><p>Aktivität deines Servers als Tageswerte, ohne Nachrichteninhalte zu speichern.</p></div>
+      <div><span class="ic ic-red"><svg viewBox="0 0 24 24"><path d="M14 4l6 6M4 20l7-7M12.5 5.5l6 6-3 3-6-6zM9.5 8.5l-6 6 2 2 6-6"/></svg></span><h3>Moderation</h3><p>Bann, Softban, Kick, Timeout und Verwarnungen mit automatischen Strafen – Rollen-Hierarchie geprüft.</p></div>
+      <div><span class="ic ic-green"><svg viewBox="0 0 24 24"><path d="M15 8a3 3 0 1 0-6 0 3 3 0 0 0 6 0zM3 21a7 7 0 0 1 14 0M17 11l2 2 4-4"/></svg></span><h3>Begrüßung &amp; Rollen</h3><p>Willkommensnachrichten, Auto-Rolle, Selbst-Rollen per Button und Verifizierung.</p></div>
+      <div><span class="ic ic-amber"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.3 6.6 19.2l1.3-6-4.5-4 6-.6z"/></svg></span><h3>Reaktionsrollen &amp; Starboard</h3><p>Rollen per Reaktion, beliebte Nachrichten landen im Starboard.</p></div>
+      <div><span class="ic ic-blurple"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span><h3>Auto-Antworten &amp; Tags</h3><p>Feste Antworten auf Stichwörter und Textbausteine per <code>/tag</code>.</p></div>
+      <div><span class="ic ic-pink"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><h3>Geplante Nachrichten</h3><p>Einmalig, täglich oder wöchentlich – dazu Zähler-Kanäle für Mitglieder.</p></div>
+      <div><span class="ic ic-blue"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V7M16 16v-3M21 16V9"/></svg></span><h3>Statistiken</h3><p>Aktivität deines Servers als Tageswerte, ohne Nachrichteninhalte zu speichern.</p></div>
     </div>
   </div>
 </section>
