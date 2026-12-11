@@ -1,0 +1,40 @@
+{
+  "wishlist": {
+    "cmd": {
+      "notFound": "I couldn't find this game on Steam.",
+      "currently": " Currently: **{price}**{discount}.",
+      "whenSale": "as soon as it's on sale",
+      "whenTarget": "as soon as it costs {price} or less",
+      "verbSaved": "saved",
+      "verbUpdated": "updated",
+      "added": "**{title}** {verb} – I'll send you a DM {when} or when it's free somewhere.{price}",
+      "dmNote": "-# For this to work, DMs from server members or from me must be allowed. Prices are checked every 3 hours.",
+      "notOnList": "That game isn't on your wishlist.",
+      "removed": "**{title}** removed.",
+      "cleared": "Your wishlist has been deleted – I no longer store anything about you.",
+      "alreadyEmpty": "Your wishlist is already empty.",
+      "empty": "Your wishlist is empty. Get started with `/wishlist add`.",
+      "priceUnknown": "price unknown",
+      "free": "free",
+      "anyDiscount": "on any discount",
+      "goal": "target {price}",
+      "title": "🔔 Your wishlist",
+      "footer": "{count} / {max} games · Steam prices ({country})",
+      "dmBlockedTitle": "⚠️ Direct messages blocked",
+      "dmBlockedText": "My last notification didn't arrive. Allow direct messages and add a game again, then I'll try again."
+    },
+    "errors": {
+      "full": "The wishlists are full right now – please try again later.",
+      "pickFromList": "Game not found – please pick one from the list.",
+      "max": "At most {max} games on the wishlist.",
+      "alreadyFree": "**{title}** is already free to play."
+    },
+    "alert": {
+      "title": "🔔 Wishlist: price alert",
+      "description": "These games from your wishlist are now cheaper (or free):",
+      "freeAt": "**Free** at {where} → [Get it now]({url})",
+      "goal": " · target {price}",
+      "footer": "Unsubscribe: /wishlist remove or /wishlist clear"
+    }
+  }
+}

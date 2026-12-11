@@ -1,18 +1,25 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XXlcoll Bot – Gratis-Spiele, Deals und Schutz für deinen Discord-Server</title>
-<meta name="description" content="Discord-Bot für Gaming-Server: Gratis-Spiele und Rabatte aus 14 Shops, Honeypot gegen Spam-Bots, Automod, Moderation, Level-System, Social-Media-Meldungen und ein Web-Dashboard – alles auf Deutsch.">
+<title>XXlcoll Bot – Free games, deals and protection for your Discord server</title>
+<meta name="description" content="Discord bot for gaming servers: free games and discounts from 14 stores, a honeypot against spam bots, automod, moderation, levels, social media alerts and a web dashboard – in English and German.">
+<link rel="canonical" href="https://xxlcoll-bot.xxlcoll.com/">
+<link rel="alternate" hreflang="en" href="https://xxlcoll-bot.xxlcoll.com/">
+<link rel="alternate" hreflang="de" href="https://xxlcoll-bot.xxlcoll.com/de/">
+<link rel="alternate" hreflang="x-default" href="https://xxlcoll-bot.xxlcoll.com/">
 <meta property="og:title" content="XXlcoll Bot">
-<meta property="og:description" content="Gratis-Spiele, Deals und Schutz für deinen Discord-Server – alles auf Deutsch.">
+<meta property="og:description" content="Free games, deals and protection for your Discord server – in English and German.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://xxlcoll-bot.xxlcoll.com/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
 <meta name="theme-color" content="#1e1f22" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235865f2'/%3E%3Cpath d='M18 20l12 12-12 12M34 44h12' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=f6d48fa287">
-<script src="app.js?v=ff4b9819b2" defer></script>
+<link rel="stylesheet" href="styles.css?v=686560d2a4">
+<script src="app.js?v=4486594e46" defer></script>
 </head>
 <body>
 
@@ -27,20 +34,24 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="XXlcoll Bot – nach oben"><svg width="20" height="20"><use href="#logo"/></svg><span>XXlcoll Bot</span></a>
-    <nav class="nav-links" id="nav-links" aria-label="Hauptnavigation">
+    <a class="brand" href="#top" aria-label="XXlcoll Bot – back to top"><svg width="20" height="20"><use href="#logo"/></svg><span>XXlcoll Bot</span></a>
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
       <a href="#deals">Deals</a>
-      <a href="#schutz">Schutz</a>
+      <a href="#protection">Protection</a>
       <a href="#community">Community</a>
       <a href="#dashboard">Dashboard</a>
-      <a href="#start">Loslegen</a>
-      <a class="only-mobile" href="https://dashboard.xxlcoll.com">Dashboard öffnen</a>
+      <a href="#start">Get started</a>
+      <a class="only-mobile" href="https://dashboard.xxlcoll.com">Open dashboard</a>
+    </nav>
+    <nav class="lang" aria-label="Language">
+      <a href="/" hreflang="en" lang="en" aria-current="page">EN</a>
+      <a href="/de/" hreflang="de" lang="de">DE</a>
     </nav>
     <div class="nav-actions">
       <a class="btn btn-ghost btn-small" href="https://dashboard.xxlcoll.com">Dashboard</a>
-      <a class="btn btn-primary btn-small" data-invite href="#start">Bot einladen</a>
+      <a class="btn btn-primary btn-small" data-invite href="#start">Invite bot</a>
     </div>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
   </div>
 </header>
 
@@ -49,121 +60,121 @@
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <h1>Gratis-Spiele, Deals und <span class="hl">null Spam</span> für deinen Server.</h1>
-    <p class="lead">XXlcoll Bot meldet neue Gratis-Spiele und Rabatte aus 14 Shops, wirft Spam-Bots und gehackte Accounts raus und kümmert sich um Moderation, Rollen, Tickets und Level. Komplett auf Deutsch.</p>
+    <h1>Free games, deals and <span class="hl">zero spam</span> for your server.</h1>
+    <p class="lead">XXlcoll Bot posts new free games and discounts from 14 stores, kicks out spam bots and hacked accounts, and takes care of moderation, roles, tickets and levels. In English and German.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" data-invite href="#start"><svg width="20" height="20"><use href="#plus"/></svg>Zu Discord hinzufügen</a>
-      <a class="btn btn-ghost" href="https://dashboard.xxlcoll.com">Dashboard öffnen</a>
+      <a class="btn btn-primary" data-invite href="#start"><svg width="20" height="20"><use href="#plus"/></svg>Add to Discord</a>
+      <a class="btn btn-ghost" href="https://dashboard.xxlcoll.com">Open dashboard</a>
     </div>
 
-    <div class="hero-window" aria-label="Beispiel: XXlcoll Bot postet Gratis-Spiele und Deals in einen Discord-Kanal">
+    <div class="hero-window" aria-label="Example: XXlcoll Bot posts free games and deals in a Discord channel">
       <div class="app">
         <div class="app-rail" aria-hidden="true"><i class="on">GL</i><hr><i>R</i><i>CS</i><i>M</i><i class="g">+</i></div>
         <div class="app-side" aria-hidden="true">
           <div class="srv">Gaming Lounge</div>
           <div class="ch">
             <small>Info</small>
-            <span><svg width="20" height="20"><use href="#hash"/></svg>willkommen</span>
-            <span><svg width="20" height="20"><use href="#hash"/></svg>regeln</span>
+            <span><svg width="20" height="20"><use href="#hash"/></svg>welcome</span>
+            <span><svg width="20" height="20"><use href="#hash"/></svg>rules</span>
             <small>Deals</small>
-            <span class="on"><svg width="20" height="20"><use href="#hash"/></svg>gratis-spiele</span>
+            <span class="on"><svg width="20" height="20"><use href="#hash"/></svg>free-games</span>
             <span class="unread"><svg width="20" height="20"><use href="#hash"/></svg>deals</span>
             <small>Community</small>
-            <span><svg width="20" height="20"><use href="#hash"/></svg>allgemein</span>
+            <span><svg width="20" height="20"><use href="#hash"/></svg>general</span>
             <span><svg width="20" height="20"><use href="#hash"/></svg>clips</span>
-            <span><svg width="20" height="20"><use href="#voice"/></svg>Zocken 1</span>
+            <span><svg width="20" height="20"><use href="#voice"/></svg>Gaming 1</span>
           </div>
         </div>
         <div class="app-main">
-          <div class="dc-head"><svg width="20" height="20"><use href="#hash"/></svg><b>gratis-spiele</b><small>Deal-Feed · alle 30 Min.</small></div>
+          <div class="dc-head"><svg width="20" height="20"><use href="#hash"/></svg><b>free-games</b><small>Deal feed · every 30 min</small></div>
           <div class="dc dc-body">
             <div class="msg">
               <div class="av av-bot"><svg width="20" height="20"><use href="#mark"/></svg></div>
               <div>
-                <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Heute um 17:00</small></div>
-                <span class="mention">@Epic-Gratis</span> Neues Gratis-Spiel!
+                <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Today at 5:00 PM</small></div>
+                <span class="mention">@Epic-Free</span> New free game!
                 <div class="embed">
-                  <div class="t">Beispielspiel – Deluxe Edition</div>
+                  <div class="t">Example Game – Deluxe Edition</div>
                   <div class="fields">
-                    <span><b>Preis</b><span class="old">29,99 €</span> <span class="free">GRATIS</span></span>
-                    <span><b>Shop</b>Epic Games</span>
-                    <span><b>Bis</b>Do., 17:00</span>
+                    <span><b>Price</b><span class="old">€29.99</span> <span class="free">FREE</span></span>
+                    <span><b>Store</b>Epic Games</span>
+                    <span><b>Until</b>Thu, 5:00 PM</span>
                   </div>
-                  <span class="dbtn">Jetzt holen ↗</span>
+                  <span class="dbtn">Get it now ↗</span>
                 </div>
               </div>
             </div>
             <div class="msg">
               <div class="av av-a">M</div>
               <div>
-                <div class="who"><b class="n-a">Mara</b><small>Heute um 17:02</small></div>
-                Danke, direkt geholt 🎉
+                <div class="who"><b class="n-a">Mara</b><small>Today at 5:02 PM</small></div>
+                Thanks, grabbed it right away 🎉
                 <div class="reacts"><span class="me">🔥 12</span><span>❤️ 4</span></div>
               </div>
             </div>
             <div class="msg">
               <div class="av av-bot"><svg width="20" height="20"><use href="#mark"/></svg></div>
               <div>
-                <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Heute um 17:30</small></div>
+                <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Today at 5:30 PM</small></div>
                 <div class="embed e-yellow">
-                  <div class="t">−80 % · Beispiel-Strategiespiel</div>
+                  <div class="t">−80% · Example Strategy Game</div>
                   <div class="fields">
-                    <span><b>Preis</b><span class="old">39,99 €</span> 7,99 €</span>
-                    <span><b>Shop</b>Steam</span>
-                    <span><b>Allzeit-Tiefstpreis</b>ja</span>
+                    <span><b>Price</b><span class="old">€39.99</span> €7.99</span>
+                    <span><b>Store</b>Steam</span>
+                    <span><b>All-time low</b>yes</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="composer">Nachricht an #gratis-spiele</div>
+          <div class="composer">Message #free-games</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ZAHLEN -->
+<!-- NUMBERS -->
 <section class="band">
   <div class="wrap stats">
-    <div class="stat"><b>14</b><span>Shops im Deal-Feed</span></div>
-    <div class="stat"><b>39</b><span>Slash-Befehle</span></div>
-    <div class="stat"><b>13</b><span>Social-Media-Quellen</span></div>
-    <div class="stat"><b>24/7</b><span>online auf eigenem Server</span></div>
+    <div class="stat"><b>14</b><span>stores in the deal feed</span></div>
+    <div class="stat"><b>39</b><span>slash commands</span></div>
+    <div class="stat"><b>13</b><span>social media sources</span></div>
+    <div class="stat"><b>24/7</b><span>online on our own server</span></div>
   </div>
 </section>
 
-<!-- FUNKTIONEN -->
+<!-- FEATURES -->
 <section class="section" id="deals">
   <div class="wrap">
 
     <div class="row">
       <div class="row-text">
         <span class="badge b-green">Deals</span>
-        <h2>Kein Gratis-Spiel mehr verpassen</h2>
-        <p class="lead">Neue Gratis-Spiele und echte Rabatte landen automatisch in deinen Kanälen – getrennt, ohne Dubletten und mit Ping nur für die, die es interessiert.</p>
+        <h2>Never miss a free game again</h2>
+        <p class="lead">New free games and real discounts land in your channels automatically – sorted, without duplicates, and pinging only the people who care.</p>
         <ul class="ticks">
-          <li><svg width="20" height="20"><use href="#check"/></svg><span>Epic (jetzt und nächste Woche), Steam, GOG, Ubisoft, EA, Konsolen, Mobile</span></li>
-          <li><svg width="20" height="20"><use href="#check"/></svg><span>Rabatte aus 14 Shops, Steam-Preise in Euro</span></li>
-          <li><svg width="20" height="20"><use href="#check"/></svg><span>Preisvergleich mit Allzeit-Tiefstpreis</span></li>
+          <li><svg width="20" height="20"><use href="#check"/></svg><span>Epic (this week and next), Steam, GOG, Ubisoft, EA, consoles, mobile</span></li>
+          <li><svg width="20" height="20"><use href="#check"/></svg><span>Discounts from 14 stores, Steam prices in euros</span></li>
+          <li><svg width="20" height="20"><use href="#check"/></svg><span>Price comparison including the all-time low</span></li>
         </ul>
-        <div class="cmds"><code>/gratis</code><code>/epic</code><code>/deals</code><code>/preis</code></div>
+        <div class="cmds"><code>/free</code><code>/epic</code><code>/deals</code><code>/price</code></div>
       </div>
       <div class="shot dc">
         <div class="dc-head"><svg width="20" height="20"><use href="#hash"/></svg><b>deals</b></div>
         <div class="dc-body">
           <div class="msg"><div class="av av-bot"><svg width="20" height="20"><use href="#mark"/></svg></div><div>
-            <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Heute um 18:00</small></div>
-            <span class="mention">@Steam-Deals</span> 3 neue Angebote
-            <div class="embed e-yellow"><div class="t">−75 % · Beispiel-Rennspiel</div><div class="fields"><span><b>Preis</b><span class="old">59,99 €</span> 14,99 €</span><span><b>Shop</b>Steam</span><span><b>Bis</b>So., 19:00</span></div></div>
+            <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Today at 6:00 PM</small></div>
+            <span class="mention">@Steam-Deals</span> 3 new deals
+            <div class="embed e-yellow"><div class="t">−75% · Example Racing Game</div><div class="fields"><span><b>Price</b><span class="old">€59.99</span> €14.99</span><span><b>Store</b>Steam</span><span><b>Until</b>Sun, 7:00 PM</span></div></div>
           </div></div>
           <div class="msg"><div class="av av-b">J</div><div>
-            <div class="who"><b class="n-b">Jonas</b><small>Heute um 18:04</small></div>
-            <code>/preis spiel:Beispiel-Shooter</code>
+            <div class="who"><b class="n-b">Jonas</b><small>Today at 6:04 PM</small></div>
+            <code>/price game:Example Shooter</code>
           </div></div>
           <div class="msg"><div class="av av-bot"><svg width="20" height="20"><use href="#mark"/></svg></div><div>
-            <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Heute um 18:04</small></div>
-            <div class="embed e-blurple"><div class="t">Preisvergleich · Beispiel-Shooter</div><div class="d">Steam <b>24,99 €</b> · GOG 27,49 € · Humble 26,99 €</div><div class="fields"><span><b>Allzeit-Tiefstpreis</b>19,99 €</span><span><b>Rabatt</b>−50 %</span></div></div>
+            <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Today at 6:04 PM</small></div>
+            <div class="embed e-blurple"><div class="t">Price check · Example Shooter</div><div class="d">Steam <b>€24.99</b> · GOG €27.49 · Humble €26.99</div><div class="fields"><span><b>All-time low</b>€19.99</span><span><b>Discount</b>−50%</span></div></div>
           </div></div>
         </div>
       </div>
@@ -172,44 +183,44 @@
   </div>
 </section>
 
-<!-- SCHUTZ -->
-<section class="section band" id="schutz">
+<!-- PROTECTION -->
+<section class="section band" id="protection">
   <div class="wrap">
     <div class="row flip">
       <div class="row-text">
-        <span class="badge b-red">Schutz</span>
-        <h2>Spam-Bots fliegen, bevor jemand klickt</h2>
-        <p class="lead">Ein Köder-Kanal, in den kein Mensch schreibt: Wer es doch tut, ist ein Bot oder gehackter Account – und wird sofort entfernt, samt Nachrichten.</p>
+        <span class="badge b-red">Protection</span>
+        <h2>Spam bots are gone before anyone clicks</h2>
+        <p class="lead">A bait channel no human ever posts in: whoever does is a bot or a hacked account – and gets removed on the spot, messages and all.</p>
         <ul class="ticks">
-          <li><svg width="20" height="20"><use href="#check"/></svg><span>Honeypot mit Softban, Bann, Kick oder Timeout</span></li>
-          <li><svg width="20" height="20"><use href="#check"/></svg><span>Automod gegen Phishing, Nitro-Köder, Spam-Fluten und fremde Einladungen</span></li>
-          <li><svg width="20" height="20"><use href="#check"/></svg><span>Gleiche Nachricht in 3 Kanälen = gehackter Account erkannt</span></li>
+          <li><svg width="20" height="20"><use href="#check"/></svg><span>Honeypot with softban, ban, kick or timeout</span></li>
+          <li><svg width="20" height="20"><use href="#check"/></svg><span>Automod against phishing, fake Nitro, spam floods and outside invites</span></li>
+          <li><svg width="20" height="20"><use href="#check"/></svg><span>Same message in 3 channels = hacked account detected</span></li>
         </ul>
         <div class="cmds"><code>/honeypot</code><code>/automod</code><code>/setup log</code></div>
       </div>
       <div>
         <div class="cmp" id="compare">
-          <div class="dc cmp-a" aria-label="Kanal ohne Bot: Spam und Phishing-Links">
-            <div class="dc-head"><svg width="20" height="20"><use href="#hash"/></svg><b>allgemein</b></div>
+          <div class="dc cmp-a" aria-label="Channel without the bot: spam and phishing links">
+            <div class="dc-head"><svg width="20" height="20"><use href="#hash"/></svg><b>general</b></div>
             <div class="dc-body">
-              <div class="msg"><div class="av av-x">N</div><div><div class="who"><b>nitro-gift</b><small>21:04</small></div><span class="mention">@everyone</span> Nitro gratis 👉 <span class="link">dlscord-gift.com</span></div></div>
-              <div class="msg"><div class="av av-c">S</div><div><div class="who"><b>Sven</b><small>21:05</small></div>Teste mein Spiel 🙏 <span class="link">steamcommunnity.ru</span></div></div>
-              <div class="msg"><div class="av av-b">J</div><div><div class="who"><b class="n-b">Jonas</b><small>21:06</small></div>Sven, wurdest du gehackt??</div></div>
-              <div class="msg"><div class="av av-x">N</div><div><div class="who"><b>nitro-gift</b><small>21:07</small></div><span class="mention">@everyone</span> LETZTE CHANCE 🎁</div></div>
+              <div class="msg"><div class="av av-x">N</div><div><div class="who"><b>nitro-gift</b><small>9:04 PM</small></div><span class="mention">@everyone</span> Free Nitro 👉 <span class="link">dlscord-gift.com</span></div></div>
+              <div class="msg"><div class="av av-c">S</div><div><div class="who"><b>Sven</b><small>9:05 PM</small></div>Try out my game 🙏 <span class="link">steamcommunnity.ru</span></div></div>
+              <div class="msg"><div class="av av-b">J</div><div><div class="who"><b class="n-b">Jonas</b><small>9:06 PM</small></div>Sven, did you get hacked??</div></div>
+              <div class="msg"><div class="av av-x">N</div><div><div class="who"><b>nitro-gift</b><small>9:07 PM</small></div><span class="mention">@everyone</span> LAST CHANCE 🎁</div></div>
             </div>
           </div>
-          <div class="dc cmp-b" aria-label="Derselbe Kanal mit XXlcoll Bot: Spam wurde automatisch entfernt">
-            <div class="dc-head"><svg width="20" height="20"><use href="#hash"/></svg><b>allgemein</b></div>
+          <div class="dc cmp-b" aria-label="The same channel with XXlcoll Bot: spam was removed automatically">
+            <div class="dc-head"><svg width="20" height="20"><use href="#hash"/></svg><b>general</b></div>
             <div class="dc-body">
-              <div class="msg"><div class="av av-bot"><svg width="20" height="20"><use href="#mark"/></svg></div><div><div class="who"><b>Automod</b><span class="tag">APP</span><small>21:04</small></div>🛡️ Phishing-Link gelöscht, Timeout 24 h.</div></div>
-              <div class="msg"><div class="av av-bot"><svg width="20" height="20"><use href="#mark"/></svg></div><div><div class="who"><b>Honeypot</b><span class="tag">APP</span><small>21:05</small></div>🍯 Gehackter Account entfernt.</div></div>
-              <div class="msg"><div class="av av-b">J</div><div><div class="who"><b class="n-b">Jonas</b><small>21:06</small></div>Ist ja ruhig heute 😄</div></div>
-              <div class="msg"><div class="av av-bot"><svg width="20" height="20"><use href="#mark"/></svg></div><div><div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>21:07</small></div>Neues Gratis-Spiel in <span class="mention">#gratis-spiele</span></div></div>
+              <div class="msg"><div class="av av-bot"><svg width="20" height="20"><use href="#mark"/></svg></div><div><div class="who"><b>Automod</b><span class="tag">APP</span><small>9:04 PM</small></div>🛡️ Phishing link deleted, 24 h timeout.</div></div>
+              <div class="msg"><div class="av av-bot"><svg width="20" height="20"><use href="#mark"/></svg></div><div><div class="who"><b>Honeypot</b><span class="tag">APP</span><small>9:05 PM</small></div>🍯 Hacked account removed.</div></div>
+              <div class="msg"><div class="av av-b">J</div><div><div class="who"><b class="n-b">Jonas</b><small>9:06 PM</small></div>Pretty quiet today 😄</div></div>
+              <div class="msg"><div class="av av-bot"><svg width="20" height="20"><use href="#mark"/></svg></div><div><div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>9:07 PM</small></div>New free game in <span class="mention">#free-games</span></div></div>
             </div>
           </div>
-          <span class="cmp-label cmp-label-a">Ohne Bot</span>
-          <span class="cmp-label cmp-label-b">Mit XXlcoll Bot</span>
-          <input class="cmp-range" type="range" min="3" max="97" value="50" aria-label="Trennlinie zwischen Kanal ohne und mit Bot">
+          <span class="cmp-label cmp-label-a">Without the bot</span>
+          <span class="cmp-label cmp-label-b">With XXlcoll Bot</span>
+          <input class="cmp-range" type="range" min="3" max="97" value="50" aria-label="Divider between the channel without and with the bot">
           <div class="cmp-handle" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></i></div>
         </div>
       </div>
@@ -224,26 +235,26 @@
     <div class="row">
       <div class="row-text">
         <span class="badge b-blurple">Community</span>
-        <h2>Ein Server, auf dem man bleibt</h2>
-        <p class="lead">Level, Gewinnspiele und Tickets halten die Leute aktiv – ohne dass du jeden Abend selbst moderieren musst.</p>
+        <h2>A server people stick around on</h2>
+        <p class="lead">Levels, giveaways and tickets keep people active – without you having to moderate every single evening.</p>
         <ul class="ticks">
-          <li><svg width="20" height="20"><use href="#check"/></svg><span>XP pro Nachricht, Rangliste und Belohnungsrollen</span></li>
-          <li><svg width="20" height="20"><use href="#check"/></svg><span>Gewinnspiele mit Teilnahme per Button</span></li>
-          <li><svg width="20" height="20"><use href="#check"/></svg><span>Tickets als privater Kanal, Verlauf im Log</span></li>
+          <li><svg width="20" height="20"><use href="#check"/></svg><span>XP per message, leaderboard and reward roles</span></li>
+          <li><svg width="20" height="20"><use href="#check"/></svg><span>Giveaways with one-click entry</span></li>
+          <li><svg width="20" height="20"><use href="#check"/></svg><span>Tickets as private channels, history in the log</span></li>
         </ul>
-        <div class="cmds"><code>/rang</code><code>/giveaway</code><code>/ticket</code></div>
+        <div class="cmds"><code>/rank</code><code>/giveaway</code><code>/ticket</code></div>
       </div>
       <div class="shot dc">
-        <div class="dc-head"><svg width="20" height="20"><use href="#hash"/></svg><b>allgemein</b></div>
+        <div class="dc-head"><svg width="20" height="20"><use href="#hash"/></svg><b>general</b></div>
         <div class="dc-body">
           <div class="msg"><div class="av av-bot"><svg width="20" height="20"><use href="#mark"/></svg></div><div>
-            <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Heute um 20:12</small></div>
-            <span class="mention">@Mara</span> ist jetzt <b>Level 12</b> 🎉
-            <div class="embed e-blurple"><div class="d">2.840 / 3.900 XP · Rang 3 auf dem Server</div><div class="xp"><span></span></div><div class="d">Neue Rolle: <b>Stammgast</b></div></div>
+            <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Today at 8:12 PM</small></div>
+            <span class="mention">@Mara</span> just reached <b>level 12</b> 🎉
+            <div class="embed e-blurple"><div class="d">2,840 / 3,900 XP · Rank 3 on the server</div><div class="xp"><span></span></div><div class="d">New role: <b>Regular</b></div></div>
           </div></div>
           <div class="msg"><div class="av av-bot"><svg width="20" height="20"><use href="#mark"/></svg></div><div>
-            <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Heute um 20:30</small></div>
-            <div class="embed e-yellow"><div class="t">Gewinnspiel: 3 Spiele-Keys</div><div class="d">Endet in 2 Tagen · 3 Gewinner</div><span class="dbtn blue">🎉 Teilnehmen · 37</span></div>
+            <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Today at 8:30 PM</small></div>
+            <div class="embed e-yellow"><div class="t">Giveaway: 3 game keys</div><div class="d">Ends in 2 days · 3 winners</div><span class="dbtn blue">🎉 Enter · 37</span></div>
           </div></div>
         </div>
       </div>
@@ -251,28 +262,28 @@
 
     <div class="row flip">
       <div class="row-text">
-        <span class="badge b-pink">Social Media</span>
-        <h2>Live-Meldungen für deine Creator</h2>
-        <p class="lead">Neue Videos, Beiträge und Livestreams werden automatisch angekündigt – pro Konto mit eigenem Kanal, eigener Rolle und eigenem Text.</p>
+        <span class="badge b-pink">Social media</span>
+        <h2>Live alerts for your creators</h2>
+        <p class="lead">New videos, posts and livestreams are announced automatically – each account with its own channel, role and message.</p>
         <ul class="ticks">
-          <li><svg width="20" height="20"><use href="#check"/></svg><span>YouTube, Twitch, Kick, TikTok, Instagram, X, Bluesky, Reddit und mehr</span></li>
-          <li><svg width="20" height="20"><use href="#check"/></svg><span>Livestreams nach spätestens 2 Minuten gemeldet</span></li>
-          <li><svg width="20" height="20"><use href="#check"/></svg><span>Bei Stream-Ende wird die Meldung angepasst</span></li>
+          <li><svg width="20" height="20"><use href="#check"/></svg><span>YouTube, Twitch, Kick, TikTok, Instagram, X, Bluesky, Reddit and more</span></li>
+          <li><svg width="20" height="20"><use href="#check"/></svg><span>Livestreams announced within 2 minutes</span></li>
+          <li><svg width="20" height="20"><use href="#check"/></svg><span>The alert updates when the stream ends</span></li>
         </ul>
-        <div class="cmds"><code>/socials hinzufuegen</code><code>/socials test</code></div>
+        <div class="cmds"><code>/socials add</code><code>/socials test</code></div>
       </div>
       <div class="shot dc">
         <div class="dc-head"><svg width="20" height="20"><use href="#hash"/></svg><b>streams</b></div>
         <div class="dc-body">
           <div class="msg"><div class="av av-bot"><svg width="20" height="20"><use href="#mark"/></svg></div><div>
-            <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Heute um 19:58</small></div>
-            <span class="mention">@Stream-Ping</span> Beispielkanal ist live!
-            <div class="embed e-twitch"><div class="t">Ranked bis zum Morgengrauen</div><div class="fields"><span><b>Spiel</b>Beispiel-Shooter</span><span><b>Plattform</b>Twitch</span></div><span class="dbtn twitch">Zuschauen ↗</span></div>
+            <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Today at 7:58 PM</small></div>
+            <span class="mention">@Stream-Ping</span> Example Channel is live!
+            <div class="embed e-twitch"><div class="t">Ranked until sunrise</div><div class="fields"><span><b>Game</b>Example Shooter</span><span><b>Platform</b>Twitch</span></div><span class="dbtn twitch">Watch ↗</span></div>
           </div></div>
           <div class="msg"><div class="av av-bot"><svg width="20" height="20"><use href="#mark"/></svg></div><div>
-            <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Heute um 16:00</small></div>
-            Neues Video von <b>Beispielkanal</b>
-            <div class="embed e-yt"><div class="t">10 Tipps, die ich früher gebraucht hätte</div><div class="thumb">Vorschaubild</div></div>
+            <div class="who"><b>XXlcoll Bot</b><span class="tag">APP</span><small>Today at 4:00 PM</small></div>
+            New video from <b>Example Channel</b>
+            <div class="embed e-yt"><div class="t">10 tips I wish I had known sooner</div><div class="thumb">Thumbnail</div></div>
           </div></div>
         </div>
       </div>
@@ -281,20 +292,20 @@
   </div>
 </section>
 
-<!-- WEITERE FUNKTIONEN -->
+<!-- MORE FEATURES -->
 <section class="section band">
   <div class="wrap">
     <div class="head">
-      <h2>Und noch einiges mehr</h2>
-      <p><code>/hilfe</code> zeigt alle Befehle. Jede Funktion lässt sich einzeln ein- und ausschalten.</p>
+      <h2>And plenty more</h2>
+      <p><code>/help</code> lists every command. Each feature can be switched on and off on its own.</p>
     </div>
     <div class="more">
-      <div><span class="ic ic-red"><svg viewBox="0 0 24 24"><path d="M14 4l6 6M4 20l7-7M12.5 5.5l6 6-3 3-6-6zM9.5 8.5l-6 6 2 2 6-6"/></svg></span><h3>Moderation</h3><p>Bann, Softban, Kick, Timeout und Verwarnungen mit automatischen Strafen – Rollen-Hierarchie geprüft.</p></div>
-      <div><span class="ic ic-green"><svg viewBox="0 0 24 24"><path d="M15 8a3 3 0 1 0-6 0 3 3 0 0 0 6 0zM3 21a7 7 0 0 1 14 0M17 11l2 2 4-4"/></svg></span><h3>Begrüßung &amp; Rollen</h3><p>Willkommensnachrichten, Auto-Rolle, Selbst-Rollen per Button und Verifizierung.</p></div>
-      <div><span class="ic ic-amber"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.3 6.6 19.2l1.3-6-4.5-4 6-.6z"/></svg></span><h3>Reaktionsrollen &amp; Starboard</h3><p>Rollen per Reaktion, beliebte Nachrichten landen im Starboard.</p></div>
-      <div><span class="ic ic-blurple"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span><h3>Auto-Antworten &amp; Tags</h3><p>Feste Antworten auf Stichwörter und Textbausteine per <code>/tag</code>.</p></div>
-      <div><span class="ic ic-pink"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><h3>Geplante Nachrichten</h3><p>Einmalig, täglich oder wöchentlich – dazu Zähler-Kanäle für Mitglieder.</p></div>
-      <div><span class="ic ic-blue"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V7M16 16v-3M21 16V9"/></svg></span><h3>Statistiken</h3><p>Aktivität deines Servers als Tageswerte, ohne Nachrichteninhalte zu speichern.</p></div>
+      <div><span class="ic ic-red"><svg viewBox="0 0 24 24"><path d="M14 4l6 6M4 20l7-7M12.5 5.5l6 6-3 3-6-6zM9.5 8.5l-6 6 2 2 6-6"/></svg></span><h3>Moderation</h3><p>Ban, softban, kick, timeout and warnings with automatic penalties – role hierarchy checked.</p></div>
+      <div><span class="ic ic-green"><svg viewBox="0 0 24 24"><path d="M15 8a3 3 0 1 0-6 0 3 3 0 0 0 6 0zM3 21a7 7 0 0 1 14 0M17 11l2 2 4-4"/></svg></span><h3>Welcome &amp; roles</h3><p>Welcome messages, auto role, self-assignable roles via buttons, and verification.</p></div>
+      <div><span class="ic ic-amber"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.3 6.6 19.2l1.3-6-4.5-4 6-.6z"/></svg></span><h3>Reaction roles &amp; starboard</h3><p>Roles by reaction, and popular messages end up on the starboard.</p></div>
+      <div><span class="ic ic-blurple"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span><h3>Auto-responses &amp; tags</h3><p>Fixed replies to keywords, plus text snippets via <code>/tag</code>.</p></div>
+      <div><span class="ic ic-pink"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><h3>Scheduled messages</h3><p>One-off, daily or weekly – plus counter channels for your member count.</p></div>
+      <div><span class="ic ic-blue"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V7M16 16v-3M21 16V9"/></svg></span><h3>Statistics</h3><p>Your server's activity as daily figures, without storing any message content.</p></div>
     </div>
   </div>
 </section>
@@ -302,66 +313,67 @@
 <!-- DASHBOARD -->
 <section class="section" id="dashboard">
   <div class="wrap dash-grid">
-    <div class="dash" role="img" aria-label="Ansicht des Web-Dashboards: Server-Leiste, Bereiche, Einstellungen als Schalter">
+    <div class="dash" role="img" aria-label="Web dashboard view: server list, sections, settings as toggles">
       <div class="app-rail"><i class="on">GL</i><hr><i>R</i><i>CS</i><i class="g">+</i></div>
       <div class="app-side">
         <div class="srv">Gaming Lounge</div>
         <div class="ch">
-          <small>Schutz</small><span class="on">Honeypot</span><span>Automod</span><span>Moderation</span>
-          <small>Deals</small><span>Deal-Feed</span>
-          <small>Community</small><span>Level</span><span>Social Media</span>
+          <small>Protection</small><span class="on">Honeypot</span><span>Automod</span><span>Moderation</span>
+          <small>Deals</small><span>Deal feed</span>
+          <small>Community</small><span>Levels</span><span>Social media</span>
         </div>
       </div>
       <div class="dash-main">
         <h4>Honeypot</h4>
-        <div class="set"><span>Köder-Kanal aktiv<small>#chat-regeln-2</small></span><i class="sw"></i></div>
-        <div class="set"><span>Aktion bei Auslösung<small>Softban + 24 h Nachrichten löschen</small></span><i class="sw"></i></div>
-        <div class="set"><span>Hinweis per DM<small>Betroffene erfahren den Grund</small></span><i class="sw off"></i></div>
-        <div class="savebar"><span>Ungespeicherte Änderungen</span><span class="dbtn green">Speichern</span></div>
+        <div class="set"><span>Bait channel active<small>#chat-rules-2</small></span><i class="sw"></i></div>
+        <div class="set"><span>Action when triggered<small>Softban + delete 24 h of messages</small></span><i class="sw"></i></div>
+        <div class="set"><span>Notify by DM<small>Affected users are told why</small></span><i class="sw off"></i></div>
+        <div class="savebar"><span>Unsaved changes</span><span class="dbtn green">Save</span></div>
       </div>
     </div>
     <div>
-      <span class="badge b-blurple">Web-Dashboard</span>
-      <h2>Einstellen wie in Discord</h2>
-      <p class="lead">Server links, Bereiche daneben, Einstellungen als Schalter. Angemeldet wird mit dem eigenen Discord-Konto – du siehst nur Server, die du verwalten darfst.</p>
+      <span class="badge b-blurple">Web dashboard</span>
+      <h2>Set up just like Discord</h2>
+      <p class="lead">Servers on the left, sections next to them, settings as toggles. You sign in with your own Discord account and only see servers you're allowed to manage.</p>
       <ul class="ticks">
-        <li><svg width="20" height="20"><use href="#check"/></svg><span>Der Bot prüft bei jedem Zugriff selbst, ob du das Recht hast</span></li>
-        <li><svg width="20" height="20"><use href="#check"/></svg><span>Reaktionsrollen, Auto-Antworten und Zeitpläne gibt es nur hier</span></li>
+        <li><svg width="20" height="20"><use href="#check"/></svg><span>The bot checks your permissions itself on every request</span></li>
+        <li><svg width="20" height="20"><use href="#check"/></svg><span>Reaction roles, auto-responses and schedules are dashboard-only</span></li>
+        <li><svg width="20" height="20"><use href="#check"/></svg><span>Speaks English and German: server language via <code>/language</code>, private replies in each member's Discord language, dashboard with a language switch</span></li>
       </ul>
       <div class="dash-cta">
-        <a class="btn btn-primary" href="https://dashboard.xxlcoll.com">Dashboard öffnen</a>
-        <a class="btn btn-ghost" data-invite href="#start">Erst den Bot einladen</a>
+        <a class="btn btn-primary" href="https://dashboard.xxlcoll.com">Open dashboard</a>
+        <a class="btn btn-ghost" data-invite href="#start">Invite the bot first</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- LOSLEGEN -->
+<!-- GET STARTED -->
 <section class="section band" id="start">
   <div class="wrap">
     <div class="head">
-      <h2>In vier Schritten startklar</h2>
-      <p>Danach läuft alles von selbst – neue Deals alle 30 Minuten, Livestreams nach spätestens zwei.</p>
+      <h2>Up and running in four steps</h2>
+      <p>After that it all runs on its own – new deals every 30 minutes, livestreams within two.</p>
     </div>
     <ol class="steps">
-      <li><h3>Einladen</h3><p>„Zu Discord hinzufügen“ klicken, Server wählen, Rechte bestätigen.</p></li>
-      <li><h3>Rolle nach oben</h3><p>In den Server-Einstellungen die Rolle <b>XXlcoll Bot</b> möglichst weit nach oben ziehen.</p></li>
-      <li><h3>Kanäle festlegen</h3><p><code>/dealfeed gratis-kanal</code>, <code>/setup log</code> und <code>/honeypot erstellen</code>.</p></li>
-      <li><h3>Feinschliff</h3><p>Rollen-Pings, Begrüßung und Level im Dashboard einstellen.</p></li>
+      <li><h3>Invite</h3><p>Click “Add to Discord”, pick your server, confirm the permissions.</p></li>
+      <li><h3>Move the role up</h3><p>In your server settings, drag the <b>XXlcoll Bot</b> role as high as you can.</p></li>
+      <li><h3>Pick channels</h3><p><code>/dealfeed free-channel</code>, <code>/setup log</code> and <code>/honeypot create</code>.</p></li>
+      <li><h3>Fine-tune</h3><p>Set up role pings, welcome messages and levels in the dashboard.</p></li>
     </ol>
   </div>
 </section>
 
-<!-- ABSCHLUSS -->
+<!-- CLOSING -->
 <section class="cta">
   <div class="wrap">
     <div>
-      <h2>Hol dir den Bot auf deinen Server</h2>
-      <p>Kostenlos, in wenigen Minuten eingerichtet, jederzeit wieder entfernbar.</p>
+      <h2>Get the bot on your server</h2>
+      <p>Free, set up in minutes, removable at any time.</p>
     </div>
     <div class="hero-cta">
-      <a class="btn btn-white" data-invite href="#start"><svg width="20" height="20"><use href="#plus"/></svg>Zu Discord hinzufügen</a>
-      <a class="btn btn-dark" href="https://dashboard.xxlcoll.com">Dashboard öffnen</a>
+      <a class="btn btn-white" data-invite href="#start"><svg width="20" height="20"><use href="#plus"/></svg>Add to Discord</a>
+      <a class="btn btn-dark" href="https://dashboard.xxlcoll.com">Open dashboard</a>
     </div>
   </div>
 </section>
@@ -373,18 +385,24 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="#top"><svg width="20" height="20"><use href="#logo"/></svg><span>XXlcoll Bot</span></a>
-        <p>Discord-Bot für Gaming-Server: Deals, Schutz und Community – auf Deutsch.</p>
+        <p>Discord bot for gaming servers: deals, protection and community – in English and German.</p>
       </div>
       <div>
         <h4>Bot</h4>
-        <ul><li><a data-invite href="#start">Einladen</a></li><li><a href="https://dashboard.xxlcoll.com">Dashboard</a></li><li><a href="#start">Einrichtung</a></li></ul>
+        <ul><li><a data-invite href="#start">Invite</a></li><li><a href="https://dashboard.xxlcoll.com">Dashboard</a></li><li><a href="#start">Setup</a></li></ul>
       </div>
       <div>
-        <h4>Funktionen</h4>
-        <ul><li><a href="#deals">Deals</a></li><li><a href="#schutz">Schutz</a></li><li><a href="#community">Community</a></li></ul>
+        <h4>Features</h4>
+        <ul><li><a href="#deals">Deals</a></li><li><a href="#protection">Protection</a></li><li><a href="#community">Community</a></li></ul>
       </div>
     </div>
-    <div class="footer-bottom">Nicht mit Discord Inc. verbunden. Namen und Preise in den Beispielen sind ausgedacht.</div>
+    <div class="footer-bottom">
+      <span>Not affiliated with Discord Inc. Names and prices in the examples are made up.</span>
+      <nav class="lang" aria-label="Language">
+        <a href="/" hreflang="en" lang="en" aria-current="page">English</a>
+        <a href="/de/" hreflang="de" lang="de">Deutsch</a>
+      </nav>
+    </div>
   </div>
 </footer>
 

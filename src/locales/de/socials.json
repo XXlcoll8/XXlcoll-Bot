@@ -1,0 +1,193 @@
+{
+  "socials": {
+    "actions": {
+      "youtube": "hat ein neues Video hochgeladen",
+      "twitch": "ist jetzt live auf Twitch",
+      "kick": "ist jetzt live auf Kick",
+      "tiktok": "hat ein neues TikTok gepostet",
+      "instagram": "hat einen neuen Beitrag auf Instagram",
+      "x": "hat auf X gepostet",
+      "threads": "hat auf Threads gepostet",
+      "bluesky": "hat auf Bluesky gepostet",
+      "mastodon": "hat auf Mastodon gepostet",
+      "reddit": "hat einen neuen Beitrag",
+      "steam": "hat neue Spiel-News",
+      "github": "hat eine neue Version veröffentlicht",
+      "rss": "hat einen neuen Beitrag veröffentlicht"
+    },
+    "labels": {
+      "steam": "Steam-News",
+      "rss": "RSS-Feed"
+    },
+    "placeholders": {
+      "youtube": "Kanal-Link, @Handle oder Kanal-ID (UC…)",
+      "twitch": "Twitch-Name oder Kanal-Link",
+      "kick": "Kick-Name oder Kanal-Link",
+      "tiktok": "@name oder Feed-Adresse",
+      "instagram": "Name oder Feed-Adresse",
+      "x": "@name oder Feed-Adresse",
+      "threads": "@name oder Feed-Adresse",
+      "bluesky": "name.bsky.social oder Profil-Link",
+      "mastodon": "@name@instanz.social",
+      "reddit": "r/subreddit oder u/nutzer",
+      "steam": "Store-Link oder App-ID (z. B. 730)",
+      "github": "besitzer/projekt oder Link",
+      "rss": "Feed-Adresse (https://…)"
+    },
+    "hints": {
+      "twitchApi": "Offizielle Twitch-API aktiv.",
+      "twitchPage": "Läuft ohne Schlüssel über die öffentliche Kanalseite. Mit TWITCH_CLIENT_ID/SECRET in der .env genauer (Startzeit, Zuschauer).",
+      "reddit": "Reddit begrenzt Abrufe stark. Meldet ein Eintrag „HTTP 429“, klappt es meist beim nächsten Durchlauf.",
+      "rss": "Jeder RSS- oder Atom-Feed: Blogs, News-Seiten, Podcasts, Twitch-/TikTok-Feeds von RSS-Diensten …",
+      "bridgeRsshub": "Über dein RSSHub (RSSHUB_URL). Manche Routen brauchen dort eigene Zugangsdaten.",
+      "bridgeNone": "Kein offener Feed: Feed-Adresse eines RSS-Dienstes einfügen (z. B. rss.app) oder RSSHUB_URL in der .env setzen."
+    },
+    "errors": {
+      "wait": "Bitte ein paar Sekunden warten.",
+      "unknownPlatform": "Unbekannte Plattform.",
+      "needInput": "Bitte Konto oder Adresse angeben.",
+      "maxFeeds": "Höchstens {max} Einträge pro Server.",
+      "busy": "Es wird gerade schon ein Konto hinzugefügt – bitte kurz warten.",
+      "exists": "{name} ist schon eingetragen.",
+      "channelGone": "Kanal nicht mehr gefunden.",
+      "noChannel": "Kein Discord-Kanal gewählt oder mir fehlen dort Rechte.",
+      "noChannelPerms": "Kein Discord-Kanal gewählt oder mir fehlen dort Rechte (Kanal sehen, Nachrichten senden, Links einbetten).",
+      "entryNotFound": "Eintrag nicht gefunden.",
+      "channelNotFound": "Kanal nicht gefunden.",
+      "noPosts": "Der Feed enthält noch keine Beiträge.",
+      "ytInput": "Bitte Kanal-Link, Kanal-ID (UC…) oder @Handle angeben.",
+      "ytNotFound": "Kanal nicht gefunden. Tipp: Kanal-Link mit /channel/UC… einfügen.",
+      "twitchInput": "Bitte Twitch-Name oder Kanal-Link angeben.",
+      "twitchNotFound": "Twitch-Kanal nicht gefunden.",
+      "kickNeeds": "Kick braucht einen kostenlosen API-Schlüssel: auf kick.com unter Einstellungen → Entwickler eine App anlegen und KICK_CLIENT_ID/KICK_CLIENT_SECRET in die .env eintragen.",
+      "kickInput": "Bitte Kick-Name oder Kanal-Link angeben.",
+      "kickNotFound": "Kick-Kanal nicht gefunden.",
+      "bskyInput": "Bitte Bluesky-Handle (name.bsky.social) oder Profil-Link angeben.",
+      "bskyNotFound": "Bluesky-Profil nicht gefunden.",
+      "mastodonInput": "Bitte @name@instanz.social oder den Profil-Link angeben.",
+      "mastodonNotFound": "Mastodon-Profil nicht gefunden (oder die Instanz bietet keinen RSS-Feed).",
+      "redditInput": "Bitte r/subreddit, u/nutzer oder einen Reddit-Link angeben.",
+      "redditNotFound": "{id} nicht gefunden oder privat.",
+      "badUrl": "Ungültige Adresse.",
+      "bridgeInput": "Bitte {label}-Namen oder eine Feed-Adresse angeben.",
+      "bridgeNoFeed": "{label} bietet keinen offenen Feed. Füge die Feed-Adresse eines RSS-Dienstes ein (z. B. rss.app oder ein eigenes RSSHub) – oder trage RSSHUB_URL in die .env des Bots ein.",
+      "steamInput": "Bitte Steam-Store-Link oder App-ID angeben.",
+      "steamNotFound": "Spiel nicht gefunden.",
+      "githubInput": "Bitte besitzer/projekt oder einen GitHub-Link angeben.",
+      "githubNotFound": "Projekt nicht gefunden.",
+      "rssInput": "Bitte eine vollständige Feed-Adresse mit https:// angeben."
+    },
+    "post": {
+      "newPost": "Neuer Beitrag",
+      "livestream": "Livestream",
+      "liveAuthor": "{name} ist live auf {platform}",
+      "wasLive": "{name} war live auf {platform}",
+      "ended": "Stream beendet · Dauer {duration}",
+      "game": "Spiel / Kategorie",
+      "viewers": "Zuschauer",
+      "toStream": "Zum Stream",
+      "viewChannel": "Kanal ansehen",
+      "offlinePreview": "{title} (gerade offline – so sähe die Meldung aus)",
+      "eventLive": "🔴 {name} ist live auf {platform}",
+      "eventTitle": "Titel",
+      "eventPosts": {
+        "one": "📣 Social Media: 1 neuer Beitrag gepostet",
+        "other": "📣 Social Media: {count} neue Beiträge gepostet"
+      }
+    },
+    "cmd": {
+      "botMissing": "Mir fehlen in <#{channel}> Rechte (Kanal sehen, Nachrichten senden, Links einbetten).",
+      "channelSet": "Neue Beiträge kommen in <#{channel}>.",
+      "channelSetLive": "Neue Beiträge kommen in <#{channel}>, Livestreams in <#{live}>.",
+      "roleMentioned": " Erwähnt wird <@&{role}>.",
+      "needChannel": "Bitte einen Kanal angeben oder zuerst `/socials kanal` festlegen.",
+      "added": "{emoji} **{name}** ({platform}) hinzugefügt. {info}",
+      "infoLive": "Ich melde, sobald ein Stream startet (Prüfung alle 2 Minuten).",
+      "infoPosts": "Neue Beiträge melde ich automatisch (Prüfung alle 10 Minuten).",
+      "pickFromList": "Eintrag nicht gefunden – bitte aus der Liste wählen.",
+      "removed": "**{name}** entfernt.",
+      "testSent": "Testnachricht gesendet.",
+      "listTitle": "📣 Social Media",
+      "listEmpty": "Noch keine Einträge. Mit `/socials hinzufuegen` oder im Dashboard anlegen.",
+      "posts": "Beiträge",
+      "livestreams": "Livestreams",
+      "sameAsPosts": "wie Beiträge",
+      "mention": "Erwähnung",
+      "nobody": "niemand",
+      "footer": "{count} / {max} Einträge"
+    }
+  },
+  "commands": {
+    "socials": {
+      "name": "socials",
+      "description": "Benachrichtigungen für YouTube, Twitch, TikTok, Instagram & Co.",
+      "options": {
+        "add": {
+          "name": "hinzufuegen",
+          "description": "Konto oder Kanal hinzufügen",
+          "options": {
+            "platform": {
+              "name": "plattform",
+              "description": "Plattform",
+              "choices": { "youtube": "📺 YouTube", "twitch": "🟣 Twitch", "kick": "🟢 Kick", "tiktok": "🎵 TikTok", "instagram": "📸 Instagram", "x": "✖️ X (Twitter)", "threads": "🧵 Threads", "bluesky": "🦋 Bluesky", "mastodon": "🐘 Mastodon", "reddit": "🤖 Reddit", "steam": "🎮 Steam-News", "github": "🐙 GitHub", "rss": "📰 RSS-Feed" }
+            },
+            "account": {
+              "name": "konto",
+              "description": "Name, Link oder Feed-Adresse"
+            },
+            "channel": {
+              "name": "kanal",
+              "description": "Discord-Kanal (leer = Standard aus dem Dashboard)"
+            },
+            "role": {
+              "name": "rolle",
+              "description": "Rolle, die erwähnt wird (leer = Standard)"
+            }
+          }
+        },
+        "remove": {
+          "name": "entfernen",
+          "description": "Eintrag entfernen",
+          "options": {
+            "entry": {
+              "name": "eintrag",
+              "description": "Welcher?"
+            }
+          }
+        },
+        "channel": {
+          "name": "kanal",
+          "description": "Standard-Kanal für Benachrichtigungen",
+          "options": {
+            "channel": {
+              "name": "kanal",
+              "description": "Neue Beiträge"
+            },
+            "live_channel": {
+              "name": "live_kanal",
+              "description": "Livestreams (leer = gleicher Kanal)"
+            },
+            "role": {
+              "name": "rolle",
+              "description": "Rolle, die erwähnt wird"
+            }
+          }
+        },
+        "test": {
+          "name": "test",
+          "description": "Testnachricht für einen Eintrag senden",
+          "options": {
+            "entry": {
+              "name": "eintrag",
+              "description": "Welcher?"
+            }
+          }
+        },
+        "list": {
+          "name": "liste",
+          "description": "Alle Einträge anzeigen"
+        }
+      }
+    }
+  }
+}

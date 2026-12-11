@@ -1,7 +1,15 @@
 // Epic Games Store: aktuelle und kommende Gratis-Spiele (offizielle, schlüssellose Store-API).
 const { getJSON } = require('../http');
 
-const URL = 'https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=de&country=DE&allowCountries=DE';
+// Sprache der Texte = Server- bzw. Nutzersprache; Land = Shop-Region (country, z. B. 'DE', 'US') → Preise in deren Währung.
+// Ohne Land: DE (bisheriges Verhalten). Der Cache (lib/http) hängt an der Adresse, also je Land und Sprache.
+const LOCALE = { de: 'de', en: 'en-US' };
+/** Epic-Land aus 'DE' oder Region-Objekt ({ country }). */
+function countryOf(region) {
+  const c = typeof region === 'string' ? region : region?.country;
+  return typeof c === 'string' && /^[a-z]{2}$/i.test(c) ? c.toUpperCase() : 'DE';
+}
+const urlFor = (lang, country = 'DE') => `https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=${LOCALE[lang] ?? 'de'}&country=${country}&allowCountries=${country}`;
 
 function slugOf(e) {
   const home = e.catalogNs?.mappings?.find((m) => m.pageType === 'productHome')?.pageSlug;
@@ -24,9 +32,10 @@ function freeWindows(groups) {
   return out;
 }
 
-/** → { current: Game[], upcoming: Game[] } */
-async function fetchEpicFree() {
-  const json = await getJSON(URL, { ttl: 10 * 60 * 1000 });
+/** region = Epic-Land ('US') oder Region-Objekt. → { current: Game[], upcoming: Game[] } */
+async function fetchEpicFree(lang = 'de', region = null) {
+  const loc = LOCALE[lang] ?? 'de';
+  const json = await getJSON(urlFor(lang, countryOf(region)), { ttl: 10 * 60 * 1000 });
   const elements = json?.data?.Catalog?.searchStore?.elements ?? [];
   const now = Date.now();
   const current = [], upcoming = [];
@@ -39,7 +48,7 @@ async function fetchEpicFree() {
       id: e.id,
       title: e.title,
       description: e.description && e.description !== e.title ? e.description : '',
-      url: slug ? `https://store.epicgames.com/de/p/${slug}` : 'https://store.epicgames.com/de/free-games',
+      url: slug ? `https://store.epicgames.com/${loc}/p/${slug}` : `https://store.epicgames.com/${loc}/free-games`,
       image: imageOf(e),
       originalPrice: e.price?.totalPrice?.fmtPrice?.originalPrice ?? null,
     };
@@ -54,4 +63,4 @@ async function fetchEpicFree() {
   return { current, upcoming };
 }
 
-module.exports = { fetchEpicFree };
+module.exports = { fetchEpicFree, countryOf, urlFor };

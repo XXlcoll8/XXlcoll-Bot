@@ -2,33 +2,30 @@
 // Spam-Bots und gehackte Accounts posten blind in jeden Kanal – wer hier schreibt, fliegt.
 const { ChannelType, PermissionFlagsBits } = require('discord.js');
 const store = require('../lib/store');
-const { punish, ACTION_LABEL } = require('../lib/punish');
+const { punish, actionLabel } = require('../lib/punish');
 const { modlog } = require('../lib/log');
-const { embed, COLORS, isStaff } = require('../lib/util');
+const { embed, COLORS, isStaff, cleanLog } = require('../lib/util');
+const i18n = require('../lib/i18n');
+const { enabled } = require('../lib/guildprefs');
 
 const inFlight = new Set();
 
-function warningEmbed() {
+/** Warnhinweis im Köder-Kanal (öffentlich → Server-Sprache übergeben). */
+function warningEmbed(lang = i18n.DEFAULT_LANG) {
+  const t = i18n.T(lang);
   return embed(COLORS.danger)
-    .setTitle('⚠️ NICHT IN DIESEN KANAL SCHREIBEN ⚠️')
-    .setDescription([
-      'Dies ist ein **Honeypot** gegen Spam-Bots und gehackte Accounts.',
-      '',
-      '**Jede Nachricht hier führt automatisch zum Rauswurf** und alle Nachrichten der letzten 24 Stunden werden gelöscht.',
-      '',
-      'Echte Mitglieder: einfach ignorieren. 🙂',
-      '',
-      '**DO NOT POST HERE** – anything sent in this channel gets you removed automatically.',
-    ].join('\n'))
-    .setFooter({ text: 'XXlcoll Bot · Honeypot' });
+    .setTitle(t('protection.honeypot.warning.title'))
+    .setDescription(t('protection.honeypot.warning.body'))
+    .setFooter({ text: t('protection.honeypot.warning.footer') });
 }
 
 /** Legt einen Honeypot-Kanal ganz oben auf dem Server an. */
 async function createChannel(guild, name = 'honeypot') {
+  const lang = i18n.guildLang(guild);
   const ch = await guild.channels.create({
     name,
     type: ChannelType.GuildText,
-    topic: '⚠️ Nicht schreiben – automatischer Rauswurf. Do not post here.',
+    topic: i18n.t(lang, 'protection.honeypot.warning.topic'),
     position: 0,
     permissionOverwrites: [
       { id: guild.roles.everyone.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages] },
@@ -37,7 +34,7 @@ async function createChannel(guild, name = 'honeypot') {
     reason: 'XXlcoll-Bot Honeypot',
   });
   await ch.setPosition(0).catch(() => {});
-  const msg = await ch.send({ embeds: [warningEmbed()] });
+  const msg = await ch.send({ embeds: [warningEmbed(lang)] });
   await msg.pin().catch(() => {});
   return ch;
 }
@@ -46,6 +43,7 @@ async function createChannel(guild, name = 'honeypot') {
 async function handle(message) {
   const cfg = store.guild(message.guild.id).honeypot;
   if (!cfg.enabled || !cfg.channelId || message.channelId !== cfg.channelId) return false;
+  if (!enabled(message.guild, 'protection')) return false;   // Modul „Schutz“ abgeschaltet
   if (message.author.bot || message.webhookId || message.system) return true;
 
   const member = message.member ?? await message.guild.members.fetch(message.author.id).catch(() => null);
@@ -56,31 +54,33 @@ async function handle(message) {
   inFlight.add(member.id);
 
   try {
+    const lang = i18n.guildLang(message.guild);
+    const t = i18n.T(lang);
     const dm = cfg.dm
-      ? `🚫 Du wurdest automatisch von **${message.guild.name}** entfernt, weil dein Account in den Honeypot-Kanal geschrieben hat.\n` +
-        'Das passiert meist, wenn ein Account gehackt wurde und Spam verschickt. Ändere bitte dein Passwort und aktiviere 2FA.' +
-        (cfg.action === 'softban' || cfg.action === 'kick' ? '\nDanach kannst du dem Server über eine Einladung wieder beitreten.' : '')
+      ? t('protection.honeypot.dmText', { server: message.guild.name }) +
+        (cfg.action === 'softban' || cfg.action === 'kick' ? t('protection.honeypot.dmRejoin') : '')
       : null;
 
     const result = await punish(member, cfg.action, {
-      reason: 'Honeypot: Nachricht im Köder-Kanal',
+      reason: t('protection.honeypot.reason'),
       timeoutMs: cfg.timeoutMinutes * 60000,
       dm,
+      lang,
     });
 
     if (result.ok) { cfg.count += 1; store.save(); }
-    await modlog(message.guild, { kind: 'honeypot',
-      title: result.ok ? '🍯 Honeypot ausgelöst' : '🍯 Honeypot ausgelöst – Strafe fehlgeschlagen',
+    await modlog(message.guild, { kind: 'honeypot', case: result.case,
+      title: result.ok ? t('protection.honeypot.triggered') : t('protection.honeypot.triggeredFailed'),
       color: result.ok ? COLORS.danger : COLORS.warn,
       user: member.user,
-      moderator: 'Honeypot (automatisch)',
+      moderator: t('protection.honeypot.moderator'),
       fields: [
-        ['Aktion', result.ok ? result.detail : `${ACTION_LABEL[cfg.action]} → ${result.detail}`, false],
-        ['Nachricht', (message.content || '*(nur Anhänge/Embeds)*').slice(0, 1000), false],
-        ['Gefangen gesamt', String(cfg.count)],
+        [t('modlog.f.action'), result.ok ? result.detail : `${actionLabel(cfg.action, lang)} → ${result.detail}`, false],
+        [t('modlog.f.message'), (message.content || t('protection.honeypot.noContent')).slice(0, 1000), false],
+        [t('modlog.f.caughtTotal'), String(cfg.count)],
       ],
     });
-    console.log(`[honeypot] ${message.guild.name}: ${member.user.tag} → ${result.detail}`);
+    console.log(`[honeypot] ${cleanLog(message.guild.name)}: ${cleanLog(member.user.tag)} → ${cleanLog(result.detail, 200)}`);
   } finally {
     setTimeout(() => inFlight.delete(member.id), 10000);
   }

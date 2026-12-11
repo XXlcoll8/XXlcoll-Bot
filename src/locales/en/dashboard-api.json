@@ -1,0 +1,335 @@
+{
+  "api": {
+    "quote": "\"{x}\"",
+    "and": " and ",
+    "http": {
+      "host": "Unexpected host.",
+      "rate": "Too many requests – please wait a moment.",
+      "rateFetch": "Too many fetches – please wait a minute.",
+      "lockout": "Too many failed attempts – please wait 10 minutes.",
+      "wrongKey": "The access key is wrong.",
+      "notLoggedIn": "Not signed in.",
+      "csrf": "Request rejected (CSRF protection).",
+      "foreignOrigin": "Foreign origin rejected.",
+      "expectJson": "Expected JSON.",
+      "tooLarge": "Request too large.",
+      "badJson": "Invalid JSON.",
+      "expectObject": "Expected a JSON object.",
+      "useHttps": "Please use HTTPS.",
+      "notFound": "Not found.",
+      "badAddress": "Invalid address.",
+      "badId": "Invalid ID.",
+      "notReady": "The bot is not connected yet.",
+      "oauthOff": "Discord login is not set up (DISCORD_CLIENT_SECRET is missing in .env).",
+      "discord": "Discord says: {message}",
+      "internal": "Internal error – details are in the bot's log.",
+      "invalidValues": "Some values are invalid."
+    },
+    "auth": {
+      "sessionExpired": "Session expired – please sign in again.",
+      "bremse": "Discord is rate limiting right now – please try again in a few seconds.",
+      "abgelaufen": "The Discord authorization has expired – please sign in again.",
+      "secret": "The client secret is wrong (check DISCORD_CLIENT_SECRET in .env).",
+      "sonst": "The request to Discord failed – please try again later."
+    },
+    "access": {
+      "noManage": "You need the \"Manage Server\" permission on this server for that.",
+      "botNotIn": "The bot is not on this server.",
+      "needPerm": "For this you need the {perms} permission on the server yourself{note}.",
+      "needPermIn": "For this you need the {perms} permission in #{channel} yourself{note}.",
+      "rewardRolesNote": " (reward roles are set up)",
+      "cantWriteIn": "You can't write in #{channel} yourself – so I can't send anything there for you.",
+      "notGranted": "Your role doesn't give you access to this part of the dashboard."
+    },
+    "user": {
+      "owner": "Bot owner",
+      "keyAccess": "Key access",
+      "unknown": "Unknown",
+      "unknownTag": "Unknown ({id})"
+    },
+    "actor": {
+      "owner": "Dashboard (owner)",
+      "user": "{name} (Dashboard)"
+    },
+    "deletedChannel": "deleted-channel",
+    "channel": {
+      "pickText": "Please choose a text channel.",
+      "botMissing": "I'm missing permissions in #{channel} (View Channel, Send Messages, Embed Links).",
+      "botMissingWrite": "I'm missing permission to write in #{channel}.",
+      "botMissingReactions": "I'm missing the \"Add Reactions\" permission in #{channel}.",
+      "botMissingManageChannels": "I'm missing the \"Manage Channels\" permission.",
+      "botMissingMentionEveryone": "I'm missing the \"Mention @everyone\" permission in this channel."
+    },
+    "policy": {
+      "honeypotSystemChannel": "The system, rules or updates channel can't be a honeypot – regular members or Discord itself write there.",
+      "appRole": "Roles of apps or integrations can't be a support role.",
+      "notBelow": "@{role} is not below your highest role.",
+      "everyoneRole": "@everyone can't be the quarantine role.",
+      "accessEmpty": "Pick at least one area for @{role}.",
+      "appRoleAccess": "Roles of apps or integrations can't get dashboard access."
+    },
+    "config": {
+      "xpMax": "The maximum must be at least as large as the minimum.",
+      "announceChannel": "Choose a channel for level-ups.",
+      "honeypotChannel": "To turn it on, choose or create a channel first.",
+      "starboardChannel": "Choose a starboard channel.",
+      "scheduledEmpty": "Every scheduled message needs a title or text.",
+      "needChannel": "To turn it on, choose a channel first.",
+      "mustAnnouncement": "#{channel} is not an announcement channel – only those can be published."
+    },
+    "honeypot": {
+      "exists": "There's already a honeypot channel. Delete it in Discord first or choose it in the list."
+    },
+    "deals": {
+      "noChannel": "Set a free games or deals channel first.",
+      "needSelf": "Switch the deal mode to self-select and save first.",
+      "confirm": "Please confirm the deletion."
+    },
+    "warnings": {
+      "own": "You can't remove your own warnings.",
+      "noneFound": "No warnings found.",
+      "notFound": "Warning not found."
+    },
+    "levels": {
+      "xpRange": "XP: 0 to 1,000,000,000",
+      "noMember": "This member doesn't exist on the server.",
+      "badUserId": "Invalid member ID."
+    },
+    "rr": {
+      "mode": "Choose a mode",
+      "pairs": "1 to 20 emoji–role pairs",
+      "line": "Line {n}: {error}",
+      "dupEmoji": "Emoji used twice",
+      "pickRole": "Choose a role",
+      "max": "At most {max} reaction role messages – remove old ones first.",
+      "defaultTitle": "Choose roles"
+    },
+    "socials": {
+      "roleNotFound": "Role not found.",
+      "messageMax": "Text: at most 500 characters.",
+      "pickPlatform": "Please choose a platform.",
+      "input": "Please enter an address or a name (at most 300 characters).",
+      "busy": "An account is already being added – please wait a moment.",
+      "noChannel": "Choose and save a Discord channel first."
+    },
+    "counters": {
+      "unknown": "Unknown counter.",
+      "templateMax": "Template: at most 100 characters.",
+      "busy": "A counter is already being created.",
+      "max": "At most 10 counters."
+    },
+    "scheduled": {
+      "saveFirst": "Save first, then test."
+    },
+    "giveaways": {
+      "prize": "Prize is missing (max. 200 characters).",
+      "duration": "Duration e.g. 30m, 2h, 1d – between 1 minute and 30 days",
+      "winners": "Winners: 1–20",
+      "max": "At most {max} running giveaways at the same time.",
+      "pickRole": "Please choose a role of this server (not @everyone).",
+      "range": "{label}: {min}–{max}",
+      "minLevel": "Minimum level",
+      "minDays": "Days on the server",
+      "bonusEntries": "Bonus entries",
+      "levelingOff": "The level system is off – turn it on first.",
+      "keysText": "Keys as text.",
+      "keysMax": "At most 2000 characters.",
+      "notFound": "Giveaway not found.",
+      "ended": "Already ended.",
+      "running": "Still running – end it first.",
+      "noMore": "No more entrants to draw."
+    },
+    "message": {
+      "empty": "Enter a title or text",
+      "max": "max. 4000 characters",
+      "noRole": "Role doesn't exist",
+      "fieldMissing": "Field {n}: name and value are required.",
+      "fieldTooLong": "Field {n}: name max. {name}, value max. {value} characters.",
+      "authorNameMissing": "An author icon needs an author name.",
+      "footerTextMissing": "A footer icon needs a footer text.",
+      "total": "Discord allows max. {max} characters per embed in total (currently {n}).",
+      "buttonLabel": "Button {n}: label is required (max. {max} characters).",
+      "buttonUrl": "Button {n}: only https links are allowed."
+    },
+    "sections": {
+      "general": "General",
+      "honeypot": "Honeypot",
+      "automod": "Automod",
+      "welcome": "Welcome",
+      "deals": "Deal feed",
+      "tickets": "Tickets",
+      "verify": "Verification",
+      "moderation": "Moderation",
+      "leveling": "Level system",
+      "autoresponder": "Auto responses",
+      "tags": "Tags",
+      "starboard": "Starboard",
+      "scheduled": "Scheduled messages",
+      "socials": "Social media",
+      "antiraid": "Raid protection",
+      "voice": "Voice channels",
+      "lfg": "Looking for group",
+      "suggestions": "Suggestions",
+      "antinuke": "Anti-nuke",
+      "quarantine": "Quarantine",
+      "stickyRoles": "Sticky roles",
+      "nativeAutomod": "Discord AutoMod",
+      "phishing": "Phishing list",
+      "backups": "Backups",
+      "invites": "Invite tracking",
+      "appeals": "Ban appeals",
+      "modmail": "Modmail",
+      "sticky": "Sticky messages",
+      "autothread": "Auto threads",
+      "autopublish": "Auto publish",
+      "birthdays": "Birthdays",
+      "dashboardAccess": "Dashboard access"
+    },
+    "ev": {
+      "configChanged": "⚙️ {section} changed in the dashboard",
+      "honeypotCreated": "🍯 Honeypot channel #{channel} created",
+      "xpChanged": "🏆 XP changed in the dashboard",
+      "xpResetOne": "🏆 A member's XP reset",
+      "xpResetAll": "🏆 All XP reset",
+      "xpValue": "{xp} XP (level {level})",
+      "rrCreated": "🎭 Reaction roles \"{title}\" created",
+      "rrRemoved": "🎭 Reaction role message removed",
+      "feedAdded": "📣 {platform}: \"{name}\" added",
+      "feedRemoved": "📣 {platform}: \"{name}\" removed",
+      "counterCreated": "📊 Counter channel created",
+      "counterDeleted": "📊 Counter channel deleted",
+      "counterRemoved": "📊 Counter removed (channel stays)",
+      "scheduledTest": "🗓️ Scheduled message sent as a test",
+      "gwStarted": "🎉 Giveaway \"{prize}\" started",
+      "gwEnded": "🎉 Giveaway \"{prize}\" ended early",
+      "gwRerolled": "🎉 Giveaway \"{prize}\" rerolled",
+      "messageSent": "📢 Message sent via the dashboard",
+      "field": {
+        "fields": "Fields",
+        "member": "Member",
+        "new": "New",
+        "channel": "Channel",
+        "pairs": "Pairs",
+        "type": "Type",
+        "title": "Title",
+        "nick": "Nickname",
+        "bio": "About me",
+        "avatar": "Avatar",
+        "banner": "Banner",
+        "config": "Bot settings",
+        "role": "Role",
+        "channels": "Channels",
+        "roles": "Roles"
+      },
+      "appearanceChanged": "🤖 Bot profile on this server changed",
+      "reset": "(reset)",
+      "backupCreated": "💾 Backup {id} created",
+      "backupRestore": "💾 Restore of backup {id} started",
+      "backupDeleted": "💾 Backup {id} deleted",
+      "securityFix": "🛡️ Security check: fix \"{key}\" applied",
+      "antinukeRestore": "🛡️ Anti-nuke: roles given back",
+      "caseReason": "📁 Reason of case #{id} changed",
+      "caseDeleted": "📁 Case #{id} deleted",
+      "appealAccepted": "📨 Appeal for case #{id} accepted",
+      "appealDenied": "📨 Appeal for case #{id} denied",
+      "modmailUnblocked": "📬 Modmail: user unblocked",
+      "tempRoleRemoved": "⏳ Temporary role removed early",
+      "dealsSynced": "Deal channels/roles synced",
+      "dealsPanel": "Deal picker panel posted",
+      "dealsCleanup": "Unused deal channels/roles removed"
+    },
+    "schema": {
+      "bool": "must be on/off",
+      "number": "must be a number",
+      "integer": "must be a whole number",
+      "range": "must be between {min} and {max}",
+      "text": "must be text",
+      "maxChars": "at most {max} characters",
+      "enum": "invalid (allowed: {values})",
+      "list": "must be a list",
+      "unknownValues": "unknown: {values}",
+      "badChannelId": "invalid channel ID",
+      "noChannel": "channel doesn't exist on the server",
+      "mustCategory": "must be a category",
+      "mustVoice": "must be a voice channel",
+      "mustText": "must be a text channel",
+      "tooMany": "too many entries",
+      "unknownChannels": "unknown channels: {values}",
+      "noRole": "role doesn't exist on the server",
+      "unknownRoles": "unknown roles: {values}",
+      "maxItems": "at most {max} entries",
+      "wordTooLong": "\"{word}…\" is longer than {max} characters",
+      "badDomain": "not a valid domain: {values}",
+      "maxDomains": "at most 200 domains",
+      "map": "must be a mapping",
+      "unknownPlatform": "unknown platform: {key}",
+      "platformRole": "role for {key} doesn't exist",
+      "slug": "only lowercase letters, numbers, - and _ (max. 32)",
+      "emoji": "not a valid emoji",
+      "color": "color as #rrggbb",
+      "time": "invalid time",
+      "past": "is in the past",
+      "future": "at most one year ahead",
+      "entryInvalid": "Entry {n}: invalid",
+      "entryMissing": "Entry {n}: {field} is missing",
+      "entryError": "Entry {n} ({field}): {error}",
+      "entryUnknown": "Entry {n}: unknown field {field}",
+      "duplicate": "\"{value}\" appears twice",
+      "unknownRule": "unknown rule",
+      "unknownSection": "Unknown section \"{section}\"",
+      "expectObject": "Expected a JSON object",
+      "unknownField": "unknown field",
+      "colorInt": "color as #rrggbb (or empty for the default)",
+      "timezone": "unknown time zone",
+      "httpsUrl": "must be an https:// address",
+      "object": "must be an object",
+      "objUnknown": "unknown field {field}",
+      "objError": "{field}: {error}",
+      "badUserId": "Not a valid user ID: {values}"
+    },
+    "appearance": {
+      "rate": "Too many profile changes – try again in an hour.",
+      "unavailable": "Changing the bot profile is not available yet (bot update pending).",
+      "nothing": "Nothing to change.",
+      "text": "at most {max} characters",
+      "imageType": "must be a PNG, JPEG, GIF or WebP image",
+      "imageSize": "image is larger than {mb} MB",
+      "failed": "Discord did not accept the profile change.",
+      "reason": "Bot profile changed in the dashboard by {name}"
+    },
+    "module": {
+      "disabled": "The module “{module}” is switched off on this server. Turn it on under Customization → Modules."
+    },
+    "sessions": {
+      "keyOnly": "Sessions only exist for Discord logins."
+    },
+    "backups": {
+      "rate": "Too many backup actions – please wait a moment.",
+      "notFound": "Backup not found.",
+      "confirm": "Please confirm the restore.",
+      "running": "A restore is already running on this server."
+    },
+    "security": {
+      "unknownFix": "Unknown fix."
+    },
+    "antinuke": {
+      "notAllowed": "Only the server owner or someone on the anti-nuke whitelist can give roles back."
+    },
+    "cases": {
+      "notFound": "Case not found.",
+      "reason": "Reason: max. 400 characters.",
+      "notAllowed": "Only the moderator of this case or someone with \"Manage Server\" can change the reason."
+    },
+    "appeals": {
+      "notFound": "Appeal not found.",
+      "closed": "This appeal has already been decided."
+    },
+    "modmail": {
+      "notStaff": "Only the modmail team (staff roles or \"Manage Messages\") can do that."
+    },
+    "welcome": {
+      "previewFailed": "The preview could not be drawn. Check the background image link (https, public, max. 5 MB, max. 4096 px).",
+      "previewRate": "Too many previews – please wait a minute."
+    }
+  }
+}

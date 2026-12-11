@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- XXlcoll Bot – Profilbild. Discord schneidet rund zu: alles Wichtige liegt im inneren Kreis. -->
+  <defs>
+    <clipPath id="kopf"><rect x="262" y="330" width="500" height="440" rx="120"/></clipPath>
+    <g id="umriss">
+      <path d="M232 540 C232 230 792 230 792 540" fill="none" stroke="#4752c4" stroke-width="40" stroke-linecap="round"/>
+      <rect x="262" y="330" width="500" height="440" rx="120"/>
+      <rect x="196" y="450" width="94" height="190" rx="40"/>
+      <rect x="734" y="450" width="94" height="190" rx="40"/>
+    </g>
+  </defs>
+  <rect width="1024" height="1024" fill="#5865f2"/>
+  <g transform="translate(512 512) scale(1.12) translate(-512 -535)">
+    <!-- Schatten bleibt senkrecht unter dem geneigten Kopf -->
+    <g transform="translate(0 30)" fill="#4752c4"><use href="#umriss" transform="rotate(-7 512 545)"/></g>
+    <g transform="rotate(-7 512 545)">
+      <!-- Kopfhörerbügel -->
+      <path d="M232 540 C232 230 792 230 792 540" fill="none" stroke="#23262d" stroke-width="40" stroke-linecap="round"/>
+      <!-- Kopf mit abgesetztem Kinn -->
+      <rect x="262" y="330" width="500" height="440" rx="120" fill="#ffffff"/>
+      <rect x="262" y="700" width="500" height="70" fill="#e3e5e8" clip-path="url(#kopf)"/>
+      <!-- Visier: das Gesicht ist das Logo ">_" -->
+      <rect x="312" y="410" width="400" height="230" rx="70" fill="#1e1f22"/>
+      <path d="M612 432 Q672 432 686 486" fill="none" stroke="#ffffff" stroke-opacity=".1" stroke-width="14" stroke-linecap="round"/>
+      <path d="M392 468 L456 525 L392 582" fill="none" stroke="#57f287" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M556 580 H636" fill="none" stroke="#57f287" stroke-width="34" stroke-linecap="round"/>
+      <!-- Ohrmuscheln mit Polster -->
+      <rect x="196" y="450" width="94" height="190" rx="40" fill="#23262d"/>
+      <rect x="734" y="450" width="94" height="190" rx="40" fill="#23262d"/>
+      <rect x="218" y="478" width="50" height="134" rx="25" fill="none" stroke="#5865f2" stroke-width="10"/>
+      <rect x="756" y="478" width="50" height="134" rx="25" fill="none" stroke="#5865f2" stroke-width="10"/>
+      <!-- Mikrofon, Lämpchen an = live -->
+      <path d="M240 630 C240 715 300 725 380 718" fill="none" stroke="#23262d" stroke-width="22" stroke-linecap="round"/>
+      <rect x="370" y="696" width="76" height="44" rx="22" fill="#23262d"/>
+      <circle cx="424" cy="718" r="9" fill="#57f287"/>
+    </g>
+  </g>
+</svg>

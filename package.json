@@ -7,15 +7,17 @@
   "scripts": {
     "start": "node src/index.js",
     "deploy": "node src/deploy-commands.js",
-    "test": "node test/run.js",
+    "test": "node test/run.js && node test/security.js && node test/i18n.js && node test/deals-prefs.js && node test/core-prefs.js && node test/community-prefs.js && node test/dashboard-prefs.js && node test/deals-features.js && node test/security-core-features.js && node test/security-tools-features.js && node test/moderation-features.js && node test/utility-features.js && node test/dashboard-features.js && node test/feedback-features.js && node test/welcomecard.js && node test/dealpick.js",
     "test:live": "node test/live.js",
     "invite": "node src/invite.js",
-    "dashboard": "node src/dashboard-link.js --open"
+    "dashboard": "node src/dashboard-link.js --open",
+    "site": "node src/site-version.js"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
     "discord.js": "^14.28.1"
   }
 }

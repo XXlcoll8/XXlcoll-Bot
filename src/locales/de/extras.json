@@ -1,0 +1,80 @@
+{
+  "onboarding": {
+    "title": "👋 Danke, dass du XXlcoll Bot hinzugefügt hast!",
+    "intro": "Ich poste Gratis-Spiele und Angebote, fange Spam-Bots mit einem Honeypot und helfe bei Moderation, Begrüßung, Leveln, Rollen, Tickets, Gewinnspielen und Social-Media-Benachrichtigungen.",
+    "dmIntro": "Du hast mich gerade zu **{server}** hinzugefügt, aber ich darf dort in keinem Kanal schreiben – deshalb der Schnellstart per DM.",
+    "quickTitle": "Schnellstart",
+    "quickDeals": "{cmd} – Gratis-Spiele in einen Kanal posten",
+    "quickHoneypot": "{cmd} – Spam-Bots und gehackte Accounts abfangen",
+    "quickWelcome": "{cmd} – neue Mitglieder begrüßen",
+    "moreTitle": "Mehr",
+    "more": "Alle Befehle: {help} · alles Weitere (Module, Farben, Region, Zeitzone) findest du im Dashboard.",
+    "language": "🌐 Ich spreche auf diesem Server **{name}** – ändern mit {cmd}.",
+    "dashboardButton": "Dashboard öffnen",
+    "supportButton": "Support-Server",
+    "contact": "Ideen oder Fragen? Nutze {feedback} oder schreib dem Entwickler direkt: {owner}"
+  },
+  "modules": {
+    "disabled": "🔌 **{module}** ist auf diesem Server abgeschaltet.",
+    "hint": "Server-Admins können es im Dashboard unter **Module** wieder einschalten.",
+    "hintUrl": "Server-Admins können es im Dashboard unter **Module** wieder einschalten: {url}",
+    "labels": {
+      "deals": "Deals",
+      "moderation": "Moderation",
+      "protection": "Schutz",
+      "welcome": "Begrüßung",
+      "leveling": "Level",
+      "roles": "Rollen",
+      "tickets": "Tickets",
+      "giveaways": "Gewinnspiele",
+      "community": "Community",
+      "starboard": "Starboard",
+      "socials": "Social Media",
+      "voice": "Sprachkanäle",
+      "counters": "Zähler-Kanäle",
+      "scheduler": "Geplante Nachrichten",
+      "autoresponder": "Auto-Antworten",
+      "antinuke": "Anti-Nuke",
+      "modmail": "Modmail",
+      "invites": "Einladungs-Tracking",
+      "birthdays": "Geburtstage",
+      "utility": "Werkzeuge"
+    },
+    "desc": {
+      "deals": "Gratis-Spiele- und Deal-Feed, Deal-Befehle",
+      "moderation": "Moderationsbefehle und Nachrichten-Log",
+      "protection": "Honeypot, Automod und Raid-Schutz",
+      "welcome": "Begrüßung, Abschied und Autorolle",
+      "leveling": "XP, Level, Level-Belohnungen, /rang und /rangliste",
+      "roles": "Rollen-Panels, Reaktionsrollen und Verifizierung",
+      "tickets": "Support-Tickets",
+      "giveaways": "Gewinnspiele",
+      "community": "Mitspielersuche und Vorschläge",
+      "starboard": "Starboard",
+      "socials": "YouTube-, Twitch- und andere Social-Media-Benachrichtigungen",
+      "voice": "Join-to-Create-Sprachkanäle und Sprach-XP",
+      "counters": "Zähler-Kanäle (Mitglieder, Boosts …)",
+      "scheduler": "Geplante und wiederkehrende Nachrichten",
+      "autoresponder": "Auto-Antworten und Tags",
+      "antinuke": "Stoppt Admins oder Bots, die massenhaft Kanäle, Rollen oder Mitglieder löschen, dazu Server-Backups",
+      "modmail": "Mitglieder schreiben dem Team per DM an den Bot",
+      "invites": "Wer hat wen eingeladen, Einladungs-Bestenliste",
+      "birthdays": "Geburtstagsgrüße und Geburtstagsrolle",
+      "utility": "Sticky-Nachrichten, Zeitrollen, Auto-Threads, Auto-Veröffentlichen"
+    }
+  },
+  "appearance": {
+    "errors": {
+      "badType": "Erlaubt sind nur PNG-, JPEG-, GIF- oder WebP-Bilder.",
+      "tooBig": "Das Bild ist zu groß (max. {max} MB).",
+      "badImage": "Die Bilddatei ist beschädigt oder passt nicht zu ihrem Typ.",
+      "nickTooLong": "Der Spitzname darf höchstens {max} Zeichen haben.",
+      "bioTooLong": "Die Bio darf höchstens {max} Zeichen haben.",
+      "badValue": "Ungültiger Wert.",
+      "noNickPermission": "Dem Bot fehlt auf diesem Server das Recht „Nickname ändern“.",
+      "noPermission": "Discord hat die Änderung abgelehnt (fehlendes Recht).",
+      "rateLimited": "Zu oft geändert – Discord erlaubt nur wenige Profiländerungen. Bitte später noch einmal versuchen.",
+      "failed": "Das Profil konnte nicht geändert werden. Bitte später noch einmal versuchen."
+    }
+  }
+}

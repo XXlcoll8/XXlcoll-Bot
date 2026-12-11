@@ -1,0 +1,18 @@
+{
+  "net": {
+    "badUrl": "Invalid address.",
+    "httpOnly": "Only http and https addresses.",
+    "credentials": "Addresses with login data are not allowed.",
+    "ports": "Only the standard ports 80 and 443.",
+    "local": "Local addresses are not allowed.",
+    "unreachable": "{host} is not reachable.",
+    "private": "Addresses in the local network are not allowed.",
+    "timeout": "The request timed out.",
+    "http": "HTTP {status} from {host}",
+    "tooLarge": "Response too large.",
+    "redirects": "Too many redirects.",
+    "badJson": "No valid response from {host}.",
+    "badType": "The address is not an image.",
+    "notFeed": "This is not an RSS or Atom feed."
+  }
+}

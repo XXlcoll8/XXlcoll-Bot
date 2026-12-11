@@ -1,0 +1,191 @@
+{
+  "utility": {
+    "notMember": "Dieses Mitglied ist nicht auf dem Server.",
+    "botCantSend": "Ich kann in <#{channel}> nicht posten (es fehlt „Kanal ansehen“, „Nachrichten senden“ oder „Links einbetten“).",
+    "botNeedsManageRoles": "Mir fehlt das Recht „Rollen verwalten“.",
+    "more": "… und {count} weitere",
+    "off": "aus",
+    "sticky": {
+      "none": "Es gibt noch keine Sticky-Nachrichten. Lege eine mit `/haftnachricht setzen` an.",
+      "plain": "Text",
+      "everyShort": { "one": "nach jeder Nachricht", "other": "nach {count} Nachrichten" },
+      "listTitle": "📌 Sticky-Nachrichten ({count}/{max})",
+      "removed": "Sticky-Nachricht in <#{channel}> entfernt.",
+      "notFound": "In <#{channel}> gibt es keine Sticky-Nachricht.",
+      "empty": "Der Text ist leer.",
+      "max": "Ein Server kann höchstens {max} Sticky-Nachrichten haben.",
+      "created": "Sticky-Nachricht für <#{channel}> gesetzt.",
+      "updated": "Sticky-Nachricht in <#{channel}> geändert."
+    },
+    "temprole": {
+      "badDuration": "Ungültige Dauer. Nutze z. B. `30m`, `12h` oder `7d` (1 Minute bis 365 Tage).",
+      "alreadyHas": "Das Mitglied hat <@&{role}> bereits dauerhaft.",
+      "max": "Ein Server kann höchstens {max} Zeitrollen haben.",
+      "auditAdd": "Zeitrolle für {duration}",
+      "auditRemove": "Zeitrolle vorzeitig entfernt",
+      "auditExpired": "Zeitrolle abgelaufen",
+      "logAdded": "⏳ Zeitrolle vergeben",
+      "logRemoved": "⏳ Zeitrolle entfernt",
+      "logExpired": "⌛ Zeitrolle abgelaufen",
+      "logStuck": "⚠️ Zeitrolle konnte nicht entfernt werden – bitte von Hand entfernen",
+      "role": "Rolle",
+      "notFound": "Dieses Mitglied hat diese Rolle nicht als Zeitrolle.",
+      "none": "Es gibt keine Zeitrollen.",
+      "listTitle": "⏳ Zeitrollen ({count})",
+      "removed": "<@&{role}> von <@{user}> entfernt.",
+      "failed": "Die Rolle konnte nicht vergeben werden. Steht meine Rolle darüber?",
+      "added": "<@{user}> hat <@&{role}> für {duration} (endet {until}).",
+      "extended": "<@&{role}> von <@{user}> verlängert: {duration} ab jetzt (endet {until})."
+    },
+    "autothread": {
+      "none": "Auto-Threads sind in keinem Kanal aktiv. Schalte sie mit `/auto-thread hinzufuegen` ein.",
+      "fromMessage": "Anfang der Nachricht",
+      "listTitle": "🧵 Auto-Threads ({count}/{max})",
+      "removed": "Auto-Threads in <#{channel}> ausgeschaltet.",
+      "notFound": "In <#{channel}> sind Auto-Threads nicht aktiv.",
+      "max": "Höchstens {max} Kanäle können Auto-Threads haben.",
+      "added": "Jede neue Nachricht in <#{channel}> bekommt jetzt einen eigenen Thread.",
+      "botMissing": "Mir fehlt in diesem Kanal „Öffentliche Threads erstellen“ oder „Nachrichtenverlauf lesen“."
+    },
+    "autopublish": {
+      "logLimited": "📢 Auto-Veröffentlichen pausiert",
+      "limitedReason": "Discord erlaubt {limit} Veröffentlichungen je Kanal und Stunde – weitere Nachrichten in dieser Stunde werden nicht veröffentlicht.",
+      "none": "Auto-Veröffentlichen ist in keinem Kanal aktiv. Schalte es mit `/auto-veroeffentlichen hinzufuegen` ein.",
+      "listTitle": "📢 Auto-Veröffentlichen ({count}/{max})",
+      "notAnnouncement": "Das geht nur in Ankündigungskanälen.",
+      "removed": "Auto-Veröffentlichen in <#{channel}> ausgeschaltet.",
+      "notFound": "In <#{channel}> ist Auto-Veröffentlichen nicht aktiv.",
+      "max": "Höchstens {max} Kanäle können Auto-Veröffentlichen nutzen.",
+      "added": "Neue Nachrichten in <#{channel}> werden jetzt automatisch veröffentlicht (Discord erlaubt {limit} pro Stunde).",
+      "botMissing": "Mir fehlt in diesem Kanal „Nachrichten verwalten“ – das brauche ich, um Nachrichten anderer zu veröffentlichen."
+    },
+    "birthday": {
+      "default": "🎉 Alles Gute zum Geburtstag, {user}! Hab einen wunderschönen Tag!",
+      "defaultAge": "🎉 Alles Gute zum Geburtstag, {user}! {age} Jahre – hab einen wunderschönen Tag!",
+      "title": "🎂 Alles Gute zum Geburtstag!",
+      "auditAdd": "Geburtstagsrolle (24 Stunden)",
+      "auditRemove": "Geburtstag ist vorbei",
+      "invalid": "Dieses Datum gibt es nicht.",
+      "full": "Dieser Server kann keine weiteren Geburtstage speichern.",
+      "saved": "Dein Geburtstag ist gespeichert: **{date}**.",
+      "savedAge": "Dein Geburtstag ist gespeichert: **{date}**. Dein Alter wird in der Glückwunsch-Nachricht gezeigt.",
+      "noChannelYet": "Dieser Server hat noch keinen Geburtstagskanal eingestellt.",
+      "removed": "Dein Geburtstag wurde gelöscht.",
+      "notSetSelf": "Du hast keinen Geburtstag eingetragen. Nutze `/geburtstag setzen`.",
+      "notSet": "<@{user}> hat keinen Geburtstag eingetragen.",
+      "show": "🎂 <@{user}>: **{date}**",
+      "today": "– heute! 🎉",
+      "inDays": { "one": "– in 1 Tag", "other": "– in {count} Tagen" },
+      "age": "(wird {age})",
+      "none": "Noch niemand hat einen Geburtstag eingetragen. Nutze `/geburtstag setzen`.",
+      "listTitle": "🎂 Nächste Geburtstage",
+      "needManageGuild": "Dafür brauchst du das Recht „Server verwalten“.",
+      "emptyMessage": "Die Nachricht ist leer.",
+      "configSaved": "🎂 Geburtstags-Einstellungen gespeichert",
+      "configTitle": "🎂 Geburtstags-Einstellungen",
+      "fChannel": "Kanal",
+      "fRole": "Rolle (24 Stunden)",
+      "fHour": "Uhrzeit",
+      "fMessage": "Nachricht",
+      "defaultText": "Standardtext in der Server-Sprache",
+      "moduleOff": "Das Modul Geburtstage ist auf diesem Server ausgeschaltet."
+    }
+  },
+  "commands": {
+    "sticky": {
+      "name": "haftnachricht",
+      "description": "Sticky-Nachrichten, die immer ganz unten im Kanal stehen",
+      "options": {
+        "set": {
+          "name": "setzen", "description": "Sticky-Nachricht eines Kanals setzen oder ändern",
+          "options": {
+            "channel": { "name": "kanal", "description": "Kanal" },
+            "text": { "name": "text", "description": "Text (\\n = neue Zeile)" },
+            "embed": { "name": "embed", "description": "Als Embed anzeigen" },
+            "every": { "name": "alle", "description": "Erst nach so vielen neuen Nachrichten neu posten (Standard 1)" }
+          }
+        },
+        "remove": { "name": "entfernen", "description": "Sticky-Nachricht eines Kanals entfernen", "options": { "channel": { "name": "kanal", "description": "Kanal" } } },
+        "list": { "name": "liste", "description": "Alle Sticky-Nachrichten anzeigen" }
+      }
+    },
+    "temprole": {
+      "name": "zeitrolle",
+      "description": "Eine Rolle für begrenzte Zeit vergeben",
+      "options": {
+        "add": {
+          "name": "hinzufuegen", "description": "Einem Mitglied eine Rolle für begrenzte Zeit geben",
+          "options": {
+            "member": { "name": "mitglied", "description": "Mitglied" },
+            "role": { "name": "rolle", "description": "Rolle" },
+            "duration": { "name": "dauer", "description": "Dauer, z. B. 30m, 12h, 7d" },
+            "reason": { "name": "grund", "description": "Grund" }
+          }
+        },
+        "remove": {
+          "name": "entfernen", "description": "Eine Zeitrolle sofort wegnehmen",
+          "options": { "member": { "name": "mitglied", "description": "Mitglied" }, "role": { "name": "rolle", "description": "Rolle" } }
+        },
+        "list": { "name": "liste", "description": "Zeitrollen anzeigen", "options": { "member": { "name": "mitglied", "description": "Nur dieses Mitglied" } } }
+      }
+    },
+    "autothread": {
+      "name": "auto-thread",
+      "description": "Für jede neue Nachricht in einem Kanal einen Thread erstellen",
+      "options": {
+        "add": {
+          "name": "hinzufuegen", "description": "Auto-Threads in einem Kanal einschalten (oder ändern)",
+          "options": {
+            "channel": { "name": "kanal", "description": "Kanal" },
+            "name": { "name": "name", "description": "Thread-Name mit {user} {date} (leer = Anfang der Nachricht)" },
+            "archive": {
+              "name": "archivieren", "description": "Archivieren nach Inaktivität",
+              "choices": { "60": "1 Stunde", "1440": "24 Stunden", "4320": "3 Tage", "10080": "1 Woche" }
+            }
+          }
+        },
+        "remove": { "name": "entfernen", "description": "Auto-Threads in einem Kanal ausschalten", "options": { "channel": { "name": "kanal", "description": "Kanal" } } },
+        "list": { "name": "liste", "description": "Kanäle mit Auto-Threads anzeigen" }
+      }
+    },
+    "autopublish": {
+      "name": "auto-veroeffentlichen",
+      "description": "Neue Nachrichten in Ankündigungskanälen automatisch veröffentlichen",
+      "options": {
+        "add": { "name": "hinzufuegen", "description": "In einem Ankündigungskanal automatisch veröffentlichen", "options": { "channel": { "name": "kanal", "description": "Kanal" } } },
+        "remove": { "name": "entfernen", "description": "Automatisches Veröffentlichen in einem Kanal beenden", "options": { "channel": { "name": "kanal", "description": "Kanal" } } },
+        "list": { "name": "liste", "description": "Automatisch veröffentlichte Kanäle anzeigen" }
+      }
+    },
+    "birthday": {
+      "name": "geburtstag",
+      "description": "Geburtstage: eigenen eintragen, nächste ansehen",
+      "options": {
+        "set": {
+          "name": "setzen", "description": "Deinen Geburtstag eintragen",
+          "options": {
+            "day": { "name": "tag", "description": "Tag (1-31)" },
+            "month": { "name": "monat", "description": "Monat (1-12)" },
+            "year": { "name": "jahr", "description": "Geburtsjahr – nur, wenn dein Alter gezeigt werden soll" }
+          }
+        },
+        "remove": { "name": "entfernen", "description": "Deinen Geburtstag löschen" },
+        "show": { "name": "anzeigen", "description": "Einen Geburtstag anzeigen", "options": { "member": { "name": "mitglied", "description": "Mitglied (leer = du)" } } },
+        "list": { "name": "liste", "description": "Die nächsten 10 Geburtstage" },
+        "config": {
+          "name": "einstellungen", "description": "Einstellungen: Kanal, Rolle, Uhrzeit, Nachricht (Server verwalten)",
+          "options": {
+            "channel": { "name": "kanal", "description": "Kanal für Glückwünsche" },
+            "role": { "name": "rolle", "description": "Geburtstagsrolle (für 24 Stunden)" },
+            "hour": { "name": "stunde", "description": "Stunde des Posts in der Server-Zeitzone (0-23)" },
+            "message": { "name": "nachricht", "description": "Nachricht mit {user} {age} (- = Standardtext)" },
+            "clear": {
+              "name": "zuruecksetzen", "description": "Eine Einstellung ausschalten / zurücksetzen",
+              "choices": { "channel": "Kanal", "role": "Rolle", "message": "Nachricht" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

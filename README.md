@@ -1,6 +1,8 @@
 # XXlcoll Bot
 
-Discord-Bot für Gaming-/Deal-Server: **Gratis-Spiele und Rabatte** von Steam, Epic Games, GOG, Humble, Fanatical, Ubisoft, EA, PlayStation, Xbox, Switch u. a., **Honeypot** gegen Spam-Bots und gehackte Accounts, **Automod** und komplettes **Server-Management** (Moderation, Logs, Begrüßung, Rollen, Tickets, Gewinnspiele) – dazu Level-System, Reaktionsrollen, Auto-Antworten, Starboard, YouTube-Benachrichtigungen, geplante Nachrichten, Zähler-Kanäle und Server-Statistiken. Alles lässt sich im **Web-Dashboard im Discord-Stil** einstellen, die Anmeldung läuft über das eigene Discord-Konto.
+Discord-Bot für Gaming-/Deal-Server: **Gratis-Spiele und Rabatte** von Steam, Epic Games, GOG, Humble, Fanatical, Ubisoft, EA, PlayStation, Xbox, Switch u. a., **Honeypot** gegen Spam-Bots und gehackte Accounts, **Automod** und komplettes **Server-Management** (Moderation, Logs, Begrüßung, Rollen, Tickets, Gewinnspiele) – dazu Level-System, Reaktionsrollen, Auto-Antworten, Starboard, **Social-Media-Benachrichtigungen** (YouTube, Twitch, Kick, TikTok, Instagram, X, Threads, Bluesky, Mastodon, Reddit, Steam-News, GitHub, RSS), geplante Nachrichten, Zähler-Kanäle und Server-Statistiken. Alles lässt sich im **Web-Dashboard im Discord-Stil** einstellen, die Anmeldung läuft über das eigene Discord-Konto.
+
+**Sprachen:** Englisch und Deutsch. Jeder Server stellt seine Bot-Sprache mit `/language` (deutsch: `/sprache`) oder im Dashboard unter „Logs & Tickets“ ein. Danach richten sich Posts, Logs und Standardtexte. Private Antworten kommen in der Discord-Sprache des jeweiligen Mitglieds, und die Befehle zeigt Discord ebenfalls in dieser Sprache an (`/free` bzw. `/gratis`). Das Dashboard hat oben rechts einen eigenen Sprachumschalter. Weitere Sprachen: einen Ordner `src/locales/<sprache>/` mit denselben Dateien anlegen.
 
 ## Einrichtung (einmalig, ca. 5 Minuten)
 
@@ -25,6 +27,7 @@ Discord-Bot für Gaming-/Deal-Server: **Gratis-Spiele und Rabatte** von Steam, E
 /honeypot erstellen name:chat-regeln-2
 /dealfeed gratis-kanal kanal:#gratis-spiele
 /dealfeed rabatt-kanal kanal:#deals
+/sprache English                     (Bot-Sprache des Servers; Englisch: /language)
 /dealfeed jetzt
 /setup willkommen kanal:#willkommen
 /rollenpanel kanal:#rollen titel:Benachrichtigungen rolle1:@Epic-Gratis rolle2:@Steam-Deals
@@ -37,20 +40,27 @@ Discord-Bot für Gaming-/Deal-Server: **Gratis-Spiele und Rabatte** von Steam, E
 
 | Bereich | Befehle | Was passiert |
 |---|---|---|
-| **Gratis-Spiele** | `/gratis [plattform]`, `/epic` | Epic (jetzt + nächste Woche), Steam, GOG, Ubisoft, EA, Battle.net, itch.io, PlayStation, Xbox, Switch, Mobile |
+| **Gratis-Spiele** | `/gratis` (`/free`) `[plattform]`, `/epic` | Epic (jetzt + nächste Woche), Steam, GOG, Ubisoft, EA, Battle.net, itch.io, PlayStation, Xbox, Switch, Mobile |
 | **Rabatte** | `/deals [shop] [min_rabatt] [max_preis]`, `/steam-angebote`, `/preis spiel` | Top-Deals aus 14 Shops, Steam mit Euro-Preisen, Preisvergleich mit Allzeit-Tiefstpreis |
-| **Deal-Feed** | `/dealfeed …` | Postet neue Gratis-Spiele/Rabatte automatisch (alle 30 Min), mit Rollen-Ping je Plattform, ohne Dubletten |
+| **Deal-Feed** | `/dealfeed …` | Postet neue Gratis-Spiele/Rabatte automatisch (alle 30 Min), mit Rollen-Ping je Plattform, ohne Dubletten. In Ankündigungskanälen wird automatisch veröffentlicht (andere Server können folgen), abgelaufene Aktionen werden grau als „Abgelaufen“ markiert. Gratis-Quellen: Epic (auch Sonderaktionen außerhalb des Wochen-Spiels), Steam, GOG, Ubisoft, EA, Battle.net, itch.io, IndieGala/DRM-frei, andere PC-Launcher und – wenn eingeschaltet – frische Gratis-DLCs/Items; Konsolen und Mobile zuschaltbar. `/dealfeed sprache` bzw. Dashboard → Deal-Feed → Darstellung: Posts und die Deal-Befehle auf **Englisch** (Titel/Beschreibungen von Epic und Steam dann ebenfalls englisch; Preise bleiben € bzw. $) |
+| **Wunschliste** | `/wunschliste hinzufuegen/entfernen/liste/leeren` | Steam-Spiele merken (optional mit Zielpreis). Der Bot schreibt per Direktnachricht, wenn der Preis fällt oder das Spiel bei Epic/GamerPower gratis ist. Geht auch direkt in der DM mit dem Bot |
 | **Honeypot** | `/honeypot erstellen/setzen/aktion/ausnahme/dm/aus/status` | Wer in den Köder-Kanal schreibt, wird automatisch softgebannt (Standard), gebannt, gekickt oder stummgeschaltet; seine Nachrichten werden gelöscht |
 | **Automod** | `/automod …` | Scam-/Phishing-Links (Fake-Discord/Steam, IP-Logger, Nitro-Köder), gleiche Nachricht in ≥3 Kanälen (gehackter Account), Spam-Flut, Massen-Erwähnungen, fremde Einladungen, Wortfilter, Mindest-Kontoalter |
-| **Moderation** | `/ban /softban /unban /kick /timeout /untimeout /warn /verwarnungen /verwarnung-entfernen /clear /purge-user /slowmode /lock /unlock /nick` | mit Rollen-Hierarchie-Prüfung, DM an Betroffene und Log |
-| **Logs** | `/setup log`, `/setup nachrichtenlog` | Moderationsaktionen, Beitritte/Austritte (mit Kontoalter), gelöschte und bearbeitete Nachrichten |
+| **Moderation** | `/ban [dauer] /softban /unban /kick /timeout /untimeout /warn /verwarnungen /verwarnung-entfernen /clear /purge-user /slowmode /lock /unlock /nick` | mit Rollen-Hierarchie-Prüfung, DM an Betroffene und Log |
+| **Logs** | `/setup log`, `/setup nachrichtenlog` | Moderationsaktionen, Beitritte/Austritte (mit Kontoalter), gelöschte und bearbeitete Nachrichten, Massenlöschungen (mit Textdatei der gelöschten Nachrichten) |
 | **Begrüßung** | `/setup willkommen/abschied/autorolle` | Platzhalter `{user} {name} {server} {count}` |
-| **Rollen** | `/rollenpanel`, `/verifizierung` | Selbst-Rollen per Button, Verifizierungs-Button |
-| **Tickets** | `/ticket panel/kategorie/support-rolle/hinzufuegen/schliessen` | privater Kanal pro Ticket, Verlauf als Datei ins Log |
-| **Gewinnspiele** | `/giveaway start/ende/reroll/liste` | z. B. Spiele-Keys verlosen, Teilnahme per Button |
+| **Rollen** | `/rollenpanel`, `/verifizierung` | Selbst-Rollen per Button, Verifizierungs-Button (optional mit Captcha: Code abtippen) |
+| **Raid-Schutz** | `/lockdown an/aus/status` | Erkennt Beitrittswellen (z. B. 10 in 30 Sekunden) und kickt bzw. stummt die Welle; optional sperrt der Bot den ganzen Server, bis der Schutzmodus endet. Alte Kanal-Rechte werden beim Entsperren genau wiederhergestellt |
+| **Sprachkanäle** | – (Dashboard) | Join-to-Create: eigener Sprachkanal beim Betreten des Erstellen-Kanals, verschwindet wenn leer. XP pro Minute im Sprachkanal (nicht allein, nicht stumm). Sprachminuten in der Statistik |
+| **Mitspieler-Suche** | `/lfg spiel plaetze [wann] [info]` | Post mit Mitmachen/Austreten, meldet „Gruppe voll“, schließt nach 24 h |
+| **Vorschläge** | `/vorschlag neu/status` | Vorschlag mit 👍/👎 (eine Stimme je Mitglied) und Diskussions-Thread; Team setzt Status (angenommen, abgelehnt, umgesetzt …) |
+| **Erinnerungen** | `/erinnerung neu/liste/loeschen` | „Erinnere mich in 2h an …“ – im Kanal oder per DM, auch direkt in der DM mit dem Bot |
+| **Tickets** | `/ticket panel/kategorie/support-rolle/hinzufuegen/schliessen` | privater Kanal pro Ticket, optional Formular beim Öffnen (bis 5 Fragen), „Übernehmen“-Knopf fürs Team, Rückfrage vor dem Schließen, Verlauf als HTML-Datei ins Log |
+| **Gewinnspiele** | `/giveaway start/ende/reroll/liste` | z. B. Spiele-Keys verlosen, Teilnahme per Button. Optional: nur mit Rolle, ab Level, nach X Tagen auf dem Server; Bonus-Lose für eine Rolle; Keys hinterlegen – nur der Gewinner sieht seinen Key per „Key aufdecken“ |
 | **Level-System** | `/rang [mitglied]`, `/rangliste` | XP pro Nachricht mit Abklingzeit, Level-Up-Nachricht (gleicher Kanal, fester Kanal oder DM), Belohnungsrollen ab Level X |
 | **Tags** | `/tag name [fuer]` | Textbausteine aus dem Dashboard, mit Autovervollständigung |
-| **Nur im Dashboard** | – | Reaktionsrollen (normal / nur eine / nur hinzufügen), Auto-Antworten, Starboard, YouTube-Benachrichtigungen, geplante Nachrichten (einmalig/täglich/wöchentlich), Zähler-Kanäle, automatische Strafen ab X Verwarnungen, Statistiken |
+| **Social Media** | `/socials hinzufuegen/entfernen/kanal/test/liste` | Neue Videos und Beiträge (alle 10 Min.) und Livestreams (alle 2 Min.) melden, pro Konto eigener Kanal, eigene Rolle und eigener Text; bei Stream-Ende wird die Meldung auf „Stream beendet“ geändert |
+| **Nur im Dashboard** | – | Reaktionsrollen (normal / nur eine / nur hinzufügen), Auto-Antworten, Starboard, geplante Nachrichten (einmalig/täglich/wöchentlich), Zähler-Kanäle, automatische Strafen ab X Verwarnungen, Statistiken |
 | **Sonstiges** | `/ankuendigung`, `/sag`, `/userinfo`, `/serverinfo`, `/avatar`, `/ping`, `/hilfe` | |
 
 ## Dashboard
@@ -82,7 +92,7 @@ Das Web-Dashboard ist im Stil von Discord gebaut: links eine Server-Leiste, dane
 | Übersicht | Übersicht, **Statistiken** (Mitgliederverlauf, Nachrichten pro Tag, Beitritte/Austritte, aktivste Zeiten als Heatmap, Top-Kanäle und -Mitglieder, beliebteste Befehle; 7/30/90 Tage, auch als Tabelle), Aktivitätsprotokoll |
 | Schutz | Honeypot, Automod, Moderation (automatische Strafen ab X Verwarnungen, Verwarnungen verwalten) |
 | Community | Begrüßung, Level-System mit Rangliste, Reaktionsrollen, Auto-Antworten & Tags, Starboard |
-| Inhalte | Deal-Feed, YouTube, Nachricht senden, geplante Nachrichten, Gewinnspiele |
+| Inhalte | Deal-Feed, **Social Media**, Nachricht senden, geplante Nachrichten, Gewinnspiele |
 | Server | Logs & Tickets, Zähler-Kanäle |
 
 Änderungen gelten sofort. Ungespeicherte Änderungen zeigt die Leiste unten, gespeichert wird mit *Änderungen speichern* oder Strg+S.
@@ -101,7 +111,25 @@ Das Web-Dashboard ist im Stil von Discord gebaut: links eine Server-Leiste, dane
 
 - `DASHBOARD_PORT` wählt einen anderen Port.
 - `DASHBOARD=aus` schaltet das Dashboard ab.
-- `STATS_TZ` legt die Zeitzone der Statistiken fest (Standard `Europe/Berlin`).
+- Zeitzone, Shop-Region (Währung), Farbe/Fußzeile der Posts, abschaltbare Module und ein eigenes Bot-Profil (Spitzname, Avatar, Banner) stellt jeder Server im Dashboard unter „Anpassung“ ein. `STATS_TZ` ist nur noch der Rückfall.
+- Optional in `.env`: `SUPPORT_URL` (Link zum Support-Server) und `TOPGG_TOKEN` (Serverzahl an top.gg melden; Eintragstexte in `branding/topgg.md`).
+
+## Social Media
+
+| Plattform | Was eintragen | Nötig |
+|---|---|---|
+| YouTube | Kanal-Link, @Handle oder UC…-ID | nichts (offizieller RSS-Feed) |
+| Twitch | Name oder Link | nichts (öffentliche Kanalseite); genauer mit `TWITCH_CLIENT_ID`/`TWITCH_CLIENT_SECRET` |
+| Kick | Name oder Link | `KICK_CLIENT_ID`/`KICK_CLIENT_SECRET` (kostenlose App auf kick.com) |
+| Bluesky | name.bsky.social oder Profil-Link | nichts |
+| Mastodon / Fediverse | @name@instanz.social | nichts |
+| Reddit | r/subreddit oder u/nutzer | nichts (Reddit begrenzt Abrufe, „HTTP 429“ erledigt sich meist von selbst) |
+| Steam-News | Store-Link oder App-ID | nichts |
+| GitHub | besitzer/projekt | nichts (neue Releases) |
+| RSS-Feed | Feed-Adresse | nichts – Blogs, News, Podcasts … |
+| TikTok, Instagram, X, Threads | Feed-Adresse eines RSS-Dienstes (z. B. rss.app) – oder nur den Namen, wenn `RSSHUB_URL` auf ein eigenes RSSHub zeigt | Diese Plattformen bieten keinen offenen Feed und keine kostenlose API |
+
+Beim Hinzufügen gilt alles Vorhandene als bekannt, gemeldet wird nur Neues. Mit *Test* (Dashboard) bzw. `/socials test` siehst du sofort, wie die Meldung aussieht. Feed-Adressen im lokalen Netz (localhost, 192.168.…) nimmt der Bot nicht an. Frühere YouTube-Einstellungen wurden automatisch übernommen.
 
 ## Datenquellen (alle ohne API-Schlüssel)
 
@@ -110,9 +138,25 @@ Das Web-Dashboard ist im Stil von Discord gebaut: links eine Server-Leiste, dane
 - **GamerPower** – Gratis-Aktionen aller Plattformen
 - **CheapShark** – Preise aus ~30 PC-Shops (in USD; im Shop gilt der Euro-Preis)
 
-## Dauerbetrieb
+## Dauerbetrieb (Homeserver)
 
-Der Bot läuft nur, solange `start-bot.bat` offen ist. Für 24/7 entweder einen Rechner/Raspberry Pi durchlaufen lassen oder auf einen kleinen Server/VPS legen (Node ≥ 22, `npm install`, `npm run deploy`, dann `npm start`, z. B. mit `pm2`). Daten liegen in `data/db.json` – diese Datei sichern.
+Der Bot läuft rund um die Uhr auf dem Proxmox-Homeserver, unabhängig vom PC:
+
+| | |
+|---|---|
+| Container | Proxmox CT **103 „xxlcoll-bot“** (Debian 13, 2 Kerne, 2 GB RAM, startet beim Booten) |
+| Adresse | `192.168.178.117` – Dashboard: <http://192.168.178.117:3080> (`dashboard-oeffnen.bat` öffnet es mit Schlüssel) |
+| Bot | `/opt/xxlcoll-bot`, Dienst `xxlcoll-bot` (Benutzer `xxlcoll`, Neustart bei Absturz) |
+| RSSHub | Docker-Container `rsshub` (nur `127.0.0.1:1200`) für TikTok, Instagram, Threads |
+| Daten | `/opt/xxlcoll-bot/data/db.json` – **die gültige Datenbank liegt jetzt auf dem Server**, die Kopie im PC-Ordner ist veraltet |
+
+- **Änderungen übertragen:** `server-aktualisieren.bat` (testet, kopiert den Code, registriert die Befehle, startet neu). `.env` und `data` werden dabei nicht überschrieben.
+- **Logs ansehen:** `ssh -i %USERPROFILE%\.ssh\xxlcoll_bot root@192.168.178.117 journalctl -u xxlcoll-bot -f`
+- **Neustart:** dasselbe mit `systemctl restart xxlcoll-bot`
+- **Auf dem PC:** `start-bot.bat` startet nicht mehr (`BOT_HOST=xxlcoll-bot` in der `.env`), damit der Bot nicht doppelt läuft. Ausnahme: `node src\index.js --hier`.
+- X (Twitter) über RSSHub braucht dort `TWITTER_AUTH_TOKEN` eines X-Kontos (Docker-Variable am Container `rsshub`).
+- Sicherheitsupdates installiert der Container automatisch (unattended-upgrades). RSSHub holt sich jeden Montag gegen 4:30 Uhr die neueste Version; startet sie nicht, läuft die alte weiter.
+- Sind die Deal-Quellen kurz nicht erreichbar (z. B. nächtliche Zwangstrennung), versucht der Bot es nach 3 Sekunden und nach 2 Minuten erneut, statt 30 Minuten zu warten.
 
 ## Tests
 

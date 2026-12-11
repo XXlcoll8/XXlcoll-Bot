@@ -1,0 +1,163 @@
+{
+  "moderation": {
+    "noReason": "No reason given",
+    "notMember": "This member isn't on the server.",
+    "ban": {
+      "badDuration": "Invalid duration (1 minute to 365 days, e.g. `12h`, `7d`).",
+      "dm": "🔨 You were banned from **{server}**.\nReason: {reason}",
+      "dmTimed": "🔨 You were banned from **{server}** for **{duration}**.\nReason: {reason}",
+      "auditFor": " (for {duration})",
+      "title": "🔨 Banned",
+      "titleTimed": "🔨 Banned (temporary)",
+      "done": "**{user}** was banned.",
+      "doneTimed": "**{user}** was banned for {duration} (until {until})."
+    },
+    "softban": {
+      "title": "🧹 Softban",
+      "done": "**{user}** was removed and their messages from the last 24 h were deleted."
+    },
+    "unban": {
+      "title": "♻️ Unbanned",
+      "done": "**{user}** was unbanned.",
+      "notFound": "No ban found for this ID."
+    },
+    "kick": {
+      "dm": "👢 You were kicked from **{server}**.\nReason: {reason}",
+      "title": "👢 Kicked",
+      "done": "**{user}** was kicked."
+    },
+    "timeout": {
+      "badDuration": "Invalid duration. Examples: `10m`, `2h`, `1d` (max. 28 days).",
+      "dm": "🔇 You've been timed out on **{server}** for {duration}.\nReason: {reason}",
+      "title": "🔇 Timeout",
+      "done": "**{user}** is timed out for {duration}."
+    },
+    "untimeout": {
+      "audit": "Lifted by {mod}",
+      "title": "🔊 Timeout removed",
+      "done": "Removed the timeout for **{user}**."
+    },
+    "warn": {
+      "noBots": "Bots can't be warned.",
+      "full": "**{user}** already has {max} warnings – I don't store more. Remove old ones first with `/remove-warning`.",
+      "cooldown": "Please wait {seconds} more seconds before the next warning.",
+      "dm": "⚠️ You were warned on **{server}** (warning #{count}).\nReason: {reason}",
+      "title": "⚠️ Warning",
+      "done": { "one": "**{user}** warned – now has {count} warning.", "other": "**{user}** warned – now has {count} warnings." },
+      "auto": "\n⚖️ Automatic action: {action}"
+    },
+    "warnings": {
+      "title": "Warnings for {user}",
+      "none": "No warnings. 👍"
+    },
+    "unwarn": {
+      "self": "You can't remove your own warnings.",
+      "notFound": "No warning with this ID.",
+      "title": "🧽 Warning(s) removed",
+      "done": { "one": "Removed {count} warning from **{user}**.", "other": "Removed {count} warnings from **{user}**." }
+    },
+    "clear": {
+      "title": "🧹 Messages deleted",
+      "done": { "one": "Deleted {count} message.", "other": "Deleted {count} messages." },
+      "tooOld": " (Discord can't bulk-delete messages older than 14 days.)"
+    },
+    "purgeUser": {
+      "needGlobal": "You need “Manage Messages” on the whole server for this, not just in this channel.",
+      "title": "🧹 Member's messages deleted",
+      "done": { "one": "Deleted {count} message from **{user}** (only those the bot has seen since it started).", "other": "Deleted {count} messages from **{user}** (only those the bot has seen since it started)." }
+    },
+    "slowmode": {
+      "audit": "Slowmode by {mod}",
+      "on": { "one": "Slowmode in <#{channel}>: {count} second.", "other": "Slowmode in <#{channel}>: {count} seconds." },
+      "off": "Slowmode in <#{channel}> off."
+    },
+    "lock": {
+      "defaultReason": "Channel locked",
+      "notice": "🔒 This channel has been locked.\n**Reason:** {reason}",
+      "title": "🔒 Channel locked",
+      "done": "<#{channel}> locked."
+    },
+    "unlock": {
+      "notice": "🔓 This channel is open again.",
+      "title": "🔓 Channel unlocked",
+      "done": "<#{channel}> unlocked."
+    },
+    "nick": {
+      "audit": "by {mod}",
+      "done": "Nickname changed."
+    },
+    "tempban": {
+      "audit": "Temporary ban expired",
+      "title": "⏱️ Ban expired – unbanned"
+    }
+  },
+  "modlog": {
+    "member": "Member",
+    "by": "By",
+    "reason": "Reason",
+    "f": {
+      "duration": "Duration",
+      "ends": "Ends",
+      "count": "Count",
+      "id": "ID",
+      "removed": "Removed",
+      "channel": "Channel",
+      "onlyFrom": "Only from",
+      "channels": "Channels",
+      "action": "Action",
+      "content": "Content",
+      "message": "Message",
+      "caughtTotal": "Total caught",
+      "accountAge": "Account age",
+      "minimum": "Minimum",
+      "newMembers": "New members",
+      "protection": "Protection mode",
+      "lockdown": "Lockdown",
+      "unlocked": "Unlocked"
+    },
+    "msg": {
+      "deletedTitle": "🗑️ Message deleted",
+      "editedTitle": "✏️ Message edited",
+      "author": "Author",
+      "unknown": "unknown",
+      "channel": "Channel",
+      "content": "Content",
+      "emptyOrAttachment": "*(empty / attachment only)*",
+      "attachments": "Attachments",
+      "before": "Before",
+      "after": "After",
+      "empty": "*(empty)*",
+      "bulkTitle": { "one": "🧹 {count} message deleted at once", "other": "🧹 {count} messages deleted at once" },
+      "logged": "Logged with content",
+      "loggedValue": "{count} (only messages since the bot last started)",
+      "from": "From",
+      "fileAttachments": "Attachments: {names}",
+      "fileName": "deleted"
+    }
+  },
+  "punish": {
+    "label": {
+      "softban": "Softban (ban + immediate unban, messages from the last 24 h deleted)",
+      "ban": "Ban (messages from the last 24 h deleted)",
+      "kick": "Kick",
+      "timeout": "Timeout",
+      "delete": "Delete messages only"
+    },
+    "needPerm": "For the action “{action}” you need the “{perm}” permission yourself.",
+    "cantBan": "Bot isn't allowed to ban this member (role/permissions).",
+    "cantKick": "Bot isn't allowed to kick this member (role/permissions).",
+    "cantTimeout": "Bot isn't allowed to time out this member (role/permissions).",
+    "softbanAudit": "Softban – unbanned immediately",
+    "kicked": { "one": "Kick, {count} message deleted", "other": "Kick, {count} messages deleted" },
+    "timedOut": { "one": "Timeout {duration}, {count} message deleted", "other": "Timeout {duration}, {count} messages deleted" },
+    "deleted": { "one": "{count} message deleted", "other": "{count} messages deleted" },
+    "error": "Error: {error}",
+    "warnRule": {
+      "reason": "Automatic: {count} warnings",
+      "dm": "⚠️ You've reached {count} warnings on **{server}**. Automatic action: {action}.",
+      "title": "⚖️ Automatic action",
+      "failed": "⚖️ Automatic action failed",
+      "moderator": "Rule: {count} warnings"
+    }
+  }
+}

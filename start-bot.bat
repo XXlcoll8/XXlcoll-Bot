@@ -22,10 +22,15 @@ call node src\deploy-commands.js || goto :fehler
 :loop
 echo Starte XXlcoll Bot ... (Fenster schliessen = Bot aus)
 node src\index.js
+if %errorlevel%==3 goto :woanders
 echo.
 echo Bot wurde beendet. Neustart in 10 Sekunden (Strg+C zum Abbrechen) ...
 timeout /t 10 >nul
 goto :loop
+
+:woanders
+pause
+exit /b 0
 
 :fehler
 echo.

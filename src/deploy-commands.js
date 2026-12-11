@@ -7,6 +7,7 @@
 const { REST, Routes } = require('discord.js');
 const { required } = require('./lib/env');
 const { loadCommands } = require('./commands');
+const { localizeCommand } = require('./lib/i18n');
 
 const token = required('DISCORD_TOKEN');
 const clientId = required('CLIENT_ID');
@@ -15,7 +16,7 @@ const clear = process.argv.includes('--clear');
 const guildOnly = process.argv.includes('--guild');
 
 (async () => {
-  const body = clear ? [] : [...loadCommands().values()].map((c) => c.data.toJSON());
+  const body = clear ? [] : [...loadCommands().values()].map((c) => localizeCommand(c.data.toJSON()))   // Grundsprache Englisch + Übersetzungen aus src/locales;
   const rest = new REST().setToken(token);
   if (guildOnly) {
     if (!guildId) throw new Error('--guild braucht GUILD_ID in der .env');

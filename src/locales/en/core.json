@@ -1,0 +1,73 @@
+{
+  "core": {
+    "noGuild": "❌ This only works on a server where XXlcoll Bot is a member. If only the commands were added, please invite the bot again completely.",
+    "error": "❌ Something went wrong. Please try again in a moment.",
+    "addedEvent": "➕ XXlcoll Bot was added to the server",
+    "hierarchy": {
+      "self": "You can't do that to yourself.",
+      "owner": "That doesn't work on the server owner.",
+      "higher": "This member has a role equal to or higher than yours.",
+      "bot": "My highest role is not above this member's – move the XXlcoll Bot role up."
+    },
+    "channelNotFound": "Channel not found.",
+    "channelMissing": "You are missing permissions in <#{channel}>: {perms}.",
+    "duration": {
+      "d": "d",
+      "h": "h",
+      "m": "min",
+      "s": "s"
+    },
+    "errorId": "❌ Something went wrong. Please try again in a moment. If it keeps happening, report error ID `{id}` with /feedback."
+  },
+  "perms": {
+    "ViewChannel": "View Channels",
+    "SendMessages": "Send Messages",
+    "EmbedLinks": "Embed Links",
+    "AttachFiles": "Attach Files",
+    "ReadMessageHistory": "Read Message History",
+    "AddReactions": "Add Reactions",
+    "UseExternalEmojis": "Use External Emojis",
+    "ManageMessages": "Manage Messages",
+    "ManageChannels": "Manage Channels",
+    "ManageRoles": "Manage Roles",
+    "ManageNicknames": "Manage Nicknames",
+    "ManageGuild": "Manage Server",
+    "ViewAuditLog": "View Audit Log",
+    "KickMembers": "Kick Members",
+    "BanMembers": "Ban Members",
+    "ModerateMembers": "Timeout Members",
+    "MentionEveryone": "Mention @everyone, @here and All Roles",
+    "SendMessagesInThreads": "Send Messages in Threads",
+    "CreatePublicThreads": "Create Public Threads",
+    "Connect": "Connect",
+    "MoveMembers": "Move Members",
+    "Administrator": "Administrator",
+    "ManageWebhooks": "Manage Webhooks"
+  },
+  "rolepolicy": {
+    "noRole": "Role doesn't exist",
+    "cantGrant": "I can't assign @{role} (it's above my role or belongs to an app)",
+    "dangerous": "@{role} has management or moderation permissions and is therefore never assigned automatically",
+    "needManageRoles": "You need the \"Manage Roles\" permission on the server for this",
+    "notBelow": "@{role} is not below your own highest role",
+    "needMention": "To mention @{role} you need the \"Mention @everyone, @here and All Roles\" permission (or the role must be mentionable)"
+  },
+  "defaults": {
+    "welcome": {
+      "message": "Welcome {user} to **{server}**! You are member #{count}. 🎮",
+      "leaveMessage": "**{name}** has left the server."
+    },
+    "leveling": {
+      "message": "🎉 {user} is now **level {level}**!"
+    },
+    "socials": {
+      "postMessage": "{emoji} **{author}** {action}!",
+      "liveMessage": "🔴 **{author}** is now live on {platform}!"
+    }
+  },
+  "language": {
+    "current": "🌐 The bot language on this server is **{name}**.",
+    "set": "The bot now speaks **{name}** on this server. Messages, posts and the default texts follow this language; private answers use each member's Discord language.",
+    "choice": "Language"
+  }
+}

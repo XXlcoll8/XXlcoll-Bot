@@ -1,0 +1,18 @@
+{
+  "net": {
+    "badUrl": "Ungültige Adresse.",
+    "httpOnly": "Nur http- und https-Adressen.",
+    "credentials": "Adressen mit Zugangsdaten sind nicht erlaubt.",
+    "ports": "Nur die Standard-Ports 80 und 443.",
+    "local": "Lokale Adressen sind nicht erlaubt.",
+    "unreachable": "{host} ist nicht erreichbar.",
+    "private": "Adressen im lokalen Netz sind nicht erlaubt.",
+    "timeout": "Zeitüberschreitung beim Abruf.",
+    "http": "HTTP {status} bei {host}",
+    "tooLarge": "Antwort zu groß.",
+    "redirects": "Zu viele Weiterleitungen.",
+    "badJson": "Keine gültige Antwort von {host}.",
+    "badType": "Die Adresse liefert kein Bild.",
+    "notFeed": "Das ist kein RSS- oder Atom-Feed."
+  }
+}

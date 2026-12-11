@@ -25,6 +25,7 @@ const host = () => process.env.DASHBOARD_HOST?.trim() || '127.0.0.1';
 const enabled = () => !/^(0|aus|off|false|nein)$/i.test(process.env.DASHBOARD?.trim() ?? '');
 
 /** Link, der sich direkt anmeldet (Schlüssel steht im #-Teil und wird nie an den Server geschickt). */
-const link = (withKey = true) => `http://localhost:${port()}/${withKey ? '#key=' + getKey() : ''}`;
+const base = () => process.env.DASHBOARD_URL?.trim().replace(/\/+$/, '') || `http://localhost:${port()}`;
+const link = (withKey = true) => `${base()}/${withKey ? '#key=' + getKey() : ''}`;
 
 module.exports = { getKey, port, host, enabled, link, KEY_FILE };

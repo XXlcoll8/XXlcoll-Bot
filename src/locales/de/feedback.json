@@ -1,0 +1,168 @@
+{
+  "commands": {
+    "feedback": {
+      "name": "feedback",
+      "description": "Feedback, eine Frage oder einen Fehler an den Entwickler des Bots schicken",
+      "options": {
+        "text": {
+          "name": "text",
+          "description": "Deine Nachricht (10–1500 Zeichen)"
+        },
+        "type": {
+          "name": "art",
+          "description": "Worum geht es? (Standard: Feedback)",
+          "choices": {
+            "feedback": "Feedback",
+            "question": "Frage",
+            "bug": "Fehlermeldung"
+          }
+        }
+      }
+    }
+  },
+  "feedback": {
+    "tooShort": "Bitte schreib mindestens 10 Zeichen.",
+    "limitUser": "Du hast in dieser Stunde schon 3 Nachrichten geschickt. Bitte versuch es später noch einmal.",
+    "limitTotal": "Gerade kommt zu viel Feedback an. Bitte versuch es etwas später noch einmal.",
+    "failed": "Dein Feedback konnte nicht zugestellt werden. Bitte versuch es später noch einmal.",
+    "sent": "Danke! Dein Feedback wurde an den Entwickler geschickt.",
+    "sentId": "Anfrage **#{id}** – die Antwort bekommst du per DM und im Dashboard unter **Feedback & Fragen**.",
+    "directDm": "Du kannst dem Entwickler auch direkt schreiben: {owner}",
+    "support": "Fragen oder Ideen? Komm auf den Support-Server: {url}",
+    "supportButton": "Support-Server",
+    "types": {
+      "feedback": "Feedback",
+      "question": "Frage",
+      "bug": "Fehlermeldung"
+    },
+    "statuses": {
+      "open": "Offen",
+      "answered": "Beantwortet",
+      "closed": "Erledigt"
+    },
+    "dm": {
+      "titles": {
+        "feedback": "💬 Neues Feedback #{id}",
+        "question": "❓ Neue Frage #{id}",
+        "bug": "🐞 Neue Fehlermeldung #{id}"
+      },
+      "followUpTitle": "↩️ Neue Nachricht zu Anfrage #{id}",
+      "server": "Server",
+      "user": "Von",
+      "language": "Sprache",
+      "type": "Art",
+      "source": "Quelle",
+      "sources": {
+        "command": "Befehl",
+        "dashboard": "Dashboard"
+      },
+      "request": "Anfrage",
+      "status": "Status",
+      "lastReply": "Deine letzte Antwort",
+      "noServer": "Direktnachricht"
+    },
+    "owner": {
+      "reply": "Antworten",
+      "close": "Erledigt",
+      "reopen": "Wieder öffnen",
+      "modalTitle": "Antwort auf #{id}",
+      "modalLabel": "Deine Antwort",
+      "onlyDm": "Bitte in der DM mit dem Bot benutzen.",
+      "notFound": "Anfrage #{id} gibt es nicht mehr.",
+      "replySent": "Antwort auf Anfrage #{id} an {user} geschickt.",
+      "replyNoDm": "Antwort auf Anfrage #{id} gespeichert, aber die DM an {user} ging nicht (DMs geschlossen). Sie steht im Dashboard unter „Meine Anfragen“.",
+      "errors": {
+        "notFound": "Anfrage #{id} gibt es nicht mehr.",
+        "empty": "Die Antwort ist leer.",
+        "tooLong": "Die Antwort darf höchstens {max} Zeichen haben."
+      }
+    },
+    "user": {
+      "replyTitle": "💬 Antwort auf deine Anfrage #{id}",
+      "yourMessage": "Deine Nachricht",
+      "footer": "Mit dem Knopf kannst du antworten – den Verlauf siehst du auch im Dashboard.",
+      "replyButton": "Antworten",
+      "modalTitle": "Antwort zu Anfrage #{id}",
+      "modalLabel": "Deine Nachricht",
+      "notOwner": "Das kann nur der Entwickler des Bots.",
+      "notYours": "Dieser Knopf ist nicht für dich.",
+      "followUpSent": "Gesendet! Deine Nachricht wurde zu Anfrage #{id} hinzugefügt.",
+      "errors": {
+        "notYours": "Dieser Knopf ist nicht für dich.",
+        "tooShort": "Bitte schreib etwas mehr.",
+        "tooLong": "Deine Nachricht darf höchstens {max} Zeichen haben."
+      }
+    }
+  },
+  "api": {
+    "feedback": {
+      "keyOnly": "Zum Senden einer Anfrage brauchst du eine Discord-Anmeldung (mit dem Besitzer-Schlüssel gibt es kein Discord-Konto für die Antwort).",
+      "badType": "Unbekannte Art.",
+      "tooShort": "Bitte schreib mindestens 10 Zeichen.",
+      "tooLong": "Höchstens {max} Zeichen.",
+      "badGuild": "Wähle einen deiner Server oder keinen.",
+      "notOwner": "Den Posteingang kann nur der Bot-Besitzer öffnen.",
+      "notFound": "Anfrage nicht gefunden.",
+      "limitUser": "Du hast in dieser Stunde schon 3 Nachrichten geschickt. Bitte versuch es später noch einmal.",
+      "limitTotal": "Gerade kommt zu viel Feedback an. Bitte versuch es etwas später noch einmal.",
+      "badStatus": "Unbekannter Status.",
+      "empty": "Die Antwort ist leer."
+    }
+  },
+  "dashboard": {
+    "fb": {
+      "views": {
+        "feedback": { "label": "Feedback & Fragen", "desc": "Den Entwickler fragen oder einen Fehler melden" },
+        "inbox": { "label": "Feedback-Posteingang", "desc": "Alle Anfragen an den Bot-Besitzer" }
+      },
+      "lead": "Schick dem Entwickler von XXlcoll Bot Feedback, eine Frage oder eine Fehlermeldung. Die Antwort bekommst du per DM vom Bot und hier unter „Meine Anfragen“.",
+      "contactTitle": "Direkt an den Entwickler schreiben",
+      "contactText": "Du kannst {name} auch direkt auf Discord schreiben.",
+      "contactButton": "Auf Discord schreiben",
+      "contactUnknown": "Das Konto des Entwicklers ließ sich gerade nicht laden – nutze bitte das Formular.",
+      "newTitle": "Neue Anfrage",
+      "type": "Art",
+      "types": {
+        "feedback": "Feedback",
+        "question": "Frage",
+        "bug": "Fehlermeldung"
+      },
+      "server": "Server (optional)",
+      "noServer": "Kein bestimmter Server",
+      "text": "Deine Nachricht",
+      "textPh": "Was möchtest du sagen?",
+      "textHint": "10–1500 Zeichen. Erlaube DMs vom Bot, damit dich die Antwort erreicht.",
+      "send": "Senden",
+      "sent": "Gesendet! Anfrage #{id}",
+      "tooShort": "Bitte schreib mindestens 10 Zeichen.",
+      "keyOnly": "Mit dem Besitzer-Schlüssel gibt es kein Discord-Konto – melde dich mit Discord an, um eine Anfrage zu senden.",
+      "mineTitle": "Meine Anfragen",
+      "none": "Du hast noch nichts geschickt.",
+      "status": {
+        "open": "Offen",
+        "answered": "Beantwortet",
+        "closed": "Erledigt"
+      },
+      "source": {
+        "command": "Befehl",
+        "dashboard": "Dashboard"
+      },
+      "you": "Du",
+      "dev": "Entwickler",
+      "user": "Nutzer",
+      "notDelivered": "nicht per DM zugestellt",
+      "request": "Anfrage #{id}",
+      "filterAll": "Alle",
+      "listTitle": "Anfragen ({count})",
+      "inboxNone": "Hier gibt es keine Anfragen.",
+      "replyPh": "Deine Antwort …",
+      "sendReply": "Antwort senden",
+      "close": "Erledigt",
+      "reopen": "Wieder öffnen",
+      "replied": "Antwort gesendet.",
+      "repliedNoDm": "Antwort gespeichert – die DM ging nicht (DMs geschlossen). Der Nutzer sieht sie im Dashboard.",
+      "closed": "Als erledigt markiert.",
+      "reopened": "Wieder geöffnet."
+    }
+  }
+}

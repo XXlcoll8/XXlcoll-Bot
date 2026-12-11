@@ -1,6 +1,16 @@
 // Sammelt alle Slash-Befehle aus diesem Ordner.
 const fs = require('fs');
 const path = require('path');
+const { InteractionContextType } = require('discord.js');
+
+/**
+ * Braucht der Befehl den Bot als Mitglied des Servers? Das sind alle mit setContexts(Guild). Die übrigen (Hilfe, Ping,
+ * Avatar, Deal-Abfragen) laufen auch in Direktnachrichten und dort, wo nur die Befehle autorisiert wurden.
+ */
+function isGuildOnly(cmd) {
+  const ctx = cmd?.data?.contexts;
+  return Array.isArray(ctx) && ctx.length > 0 && ctx.every((c) => c === InteractionContextType.Guild);
+}
 
 function loadCommands() {
   const map = new Map();
@@ -15,4 +25,4 @@ function loadCommands() {
   return map;
 }
 
-module.exports = { loadCommands };
+module.exports = { loadCommands, isGuildOnly };

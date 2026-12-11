@@ -1,0 +1,10 @@
+[Unit]
+Description=RSSHub wöchentlich aktualisieren
+
+[Timer]
+OnCalendar=Mon *-*-* 04:30
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

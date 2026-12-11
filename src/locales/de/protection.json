@@ -1,0 +1,258 @@
+{
+  "protection": {
+    "on": "🟢 an",
+    "off": "🔴 aus",
+    "staffOnly": "nur Admins & Moderatoren",
+    "minutes": " ({minutes} Min)",
+    "filters": {
+      "enabled": "Alles (Automod an/aus)",
+      "antiScam": "Scam-/Phishing-Links",
+      "antiDuplicate": "Gleiche Nachricht in vielen Kanälen",
+      "antiSpam": "Spam / Flood",
+      "antiMassMention": "Massen-Erwähnungen",
+      "antiInvite": "Fremde Discord-Einladungen"
+    },
+    "honeypot": {
+      "createFailed": "Kanal konnte nicht erstellt werden: {error}",
+      "created": "Honeypot <#{channel}> ist aktiv. Aktion: **{action}**.\nTipp: Der Kanal steht ganz oben, damit Spam-Bots ihn zuerst treffen.",
+      "badChannel": "Der Kanal für Systemnachrichten und der Regelkanal können kein Honeypot sein.",
+      "set": "<#{channel}> ist jetzt der Honeypot. Aktion: **{action}**.",
+      "action": "Honeypot-Aktion: **{action}**{extra}.",
+      "exempt": "<@&{role}> ist vom Honeypot ausgenommen.",
+      "notExempt": "<@&{role}> ist nicht mehr ausgenommen.",
+      "dm": "Direktnachricht an Täter: {state}.",
+      "disabled": "Honeypot deaktiviert. Der Kanal bleibt bestehen – lösche ihn bei Bedarf selbst.",
+      "status": {
+        "title": "🍯 Honeypot",
+        "status": "Status",
+        "channel": "Kanal",
+        "caught": "Gefangen",
+        "action": "Aktion",
+        "dm": "DM an Täter",
+        "exempt": "Ausnahmen"
+      },
+      "warning": {
+        "title": "⚠️ NICHT IN DIESEN KANAL SCHREIBEN ⚠️",
+        "body": "Dies ist ein **Honeypot** gegen Spam-Bots und gehackte Accounts.\n\n**Jede Nachricht hier führt automatisch zum Rauswurf** und alle Nachrichten der letzten 24 Stunden werden gelöscht.\n\nEchte Mitglieder: einfach ignorieren. 🙂\n\n**DO NOT POST HERE** – anything sent in this channel gets you removed automatically.",
+        "footer": "XXlcoll Bot · Honeypot",
+        "topic": "⚠️ Nicht schreiben – automatischer Rauswurf. Do not post here."
+      },
+      "dmText": "🚫 Du wurdest automatisch von **{server}** entfernt, weil dein Account in den Honeypot-Kanal geschrieben hat.\nDas passiert meist, wenn ein Account gehackt wurde und Spam verschickt. Ändere bitte dein Passwort und aktiviere 2FA.",
+      "dmRejoin": "\nDanach kannst du dem Server über eine Einladung wieder beitreten.",
+      "reason": "Honeypot: Nachricht im Köder-Kanal",
+      "triggered": "🍯 Honeypot ausgelöst",
+      "triggeredFailed": "🍯 Honeypot ausgelöst – Strafe fehlgeschlagen",
+      "moderator": "Honeypot (automatisch)",
+      "noContent": "*(nur Anhänge/Embeds)*"
+    },
+    "automod": {
+      "unknownFilter": "Unbekannter Filter.",
+      "filterSet": "{filter}: {state}.",
+      "compromised": "Bei Scam/Kanal-Spam: **{action}**.",
+      "mentions": "Massen-Erwähnung ab {count} Erwähnungen.",
+      "accountAge": "Neue Accounts unter {days} Tagen werden beim Beitritt gekickt.",
+      "accountAgeOff": "Kontoalter-Prüfung aus.",
+      "wordAdded": "„{word}“ wird gefiltert.",
+      "wordRemoved": "„{word}“ aus dem Filter entfernt.",
+      "roleExempt": "<@&{role}> ist vom Automod ausgenommen.",
+      "roleNotExempt": "<@&{role}> ist nicht mehr ausgenommen.",
+      "channelExempt": "<#{channel}> ist vom Automod ausgenommen.",
+      "channelNotExempt": "<#{channel}> ist nicht mehr ausgenommen.",
+      "domainAdded": "`{domain}` ist vom Scam-Filter ausgenommen.",
+      "domainRemoved": "`{domain}` wird wieder geprüft.",
+      "status": {
+        "title": "🛡️ Automod",
+        "compromised": "Bei Scam / Kanal-Spam",
+        "mentions": "Massen-Erwähnung ab",
+        "accountAge": "Mindest-Kontoalter",
+        "days": "{days} Tage",
+        "off": "aus",
+        "words": "Wortfilter",
+        "roles": "Ausgenommene Rollen",
+        "channels": "Ausgenommene Kanäle",
+        "domains": "Erlaubte Domains"
+      },
+      "scam": {
+        "ipLogger": "IP-Logger-Link ({host})",
+        "fake": "Gefälschte {brand}-Domain ({host})",
+        "lookalike": "Nachgemachte {brand}-Domain ({host})",
+        "bait": "Nitro-/Steam-Köder mit @everyone und Link",
+        "nitro": "Gratis-Nitro-Köder",
+        "adult": "@everyone-Spam mit Erwachsenen-Köder"
+      },
+      "rule": {
+        "scam": "Scam-Link – {why}",
+        "duplicate": "Gleiche Nachricht in mehreren Kanälen",
+        "spam": "Spam (zu viele Nachrichten)",
+        "massMention": "Massen-Erwähnung ({count})",
+        "invite": "Fremde Discord-Einladung",
+        "word": "Gefiltertes Wort"
+      },
+      "dm": {
+        "scam": "🚫 Deine Nachricht auf **{server}** wurde als Scam/Phishing erkannt und entfernt. Falls du das nicht selbst warst: Passwort ändern und 2FA aktivieren!",
+        "duplicate": "🚫 Du hast auf **{server}** dieselbe Nachricht in mehreren Kanälen gepostet – das sieht nach einem gehackten Account aus. Bitte Passwort ändern und 2FA aktivieren.",
+        "invite": "ℹ️ Einladungen zu anderen Servern sind auf **{server}** nicht erlaubt – deine Nachricht wurde entfernt.",
+        "word": "ℹ️ Deine Nachricht auf **{server}** enthielt ein gesperrtes Wort und wurde entfernt.",
+        "tooNew": "ℹ️ Dein Discord-Account ist zu neu für **{server}** (mindestens {days} Tage). Versuch es später noch einmal."
+      },
+      "reason": "Automod: {rule}",
+      "title": "🛡️ Automod: {rule}",
+      "moderator": "Automod",
+      "deleted": "Nachricht gelöscht",
+      "attachment": "*(Anhang)*",
+      "tooNewAudit": "Account jünger als {days} Tage",
+      "tooNewTitle": "🛡️ Automod: Account zu neu – gekickt",
+      "wordEmpty": "Das Wort ist leer.",
+      "wordTooLong": "Ein Wort darf höchstens {max} Zeichen haben.",
+      "wordsFull": "Der Wortfilter ist voll (höchstens {max} Wörter) – entferne zuerst ein anderes.",
+      "domainInvalid": "Das ist keine gültige Domain.",
+      "domainTooLong": "Eine Domain darf höchstens {max} Zeichen haben.",
+      "domainsFull": "Die Liste ist voll (höchstens {max} Domains) – entferne zuerst eine andere."
+    },
+    "lockdown": {
+      "status": "Der Server ist seit <t:{since}:R> gesperrt ({count} Kanäle{auto}).",
+      "statusAuto": ", automatisch durch den Raid-Schutz",
+      "notLocked": "Der Server ist nicht gesperrt.",
+      "needPerms": "Dafür brauchst du selbst „Kanäle verwalten“ und „Rollen verwalten“.",
+      "already": "Der Server ist schon gesperrt. Aufheben mit `/lockdown aus`.",
+      "defaultReason": "Lockdown",
+      "noChannels": "Kein Kanal gesperrt – mir fehlen „Kanäle verwalten“ und „Rollen verwalten“, oder es gibt keine öffentlichen Textkanäle.",
+      "title": "🔒 Server gesperrt (Lockdown)",
+      "done": "{count} Kanäle gesperrt. Aufheben mit `/lockdown aus`.",
+      "liftedAudit": "Lockdown aufgehoben von {mod}",
+      "liftedTitle": "🔓 Lockdown aufgehoben",
+      "lifted": "Sperre aufgehoben – {count} Kanäle haben wieder ihre alten Rechte."
+    },
+    "antiraid": {
+      "dm": "🛡️ **{server}** ist gerade im Schutzmodus gegen eine Beitrittswelle. Bitte versuch es in etwa {minutes} Minuten noch einmal.",
+      "audit": "Anti-Raid: Beitrittswelle",
+      "lockReason": "Beitrittswelle erkannt",
+      "lockAudit": "Lockdown: {reason}",
+      "unlockDefault": "Lockdown beendet",
+      "what": { "kick": "gekickt", "timeout": "stummgeschaltet", "none": "nur gemeldet" },
+      "title": "🚨 Beitrittswelle erkannt – Schutzmodus aktiv",
+      "reason": "{count} Beitritte in {seconds} Sekunden",
+      "minutes": "{minutes} Minuten",
+      "locked": "{count} Kanäle gesperrt",
+      "no": "nein",
+      "alert": "<@&{role}> 🚨 Beitrittswelle auf dem Server – bitte prüfen.",
+      "ended": "Schutzmodus beendet",
+      "endedTitle": "✅ Schutzmodus beendet",
+      "channels": "{count} Kanäle"
+    }
+  },
+  "commands": {
+    "honeypot": {
+      "name": "honeypot",
+      "description": "Köder-Kanal gegen Spam-Bots und gehackte Accounts",
+      "options": {
+        "create": {
+          "name": "erstellen",
+          "description": "Legt einen neuen Honeypot-Kanal an und aktiviert ihn",
+          "options": {
+            "name": { "name": "name", "description": "Kanalname (Tipp: unauffällig, z. B. „chat-regeln-2“)" },
+            "action": { "name": "aktion", "description": "Was passiert mit Tätern?",
+              "choices": { "softban": "Softban (empfohlen: rauswerfen + Nachrichten löschen)", "ban": "Bann (dauerhaft)", "kick": "Kick", "timeout": "Timeout" } }
+          }
+        },
+        "set": {
+          "name": "setzen",
+          "description": "Macht einen vorhandenen Kanal zum Honeypot",
+          "options": {
+            "channel": { "name": "kanal", "description": "Kanal" },
+            "warning": { "name": "warnhinweis", "description": "Warn-Embed in den Kanal posten (Standard: ja)" }
+          }
+        },
+        "action": {
+          "name": "aktion",
+          "description": "Legt die Strafe fest",
+          "options": {
+            "action": { "name": "aktion", "description": "Strafe",
+              "choices": { "softban": "Softban (empfohlen: rauswerfen + Nachrichten löschen)", "ban": "Bann (dauerhaft)", "kick": "Kick", "timeout": "Timeout" } },
+            "timeout_minutes": { "name": "timeout_minuten", "description": "Nur bei Timeout (Standard 1440 = 1 Tag)" }
+          }
+        },
+        "exempt": {
+          "name": "ausnahme",
+          "description": "Rolle vom Honeypot ausnehmen / wieder aufnehmen",
+          "options": { "role": { "name": "rolle", "description": "Rolle" } }
+        },
+        "dm": {
+          "name": "dm",
+          "description": "Täter per Direktnachricht informieren?",
+          "options": { "enabled": { "name": "an", "description": "an/aus" } }
+        },
+        "off": { "name": "aus", "description": "Honeypot deaktivieren" },
+        "status": { "name": "status", "description": "Zeigt die Honeypot-Einstellungen" }
+      }
+    },
+    "automod": {
+      "name": "automod",
+      "description": "Automatischer Schutz: Scam, Spam, Einladungen, Wortfilter",
+      "options": {
+        "status": { "name": "status", "description": "Zeigt alle Automod-Einstellungen" },
+        "filter": {
+          "name": "filter",
+          "description": "Filter ein-/ausschalten",
+          "options": {
+            "filter": { "name": "filter", "description": "Welcher?",
+              "choices": { "enabled": "Alles (Automod an/aus)", "antiScam": "Scam-/Phishing-Links", "antiDuplicate": "Gleiche Nachricht in vielen Kanälen",
+                "antiSpam": "Spam / Flood", "antiMassMention": "Massen-Erwähnungen", "antiInvite": "Fremde Discord-Einladungen" } },
+            "enabled": { "name": "an", "description": "an/aus" }
+          }
+        },
+        "compromised-action": {
+          "name": "gehackt-aktion",
+          "description": "Strafe bei Scam-Links / Spam über viele Kanäle",
+          "options": {
+            "action": { "name": "aktion", "description": "Strafe",
+              "choices": { "timeout": "Timeout 24 h + Nachrichten löschen (Standard)", "softban": "Softban (empfohlen: rauswerfen + Nachrichten löschen)", "ban": "Bann (dauerhaft)", "kick": "Kick", "delete": "Nur löschen" } }
+          }
+        },
+        "mentions": {
+          "name": "erwaehnungen",
+          "description": "Ab wie vielen Erwähnungen eingreifen?",
+          "options": { "amount": { "name": "anzahl", "description": "3–50" } }
+        },
+        "account-age": {
+          "name": "kontoalter",
+          "description": "Accounts jünger als X Tage beim Beitritt kicken (0 = aus)",
+          "options": { "days": { "name": "tage", "description": "Tage" } }
+        },
+        "word": {
+          "name": "wort",
+          "description": "Wort im Wortfilter hinzufügen / entfernen",
+          "options": { "word": { "name": "wort", "description": "Wort" } }
+        },
+        "exempt-role": {
+          "name": "ausnahme-rolle",
+          "description": "Rolle vom Automod ausnehmen / wieder aufnehmen",
+          "options": { "role": { "name": "rolle", "description": "Rolle" } }
+        },
+        "exempt-channel": {
+          "name": "ausnahme-kanal",
+          "description": "Kanal vom Automod ausnehmen / wieder aufnehmen",
+          "options": { "channel": { "name": "kanal", "description": "Kanal" } }
+        },
+        "domain": {
+          "name": "domain",
+          "description": "Domain vom Scam-Filter ausnehmen / wieder aufnehmen",
+          "options": { "domain": { "name": "domain", "description": "z. B. meinshop.de" } }
+        }
+      }
+    },
+    "lockdown": {
+      "name": "lockdown",
+      "description": "Ganzen Server sperren: niemand außer dem Team kann schreiben",
+      "options": {
+        "on": {
+          "name": "an",
+          "description": "Alle öffentlichen Textkanäle sperren",
+          "options": { "reason": { "name": "grund", "description": "Grund (steht im Log)" } }
+        },
+        "off": { "name": "aus", "description": "Sperre aufheben (alte Rechte werden wiederhergestellt)" },
+        "status": { "name": "status", "description": "Ist der Server gesperrt?" }
+      }
+    }
+  }
+}

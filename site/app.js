@@ -19,12 +19,16 @@
     set(50);
   }
 
-  // Mobiles Menü
+  // Mobiles Menü (Beschriftung nach <html lang>: /de/ = Deutsch, sonst Englisch)
+  const T = document.documentElement.lang.startsWith('de')
+    ? { open: 'Menü öffnen', close: 'Menü schließen' }
+    : { open: 'Open menu', close: 'Close menu' };
   const toggle = $('#nav-toggle'), links = $('#nav-links');
-  const close = () => { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Menü öffnen'); };
+  if (!toggle || !links) return;
+  const close = () => { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', T.open); };
   toggle.addEventListener('click', () => {
     const open = links.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? T.close : T.open);
   });
   links.addEventListener('click', e => { if (e.target.closest('a')) close(); });
 })();

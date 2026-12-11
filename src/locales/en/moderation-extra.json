@@ -1,0 +1,146 @@
+{
+  "cases": {
+    "prefix": "Case #{id}",
+    "inReply": " · Case #{id}",
+    "notFound": "There's no case #{id} on this server.",
+    "types": {
+      "ban": "Ban",
+      "softban": "Softban",
+      "unban": "Unban",
+      "kick": "Kick",
+      "timeout": "Timeout",
+      "untimeout": "Timeout removed",
+      "warn": "Warning",
+      "quarantine": "Quarantine",
+      "automod": "Automod",
+      "honeypot": "Honeypot",
+      "antinuke": "Anti-nuke",
+      "other": "Other"
+    },
+    "show": {
+      "title": "Case #{id} · {type}",
+      "type": "Type",
+      "member": "Member",
+      "moderator": "Moderator",
+      "date": "Date",
+      "reason": "Reason",
+      "duration": "Duration",
+      "edits": "Reason edited",
+      "editsValue": { "one": "{count} time, last by {mod} {when}", "other": "{count} times, last by {mod} {when}" },
+      "log": "Log",
+      "logLink": "Jump to log entry"
+    },
+    "reason": {
+      "notAllowed": "Only the moderator of this case or someone with **Manage Server** can change its reason.",
+      "done": "Reason of case #{id} updated.",
+      "logEdited": " The log entry was updated too.",
+      "logNotEdited": " The log entry couldn't be updated (deleted or no access)."
+    },
+    "delete": {
+      "needAdmin": "Only administrators can delete cases.",
+      "done": "Case #{id} deleted.",
+      "logTitle": "🗑️ Case #{id} deleted"
+    },
+    "history": {
+      "title": "History of {user}",
+      "none": "No cases or warnings. 👍",
+      "warning": "Warning",
+      "footer": "Page {page}/{pages} · {count} entries",
+      "prev": "Back",
+      "next": "Next",
+      "needPerm": "You need **Timeout Members** for this."
+    }
+  },
+  "appeals": {
+    "button": "Appeal",
+    "modal": {
+      "title": "Ban appeal · {server}",
+      "label": "Why should you be unbanned?"
+    },
+    "fail": {
+      "unavailable": "Appeals aren't available for this server right now.",
+      "notYours": "This appeal doesn't belong to you.",
+      "notBanned": "You're not banned from this server anymore.",
+      "already": "You've already appealed this ban.",
+      "cooldown": "You can appeal again {when}.",
+      "channel": "Your appeal couldn't be delivered. Please try again later."
+    },
+    "sent": "Your appeal was sent to the team of **{server}**. You'll get a DM with the decision.",
+    "post": {
+      "title": "📨 Ban appeal · Case #{id}",
+      "member": "Member",
+      "bannedAt": "Banned",
+      "banReason": "Ban reason",
+      "accept": "Accept (unban)",
+      "deny": "Deny",
+      "status": "Status",
+      "statusAccepted": "✅ Accepted by {mod}",
+      "statusDenied": "❌ Denied by {mod}",
+      "decisionReason": "Reason"
+    },
+    "needBan": "You need **Ban Members** to decide appeals.",
+    "botNeedsBan": "I couldn't lift the ban – I need **Ban Members**.",
+    "closed": "This appeal was already decided.",
+    "denyModal": {
+      "title": "Deny appeal",
+      "label": "Reason (optional, sent to the user)"
+    },
+    "log": {
+      "accepted": "♻️ Unbanned (appeal accepted)",
+      "acceptedReason": "Appeal for case #{id} accepted"
+    },
+    "dm": {
+      "accepted": "✅ Your ban appeal for **{server}** was accepted – you've been unbanned.",
+      "denied": "❌ Your ban appeal for **{server}** was denied.",
+      "deniedReason": "\nReason: {reason}"
+    },
+    "doneAccepted": "Appeal accepted – **{user}** was unbanned.",
+    "doneAcceptedNotBanned": "Appeal accepted – **{user}** wasn't banned anymore.",
+    "doneDenied": "Appeal denied.",
+    "dmFailed": " (I couldn't DM the user.)"
+  },
+  "modmail": {
+    "defaults": {
+      "greeting": "📬 Thanks for your message! The team of **{server}** will reply here. Everything you send me is forwarded to them.",
+      "closeMessage": "📪 Your conversation with the team of **{server}** was closed. Write again any time to start a new one."
+    },
+    "staff": "Staff",
+    "attachments": "Attachments",
+    "dm": {
+      "noServer": "📭 None of the servers we share uses modmail.",
+      "blocked": "You can't contact the team of **{server}** via modmail.",
+      "blockedAll": "You can't contact any team via modmail.",
+      "unavailable": "Modmail of **{server}** isn't available right now. Please try again later.",
+      "pick": "You share several servers that use modmail. Which team do you want to write to?",
+      "pickPlaceholder": "Choose a server",
+      "picked": "📨 Your message goes to the team of **{server}**.",
+      "expired": "This selection has expired – please send your message again.",
+      "slowDown": "⏳ Slow down a little – you can send at most {max} messages in 10 seconds.",
+      "closedReason": "\nReason: {reason}"
+    },
+    "thread": {
+      "title": "📬 Modmail: {user}",
+      "howto": "Reply by writing in this thread. Messages starting with `!` and `/modmail note` stay internal. Close with `/modmail close`.",
+      "user": "User",
+      "account": "Account created",
+      "joined": "Member since",
+      "notMember": "Not on the server",
+      "dmFailed": "⚠️ I couldn't deliver this message – the user has DMs closed or isn't reachable.",
+      "closed": "📪 Closed by {mod}.",
+      "closedReason": "Reason: {reason}",
+      "note": "📝 Internal note by {mod}"
+    },
+    "cmd": {
+      "notStaff": "Only the modmail team (staff roles or **Manage Messages**) can do that.",
+      "notThread": "Use this inside an open modmail thread.",
+      "closed": "Conversation closed, the user was notified.",
+      "closedNoDm": "Conversation closed (I couldn't DM the user).",
+      "cantBlock": "You can't block yourself or bots.",
+      "blockFull": "The block list is full (1000 users).",
+      "blocked": "**{user}** can no longer use modmail on this server.",
+      "alreadyBlocked": "This user is already blocked.",
+      "unblocked": "**{user}** can use modmail again.",
+      "notBlocked": "This user isn't blocked."
+    }
+  }
+}

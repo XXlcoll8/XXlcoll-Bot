@@ -1,0 +1,253 @@
+{
+  "commands": {
+    "backup": {
+      "name": "sicherung",
+      "description": "Server-Backups: Rollen, Kanäle, Berechtigungen und Einstellungen",
+      "options": {
+        "create": { "name": "erstellen", "description": "Erstellt jetzt ein Backup dieses Servers" },
+        "list": { "name": "liste", "description": "Zeigt die gespeicherten Backups" },
+        "info": { "name": "info", "description": "Zeigt, was ein Backup enthält",
+          "options": { "id": { "name": "id", "description": "Backup-ID (siehe /sicherung liste)" } } },
+        "restore": { "name": "wiederherstellen", "description": "Legt fehlende Rollen/Kanäle aus einem Backup neu an (Eigentümer/Admin)",
+          "options": { "id": { "name": "id", "description": "Backup-ID (siehe /sicherung liste)" } } },
+        "delete": { "name": "loeschen", "description": "Löscht ein Backup (Eigentümer/Admin)",
+          "options": { "id": { "name": "id", "description": "Backup-ID (siehe /sicherung liste)" } } }
+      }
+    },
+    "security-check": {
+      "name": "sicherheitscheck",
+      "description": "Bewertet die Sicherheitseinstellungen dieses Servers und schlägt Korrekturen vor"
+    },
+    "invites": {
+      "name": "einladungen",
+      "description": "Einladungs-Tracking: wer hat wen eingeladen",
+      "options": {
+        "user": { "name": "nutzer", "description": "Zeigt, wie viele Leute ein Mitglied eingeladen hat",
+          "options": { "member": { "name": "mitglied", "description": "Mitglied (Standard: du)" } } },
+        "leaderboard": { "name": "bestenliste", "description": "Wer hat auf diesem Server am meisten eingeladen" },
+        "who": { "name": "wer", "description": "Zeigt, wer ein Mitglied eingeladen hat",
+          "options": { "member": { "name": "mitglied", "description": "Mitglied" } } }
+      }
+    }
+  },
+  "sectools": {
+    "notYours": "Diese Knöpfe gehören jemand anderem.",
+    "backup": {
+      "needAdmin": "Nur der Server-Eigentümer oder Mitglieder mit **Administrator** dürfen Backups wiederherstellen oder löschen.",
+      "planTitle": "♻️ Backup wiederherstellen – Vorschau",
+      "planIntro": "Backup vom {date}. Das würde sich ändern:",
+      "neverDelete": "-# Es wird nie etwas gelöscht: Nur fehlende Rollen und Kanäle werden neu angelegt, Rechte nur bei Rollen unterhalb des Bots zurückgesetzt.",
+      "rolesCreate": "Fehlende Rollen anlegen ({count})",
+      "rolesUpdate": "Rollenrechte zurücksetzen ({count})",
+      "channelsCreate": "Fehlende Kanäle anlegen ({count})",
+      "overwrites": "Kanal-Berechtigungen zurücksetzen ({count})",
+      "settings": "Server-Einstellungen ({count})",
+      "setting": {
+        "name": "Servername",
+        "verificationLevel": "Verifizierungsstufe",
+        "defaultMessageNotifications": "Standard-Benachrichtigungen",
+        "explicitContentFilter": "Filter für anstößige Inhalte",
+        "afkTimeout": "AFK-Zeitlimit",
+        "afkChannel": "AFK-Kanal",
+        "systemChannel": "Systemkanal",
+        "rulesChannel": "Regelkanal"
+      },
+      "skipped": "Übersprungen ({count})",
+      "skip": {
+        "botPerms": "dem Bot fehlt das Recht",
+        "managed": "wird von einer Integration verwaltet",
+        "above": "Rolle steht über dem Bot"
+      },
+      "botMissing": "Dem Bot fehlt",
+      "configTitle": "Bot-Einstellungen",
+      "configChoice": "Können mit wiederhergestellt werden – dazu den zweiten Knopf wählen.",
+      "configNone": "In diesem Backup nicht enthalten.",
+      "btnRestore": "Server wiederherstellen",
+      "btnRestoreConfig": "Server + Bot-Einstellungen",
+      "btnCancel": "Abbrechen",
+      "cancelled": "Abgebrochen – nichts wurde geändert.",
+      "running": "Auf diesem Server läuft schon eine Wiederherstellung.",
+      "progress": "⏳ Stelle wieder her… {done}/{total} Schritte",
+      "doneTitle": "✅ Backup wiederhergestellt",
+      "doneRoles": "Rollen: {created} angelegt, {updated} Rechte zurückgesetzt",
+      "doneChannels": "Kanäle: {created} angelegt, {overwrites} Berechtigungen zurückgesetzt",
+      "doneSettings": "Geänderte Server-Einstellungen: {count}",
+      "doneConfig": "Bot-Einstellungen wiederhergestellt.",
+      "doneNoConfig": "Bot-Einstellungen unverändert.",
+      "doneFailed": "Fehlgeschlagene Schritte ({count})",
+      "err": {
+        "forbidden": "Du darfst keine Backups wiederherstellen.",
+        "running": "Auf diesem Server läuft schon eine Wiederherstellung.",
+        "notFound": "Backup nicht gefunden."
+      },
+      "notFound": "Backup nicht gefunden. Siehe /sicherung liste.",
+      "logRestored": "♻️ Backup wiederhergestellt",
+      "logId": "Backup",
+      "logResult": "Ergebnis",
+      "auto": "automatisch",
+      "cooldown": "Bitte warte {seconds} s bis zum nächsten Backup.",
+      "created": "Backup `{id}` erstellt: {roles} Rollen, {channels} Kanäle, {categories} Kategorien.",
+      "listTitle": "🗄️ Backups",
+      "listEmpty": "Noch keine Backups. Erstelle eins mit /sicherung erstellen.",
+      "countsShort": "{roles} Rollen, {channels} Kanäle",
+      "listFooter": "Automatisch: {auto} · behält die neuesten {keep}",
+      "autoMode": {
+        "off": "aus",
+        "daily": "täglich",
+        "weekly": "wöchentlich"
+      },
+      "infoTitle": "🗄️ Backup {id}",
+      "infoRoles": "Rollen ({count})",
+      "infoChannels": "Kanäle ({channels}) und Kategorien ({categories})",
+      "infoOverwrites": "Kanal-Berechtigungen",
+      "infoServer": "Servername",
+      "infoConfigYes": "Enthalten (separat wiederherstellbar).",
+      "deleted": "Backup `{id}` gelöscht."
+    },
+    "check": {
+      "title": "🛡️ Sicherheitscheck: {score}/100",
+      "intro": "{count} Punkte könnten besser sein. Die Knöpfe beheben, was der Bot gefahrlos für dich ändern kann.",
+      "allGood": "Alles sieht gut aus.",
+      "okTitle": "In Ordnung ({count})",
+      "never": "nie",
+      "cooldown": "Bitte warte {seconds} s, bevor du den Check erneut startest.",
+      "unknownFix": "Das lässt sich nicht automatisch beheben.",
+      "needPerms": "Dafür brauchst du selbst: {perms}",
+      "botNeeds": "Dem Bot fehlt: {perms}",
+      "nothingToDo": "Schon behoben – nichts zu tun.",
+      "fixFailed": "Korrektur fehlgeschlagen: {error}",
+      "fixed": {
+        "everyone-perms": "Bei @everyone entfernt: {perms}",
+        "everyone-channels": "Kanal-Berechtigungen von @everyone in {count} Kanälen korrigiert ({skipped} übersprungen).",
+        "verification": "Verifizierungsstufe auf Mittel angehoben.",
+        "explicit-filter": "Der Filter für anstößige Inhalte prüft jetzt Medien aller Mitglieder.",
+        "backups": "Backup `{id}` erstellt.",
+        "automod": "Automod eingeschaltet."
+      },
+      "verificationLevels": {
+        "0": "Keine",
+        "1": "Niedrig",
+        "2": "Mittel",
+        "3": "Hoch",
+        "4": "Höchste"
+      },
+      "items": {
+        "everyone-perms": {
+          "title": "Rechte von @everyone",
+          "ok": "@everyone hat keine gefährlichen Rechte.",
+          "warn": "@everyone darf: {perms}. Jeder kann den ganzen Server anpingen.",
+          "danger": "@everyone hat gefährliche Rechte: {perms}. Jedes Mitglied – auch neue Konten – kann sie nutzen.",
+          "fix": "Bei @everyone entfernen"
+        },
+        "everyone-channels": {
+          "title": "@everyone in Kanal-Berechtigungen",
+          "ok": "Kein Kanal gibt @everyone Verwaltungsrechte.",
+          "danger": "{count} Kanäle geben @everyone Verwaltungs- oder Erwähnungsrechte: {channels}",
+          "fix": "Kanal-Berechtigungen korrigieren"
+        },
+        "admin-roles": {
+          "title": "Administrator-Rollen",
+          "ok": "{count} Rollen mit Administrator: {roles}",
+          "warn": "{count} Rollen haben Administrator: {roles}. Weniger Admin-Rollen heißt weniger Konten, die den Server zerstören können."
+        },
+        "admin-bots": {
+          "title": "Bots mit Administrator",
+          "ok": "Kein anderer Bot hat Administrator.",
+          "warn": "{count} Bot-Rollen haben Administrator: {roles}. Ein gekaperter Bot könnte damit alles."
+        },
+        "bot-position": {
+          "title": "Position der Bot-Rolle",
+          "ok": "Die Bot-Rolle steht über allen normalen Rollen.",
+          "warn": "{count} normale Rollen stehen über dem Bot: {roles}. Mitglieder mit diesen Rollen kann der Bot nicht moderieren – Rolle nach oben schieben."
+        },
+        "bot-perms": {
+          "title": "Rechte des Bots",
+          "ok": "Der Bot hat alle Rechte, die er braucht.",
+          "warn": "Dem Bot fehlt: {perms}"
+        },
+        "verification": {
+          "title": "Verifizierungsstufe",
+          "ok": "Verifizierungsstufe: {level}.",
+          "warn": "Verifizierungsstufe ist nur {level}. Mittel (Konto älter als 5 Minuten) hält viele Wegwerf-Konten auf.",
+          "danger": "Keine Verifizierung ({level}): brandneue Konten ohne bestätigte E-Mail können sofort schreiben.",
+          "fix": "Auf Mittel anheben"
+        },
+        "explicit-filter": {
+          "title": "Filter für anstößige Inhalte",
+          "ok": "Discord prüft Medien auf anstößige Inhalte.",
+          "warn": "Der Filter für anstößige Inhalte ist aus.",
+          "fix": "Für alle Mitglieder einschalten"
+        },
+        "mfa": {
+          "title": "2FA für Moderation",
+          "ok": "Moderatoren brauchen Zwei-Faktor-Authentifizierung.",
+          "warn": "Moderatoren brauchen keine 2FA. Nur der Eigentümer kann das einschalten: Servereinstellungen → Sicherheitseinrichtung → 2FA für Moderationsaktionen."
+        },
+        "honeypot": {
+          "title": "Honeypot",
+          "ok": "Der Honeypot fängt Spam-Bots.",
+          "warn": "Kein Honeypot-Kanal. Richte einen mit /honeypot erstellen ein – er fängt gehackte Konten, die überall posten."
+        },
+        "automod": {
+          "title": "Automod",
+          "ok": "Automod ist an.",
+          "warn": "Automod ist aus – Scam-Links und Massen-Erwähnungen werden nicht gefiltert.",
+          "fix": "Automod einschalten"
+        },
+        "antinuke": {
+          "title": "Anti-Nuke",
+          "ok": "Anti-Nuke achtet auf Massen-Löschungen und -Banns.",
+          "warn": "Anti-Nuke ist aus. Schalte es im Dashboard ein, damit Massen-Löschungen und -Banns gestoppt werden."
+        },
+        "backups": {
+          "title": "Backups",
+          "ok": "Letztes Backup: {date}.",
+          "warn": "Kein Backup in den letzten 14 Tagen (zuletzt: {date}).",
+          "fix": "Jetzt Backup erstellen"
+        },
+        "modlog": {
+          "title": "Moderations-Log",
+          "ok": "Moderationsaktionen werden in {channel} protokolliert.",
+          "warn": "Kein Moderations-Log-Kanal. Lege einen mit /setup log fest."
+        },
+        "links": {
+          "title": "Links für alle",
+          "ok": "Alle dürfen in {open} von {total} Textkanälen Links posten.",
+          "warn": "Alle dürfen in {open} von {total} Textkanälen Links und Einbettungen posten, während der Scam-Filter aus ist."
+        },
+        "webhooks": {
+          "title": "Webhooks",
+          "ok": "{count} Webhooks auf diesem Server.",
+          "warn": "{count} Webhooks auf diesem Server. Entferne ungenutzte – jeder mit der Adresse kann darüber posten.",
+          "noPerm": "Nicht geprüft: Dem Bot fehlt „Webhooks verwalten“."
+        }
+      }
+    },
+    "invites": {
+      "logTitle": "📥 Mitglied beigetreten",
+      "logJoined": "{user} ({name}) ist beigetreten.",
+      "invitedBy": "Eingeladen von",
+      "code": "Einladung",
+      "inviterTotal": "Seine Einladungen",
+      "countsShort": "{total} ({joins} Beitritte, {left} gegangen, {fake} Fake)",
+      "counts": "**{total}** Einladungen\n{joins} Beitritte · {left} gegangen · {fake} Fake",
+      "unknownInviter": "unbekannt (Einladung `{code}`)",
+      "vanity": "Vanity-URL",
+      "unknown": "unbekannt",
+      "noPerm": "unbekannt – der Bot braucht **Server verwalten**, um Einladungen zu sehen",
+      "noPermNote": "Der Bot braucht „Server verwalten“, um Einladungen zu verfolgen.",
+      "accountAge": "Konto erstellt",
+      "fakeTitle": "⚠️ Neues Konto",
+      "fakeText": "jünger als {days} Tage – zählt als Fake",
+      "userTitle": "📨 Einladungen von {name}",
+      "boardTitle": "🏆 Die meisten Einladungen",
+      "boardEmpty": "Noch keine erfassten Einladungen.",
+      "whoNone": "Zu {user} ist kein Beitritt gespeichert.",
+      "whoBy": "{user} wurde von {inviter} eingeladen (Einladung `{code}`, {date}).",
+      "whoVanity": "{user} kam über die Vanity-URL ({date}).",
+      "whoUnknown": "{user} ist {date} beigetreten, die Einladung ist aber unbekannt.",
+      "whoFake": "⚠️ Zählt als Fake (neues Konto).",
+      "whoLeft": "Hat den Server inzwischen verlassen."
+    }
+  }
+}

@@ -1,0 +1,679 @@
+{
+  "server": {
+    "setup": {
+      "botMissing": "Mir fehlen in <#{channel}> Rechte (Kanal sehen, Nachrichten senden, Links einbetten).",
+      "permAuditLog": "„Audit-Log einsehen“",
+      "permAdmin": "„Administrator“",
+      "needPerm": "Dafür brauchst du auf dem Server selbst das Recht {perm} – das Log zeigt Inhalte aus Kanälen, die du vielleicht nicht sehen darfst.",
+      "autoroleAdded": "Neue Mitglieder bekommen <@&{role}>.",
+      "autoroleRemoved": "<@&{role}> ist keine Autorolle mehr.",
+      "turnedOff": "Abgeschaltet.",
+      "saved": "Gespeichert: **{what}** → <#{channel}>.",
+      "what": {
+        "log": "log",
+        "message-log": "nachrichtenlog",
+        "welcome": "willkommen",
+        "goodbye": "abschied"
+      },
+      "cardBadUrl": "Das Bild muss ein https-Link sein (max. {max} Zeichen).",
+      "cardOff": "Begrüßungskarte aus – die Begrüßung kommt wieder als normale Nachricht.",
+      "cardOn": "Begrüßungskarte an. Titel: {title} · Bild: {image}.",
+      "cardCustom": "eigener",
+      "cardDefault": "Standard",
+      "cardBanner": "Server-Banner (falls vorhanden)",
+      "cardNoChannel": "Es ist noch kein Begrüßungskanal eingestellt – nutze /setup willkommen.",
+      "cardBadBackground": "Der Hintergrund muss ein https-Link, „banner“ (Server-Banner) oder „-“ (Thema) sein, höchstens {max} Zeichen.",
+      "cardBadAccent": "Die Akzentfarbe muss wie #5865f2 aussehen (oder „-“ für die Server-Farbe).",
+      "cardOnImage": "Begrüßungskarte als gezeichnetes **Bild** an – Thema {theme}, Hintergrund: {background}, Abschiedskarte: {leave}. Ansehen mit /setup willkommen-vorschau.",
+      "cardThemeBg": "Thema",
+      "cardLeaveOn": "an",
+      "cardLeaveOff": "aus",
+      "previewWait": "Bitte warte {seconds} s bis zur nächsten Vorschau.",
+      "previewWelcome": "Vorschau der Begrüßungskarte – nur du siehst das.",
+      "previewLeave": "Vorschau der Abschiedskarte – nur du siehst das.",
+      "previewInactive": "Hinweis: Die Bild-Karte ist gerade nicht aktiv (aus oder auf Embed gestellt).",
+      "previewFailed": "Die Karte konnte gerade nicht gezeichnet werden. Prüfe den Hintergrund-Link und versuche es erneut."
+    },
+    "overview": {
+      "title": "⚙️ Einstellungen · {server}",
+      "off": "aus",
+      "on": "an",
+      "modLog": "Moderations-Log",
+      "messageLog": "Nachrichten-Log",
+      "welcome": "Begrüßung",
+      "goodbye": "Abschied",
+      "autoroles": "Autorollen",
+      "freeFeed": "Gratis-Feed",
+      "dealsFeed": "Rabatt-Feed",
+      "tickets": "Kategorie: {category} · Support: {roles}",
+      "footer": "Details: /honeypot status · /automod status · /dealfeed status",
+      "welcomeCard": "Karte"
+    },
+    "rolePanel": {
+      "badRoles": "Diese Rollen können nicht ins Panel:",
+      "defaultText": "Klicke auf einen Button, um die Rolle zu bekommen – nochmal klicken entfernt sie.",
+      "created": "Rollen-Panel in <#{channel}> erstellt."
+    },
+    "verification": {
+      "title": "✅ Verifizierung",
+      "defaultText": "Lies die Regeln und klicke dann auf **Verifizieren**, um den Server freizuschalten.",
+      "button": "Verifizieren",
+      "created": "Verifizierung in <#{channel}> eingerichtet → <@&{role}>.\nTipp: @everyone den Zugriff auf die übrigen Kanäle entziehen und nur <@&{role}> erlauben."
+    },
+    "ticket": {
+      "needManageGuild": "Dafür brauchst du „Server verwalten“.",
+      "panelPosted": "Ticket-Panel in <#{channel}> gepostet.",
+      "categorySaved": "Ticket-Kategorie gespeichert.",
+      "supportRoleInvalid": "Als Support-Rolle geht weder @everyone noch die Rolle einer App oder Integration.",
+      "supportRoleNeedsManageRoles": "Support-Rollen lesen alle Tickets mit – dafür brauchst du selbst „Rollen verwalten“.",
+      "supportRoleTooHigh": "<@&{role}> steht nicht unter deiner höchsten Rolle.",
+      "supportRoleAdded": "<@&{role}> sieht neue Tickets.",
+      "supportRoleRemoved": "<@&{role}> ist keine Support-Rolle mehr.",
+      "notOpenTicket": "Das ist kein offenes Ticket.",
+      "addNotAllowed": "Nur der Ticket-Ersteller oder das Support-Team kann jemanden hinzufügen.",
+      "added": "<@{user}> wurde zum Ticket hinzugefügt."
+    },
+    "giveaway": {
+      "badDuration": "Ungültige Dauer (1 Minute bis 60 Tage, z. B. `1d`, `12h`).",
+      "everyoneRole": "@everyone ergibt als Bedingung oder Bonus-Rolle keinen Sinn.",
+      "levelingOff": "Das Level-System ist aus – ohne Level kann niemand teilnehmen. Erst im Dashboard einschalten.",
+      "keysStored": {
+        "one": "1 Key verschlüsselt hinterlegt",
+        "other": "{count} Keys verschlüsselt hinterlegt"
+      },
+      "fewerKeys": " – weniger als Gewinner ({winners}), der Rest meldet sich bei dir",
+      "started": "Gewinnspiel gestartet: {url} (läuft {duration}).",
+      "notFound": "Auf diesem Server gibt es kein Gewinnspiel mit dieser Nachrichten-ID.",
+      "ended": "Gewinnspiel beendet.",
+      "noRunning": "Kein laufendes Gewinnspiel mit dieser ID.",
+      "noEnded": "Kein beendetes Gewinnspiel mit dieser ID.",
+      "rerolled": "Neu gezogen: {users}",
+      "noneLeft": "Keine weiteren Teilnehmer übrig.",
+      "listTitle": "🎉 Laufende Gewinnspiele",
+      "listLine": "**{prize}** · <#{channel}> · endet {ends} · {count} Teilnehmer · ID `{id}`",
+      "listEmpty": "Keine."
+    },
+    "announce": {
+      "needEveryone": "Um @everyone zu erwähnen, brauchst du in <#{channel}> das Recht „@everyone, @here und alle Rollen erwähnen“.",
+      "modalTitle": "Ankündigung",
+      "fieldTitle": "Titel",
+      "fieldText": "Text (Markdown erlaubt)",
+      "fieldColor": "Farbe (Hex, optional)",
+      "posted": "Ankündigung in <#{channel}> gepostet."
+    },
+    "say": {
+      "sent": "Gesendet."
+    }
+  },
+  "tickets": {
+    "openButton": "Ticket öffnen",
+    "panelTitle": "🎫 Support",
+    "panelText": "Du brauchst Hilfe oder willst etwas melden? Klicke auf **Ticket öffnen** – nur du und das Team sehen den Kanal.",
+    "creating": "Dein Ticket wird gerade erstellt – einen Moment.",
+    "alreadyOpen": "Du hast schon ein offenes Ticket: <#{channel}>",
+    "cooldown": {
+      "one": "Bitte warte noch 1 Sekunde, bevor du ein neues Ticket öffnest.",
+      "other": "Bitte warte noch {count} Sekunden, bevor du ein neues Ticket öffnest."
+    },
+    "tooMany": "Gerade sind zu viele Tickets offen ({max}). Bitte versuch es später noch einmal.",
+    "closeButton": "Ticket schließen",
+    "claimButton": "Übernehmen (Team)",
+    "claimed": "Übernommen",
+    "topic": "Ticket von {user} ({id})",
+    "createReason": "Ticket von {user}",
+    "createFailed": "❌ Ticket konnte nicht erstellt werden: {error}",
+    "openedTitle": "🎫 Ticket geöffnet",
+    "openedWithAnswers": "Danke! Das Team meldet sich gleich.\nMit dem Button unten wird das Ticket geschlossen.",
+    "openedText": "Beschreibe dein Anliegen – das Team meldet sich gleich.\nMit dem Button unten wird das Ticket geschlossen.",
+    "yourTicket": "✅ Dein Ticket: <#{channel}>",
+    "notTicket": "Das ist kein Ticket-Kanal.",
+    "closeNotAllowed": "Nur der Ticket-Ersteller oder das Support-Team kann schließen.",
+    "confirmClose": "Ticket wirklich schließen? Der Kanal wird gelöscht, der Verlauf geht als Datei ins Log.",
+    "confirmButton": "Ja, schließen",
+    "claimNotAllowed": "Nur das Support-Team kann Tickets übernehmen.",
+    "alreadyClaimed": "<@{user}> kümmert sich schon darum.",
+    "claimedBy": "🙋 <@{user}> kümmert sich um dieses Ticket.",
+    "alreadyClosing": "Dieses Ticket wird bereits geschlossen.",
+    "closingSoon": "🔒 Ticket wird in 5 Sekunden geschlossen …",
+    "closedTitle": "🎫 Ticket geschlossen",
+    "closedLog": "**{name}**\nErsteller: {owner}\nGeschlossen von: <@{by}>",
+    "unknown": "unbekannt",
+    "channelField": "Kanal",
+    "deleteReason": "Ticket geschlossen von {user}",
+    "transcript": {
+      "title": "Ticket-Verlauf",
+      "openedBy": "geöffnet von {user}",
+      "claimedBy": "übernommen von {user}",
+      "closedBy": "geschlossen von {user}",
+      "messages": {
+        "one": "1 Nachricht",
+        "other": "{count} Nachrichten"
+      },
+      "empty": "(keine Nachrichten)"
+    },
+    "moduleOff": "Tickets sind auf diesem Server abgeschaltet."
+  },
+  "giveaways": {
+    "tooManyKeys": "Höchstens {max} Keys.",
+    "keyTooLong": "Ein Key darf höchstens {max} Zeichen haben.",
+    "req": {
+      "role": "Rolle <@&{role}>",
+      "level": "ab Level {level}",
+      "days": {
+        "one": "seit mindestens 1 Tag auf dem Server",
+        "other": "seit mindestens {count} Tagen auf dem Server"
+      },
+      "line": "**Voraussetzung:** {need}",
+      "bonus": "**Bonus:** <@&{role}> nimmt mit **{entries} Losen** teil",
+      "keys": "🔑 Der Gewinn wird direkt hier übergeben: Gewinner decken ihren Key per Knopf auf."
+    },
+    "post": {
+      "winners": "**Gewinner:** {users}",
+      "noEntrants": "**Keine gültigen Teilnehmer.**",
+      "running": "Klicke auf **Teilnehmen**!\nEndet {relative} ({date})",
+      "counts": "Gewinner: **{winners}** · Teilnehmer: **{entrants}**",
+      "host": "Veranstaltet von <@{user}>",
+      "footerEnded": "Beendet",
+      "footerRunning": "Gewinnspiel läuft",
+      "joinButton": "Teilnehmen ({count})",
+      "keyButton": "Key aufdecken (nur Gewinner)",
+      "handKeys": "Klickt auf **🔑 Key aufdecken** – nur ihr seht euren Key.",
+      "handHost": "Meldet euch bei <@{user}>.",
+      "rerolled": "🔁 Neu ausgelost: {users} gewinnt **{prize}**! {hand}",
+      "congrats": "🎉 Glückwunsch {users}! Ihr habt **{prize}** gewonnen. {hand}",
+      "endedEmpty": "Das Gewinnspiel **{prize}** ist beendet – leider gab es keine Teilnehmer."
+    },
+    "join": {
+      "needRole": "Teilnahme nur mit der Rolle <@&{role}>.",
+      "needLevel": "Teilnahme ab Level {min} – du bist Level {level}.",
+      "needDays": "Teilnahme erst, wenn du seit {count} Tagen auf dem Server bist (bisher {days}).",
+      "ended": "Dieses Gewinnspiel ist beendet.",
+      "full": "Dieses Gewinnspiel hat die maximale Teilnehmerzahl erreicht.",
+      "bonus": " Dank deiner Rolle hast du **{entries} Lose**.",
+      "joined": "🎉 Du nimmst teil – viel Glück!",
+      "left": "Du hast deine Teilnahme zurückgezogen."
+    },
+    "key": {
+      "gone": "Dieses Gewinnspiel gibt es nicht mehr.",
+      "winnersOnly": "🔒 Nur Gewinner können hier einen Key aufdecken.",
+      "noneLeft": "Für dich ist kein Key mehr übrig – bitte melde dich bei <@{user}>.",
+      "decryptFailed": "Der Key ließ sich nicht entschlüsseln – bitte melde dich bei <@{user}>.",
+      "event": "🔑 Gewinnspiel-Key aufgedeckt: {prize}",
+      "yours": "🔑 Dein Key für **{prize}**:",
+      "onlyYou": "Nur du siehst diese Nachricht. Viel Spaß!"
+    }
+  },
+  "roles": {
+    "notOnPanel": "❌ Dieser Knopf gehört zu keinem Rollen-Panel.",
+    "roleGone": "❌ Diese Rolle gibt es nicht mehr.",
+    "cantGrant": "❌ Diese Rolle kann ich nicht vergeben (Rollen-Reihenfolge prüfen; Rollen mit Verwaltungs- oder Moderationsrechten vergebe ich nie per Button).",
+    "selfRoleReason": "Selbst-Rolle",
+    "removed": "➖ Rolle **{role}** entfernt.",
+    "added": "➕ Rolle **{role}** hinzugefügt.",
+    "verifyBroken": "❌ Verifizierung ist falsch eingerichtet – bitte ein Teammitglied informieren.",
+    "alreadyVerified": "✅ Du bist bereits verifiziert.",
+    "verifiedReason": "Verifiziert",
+    "verifiedLog": "✅ Verifiziert",
+    "verified": "✅ Verifiziert – willkommen!",
+    "captcha": {
+      "lockedWait": {
+        "one": "⏳ Zu viele falsche Versuche. Bitte warte 1 Sekunde.",
+        "other": "⏳ Zu viele falsche Versuche. Bitte warte {count} Sekunden."
+      },
+      "intro": "🧩 **Kurze Prüfung, ob du ein Mensch bist:** Tippe diesen Code ab.",
+      "hint": "Leerzeichen sind egal, Groß-/Kleinschreibung auch. Gilt 5 Minuten.",
+      "enterButton": "Code eingeben",
+      "modalTitle": "Verifizierung",
+      "modalLabel": "Code aus der Nachricht",
+      "expired": "⌛ Der Code ist abgelaufen. Klicke noch einmal auf **Verifizieren**.",
+      "locked": "⏳ Zu viele falsche Versuche – bitte kurz warten.",
+      "lockedNow": "❌ Falsch. Drei Fehlversuche – in 2 Minuten kannst du es erneut versuchen.",
+      "wrong": {
+        "one": "❌ Falscher Code – noch 1 Versuch. Klicke erneut auf **Code eingeben**.",
+        "other": "❌ Falscher Code – noch {count} Versuche. Klicke erneut auf **Code eingeben**."
+      }
+    },
+    "moduleOff": "Selbst-Rollen und Verifizierung sind auf diesem Server abgeschaltet."
+  },
+  "reactionroles": {
+    "emojiMissing": "Emoji fehlt",
+    "emojiUnknown": "Dieses Server-Emoji gibt es nicht",
+    "emojiInvalid": "Kein gültiges Emoji",
+    "defaultTitle": "Rollen auswählen",
+    "hint": {
+      "normal": "Reagiere, um eine Rolle zu bekommen – Reaktion entfernen nimmt sie wieder weg.",
+      "unique": "Du kannst nur **eine** dieser Rollen haben.",
+      "verify": "Reagiere, um die Rolle zu bekommen."
+    },
+    "reasonAdd": "Reaktionsrolle",
+    "reasonUnique": "Reaktionsrolle (nur eine)",
+    "reasonRemove": "Reaktionsrolle entfernt"
+  },
+  "welcome": {
+    "autoroleReason": "Autorolle",
+    "joinedLog": "📥 Mitglied beigetreten",
+    "accountCreated": "Account erstellt",
+    "members": "Mitglieder",
+    "leftLog": "📤 Mitglied hat den Server verlassen",
+    "memberSince": "Dabei seit",
+    "cardTitle": "Willkommen auf {server}!"
+  },
+  "welcomecard": {
+    "headline": "WILLKOMMEN",
+    "headlineLeave": "TSCHÜSS",
+    "subtitle": "Mitglied Nr. {count}",
+    "subtitleLeave": "{server} hat jetzt {count} Mitglieder",
+    "unknownName": "Neues Mitglied",
+    "thisServer": "diesem Server"
+  },
+  "commands": {
+    "setup": {
+      "name": "setup",
+      "description": "Grundeinstellungen: Logs, Begrüßung, Autorollen",
+      "options": {
+        "log": {
+          "name": "log",
+          "description": "Kanal für das Moderations-Log",
+          "options": {
+            "channel": {
+              "name": "kanal",
+              "description": "Kanal"
+            }
+          }
+        },
+        "message-log": {
+          "name": "nachrichtenlog",
+          "description": "Kanal für gelöschte/bearbeitete Nachrichten",
+          "options": {
+            "channel": {
+              "name": "kanal",
+              "description": "Kanal"
+            }
+          }
+        },
+        "welcome": {
+          "name": "willkommen",
+          "description": "Begrüßung neuer Mitglieder",
+          "options": {
+            "channel": {
+              "name": "kanal",
+              "description": "Kanal"
+            },
+            "text": {
+              "name": "text",
+              "description": "Platzhalter: {user} {name} {server} {count}"
+            }
+          }
+        },
+        "welcome-card": {
+          "name": "willkommenskarte",
+          "description": "Begrüßung als Karte mit Avatar und Bild",
+          "options": {
+            "enabled": {
+              "name": "aktiv",
+              "description": "Begrüßung als Karte anzeigen?"
+            },
+            "title": {
+              "name": "titel",
+              "description": "Titel, Platzhalter: {user} {name} {server} {count} („-“ = Standard)"
+            },
+            "image_url": {
+              "name": "bild_url",
+              "description": "Embed-Modus: Bild (https-Link, „-“ = Server-Banner)"
+            },
+            "mode": {
+              "name": "modus",
+              "description": "Gezeichnetes Bild oder klassisches Embed",
+              "choices": {
+                "image": "Bild",
+                "embed": "Embed"
+              }
+            },
+            "theme": {
+              "name": "thema",
+              "description": "Bild-Design",
+              "choices": {
+                "aurora": "Aurora",
+                "midnight": "Midnight",
+                "minimal": "Minimal",
+                "neon": "Neon"
+              }
+            },
+            "background": {
+              "name": "hintergrund",
+              "description": "Bild-Hintergrund: https-Link, „banner“ = Server-Banner, „-“ = Thema"
+            },
+            "accent": {
+              "name": "akzent",
+              "description": "Akzentfarbe wie #5865f2 („-“ = Server-Farbe)"
+            },
+            "headline": {
+              "name": "ueberschrift",
+              "description": "Überschrift, Platzhalter: {name} {server} {count} („-“ = Standard)"
+            },
+            "subtitle": {
+              "name": "untertitel",
+              "description": "Untertitel, Platzhalter: {name} {server} {count} („-“ = Standard)"
+            },
+            "overlay": {
+              "name": "abdunkeln",
+              "description": "Hintergrundbild abdunkeln (0–80 %)"
+            },
+            "leave": {
+              "name": "abschied",
+              "description": "Auch beim Verlassen eine Karte posten?"
+            }
+          }
+        },
+        "welcome-preview": {
+          "name": "willkommen-vorschau",
+          "description": "Zeigt dir die Begrüßungskarte privat",
+          "options": {
+            "kind": {
+              "name": "art",
+              "description": "Welche Karte?",
+              "choices": {
+                "welcome": "Begrüßung",
+                "leave": "Abschied"
+              }
+            }
+          }
+        },
+        "goodbye": {
+          "name": "abschied",
+          "description": "Nachricht, wenn jemand geht",
+          "options": {
+            "channel": {
+              "name": "kanal",
+              "description": "Kanal"
+            },
+            "text": {
+              "name": "text",
+              "description": "Platzhalter: {user} {name} {server} {count}"
+            }
+          }
+        },
+        "autorole": {
+          "name": "autorolle",
+          "description": "Rolle, die neue Mitglieder automatisch bekommen (nochmal = entfernen)",
+          "options": {
+            "role": {
+              "name": "rolle",
+              "description": "Rolle"
+            }
+          }
+        },
+        "off": {
+          "name": "aus",
+          "description": "Eine Funktion abschalten",
+          "options": {
+            "feature": {
+              "name": "funktion",
+              "description": "Was?",
+              "choices": {
+                "log": "Moderations-Log",
+                "msglog": "Nachrichten-Log",
+                "welcome": "Begrüßung",
+                "leave": "Abschied"
+              }
+            }
+          }
+        },
+        "overview": {
+          "name": "uebersicht",
+          "description": "Zeigt alle Einstellungen dieses Servers"
+        }
+      }
+    },
+    "role-panel": {
+      "name": "rollenpanel",
+      "description": "Panel mit Buttons, über die sich Mitglieder Rollen selbst geben",
+      "options": {
+        "channel": {
+          "name": "kanal",
+          "description": "Kanal"
+        },
+        "title": {
+          "name": "titel",
+          "description": "Überschrift"
+        },
+        "role1": {
+          "name": "rolle1",
+          "description": "Rolle"
+        },
+        "role2": {
+          "name": "rolle2",
+          "description": "Weitere Rolle"
+        },
+        "role3": {
+          "name": "rolle3",
+          "description": "Weitere Rolle"
+        },
+        "role4": {
+          "name": "rolle4",
+          "description": "Weitere Rolle"
+        },
+        "role5": {
+          "name": "rolle5",
+          "description": "Weitere Rolle"
+        },
+        "role6": {
+          "name": "rolle6",
+          "description": "Weitere Rolle"
+        },
+        "role7": {
+          "name": "rolle7",
+          "description": "Weitere Rolle"
+        },
+        "role8": {
+          "name": "rolle8",
+          "description": "Weitere Rolle"
+        },
+        "role9": {
+          "name": "rolle9",
+          "description": "Weitere Rolle"
+        },
+        "role10": {
+          "name": "rolle10",
+          "description": "Weitere Rolle"
+        },
+        "description": {
+          "name": "beschreibung",
+          "description": "Text über den Buttons"
+        }
+      }
+    },
+    "verification": {
+      "name": "verifizierung",
+      "description": "Verifizierungs-Button: Mitglieder bekommen nach Klick eine Rolle",
+      "options": {
+        "channel": {
+          "name": "kanal",
+          "description": "Kanal"
+        },
+        "role": {
+          "name": "rolle",
+          "description": "Rolle nach der Verifizierung"
+        },
+        "text": {
+          "name": "text",
+          "description": "Text im Panel"
+        }
+      }
+    },
+    "ticket": {
+      "name": "ticket",
+      "description": "Support-Ticket-System",
+      "options": {
+        "panel": {
+          "name": "panel",
+          "description": "Ticket-Panel posten (Admin)",
+          "options": {
+            "channel": {
+              "name": "kanal",
+              "description": "Kanal"
+            },
+            "title": {
+              "name": "titel",
+              "description": "Überschrift"
+            },
+            "text": {
+              "name": "text",
+              "description": "Beschreibung"
+            }
+          }
+        },
+        "category": {
+          "name": "kategorie",
+          "description": "Kategorie für neue Tickets (Admin)",
+          "options": {
+            "category": {
+              "name": "kategorie",
+              "description": "Kategorie"
+            }
+          }
+        },
+        "support-role": {
+          "name": "support-rolle",
+          "description": "Rolle, die Tickets sieht (Admin, nochmal = entfernen)",
+          "options": {
+            "role": {
+              "name": "rolle",
+              "description": "Rolle"
+            }
+          }
+        },
+        "add": {
+          "name": "hinzufuegen",
+          "description": "Mitglied zu diesem Ticket hinzufügen",
+          "options": {
+            "member": {
+              "name": "mitglied",
+              "description": "Wer?"
+            }
+          }
+        },
+        "close": {
+          "name": "schliessen",
+          "description": "Dieses Ticket schließen"
+        }
+      }
+    },
+    "giveaway": {
+      "name": "giveaway",
+      "description": "Gewinnspiele (z. B. Spiele-Keys)",
+      "options": {
+        "start": {
+          "name": "start",
+          "description": "Neues Gewinnspiel starten",
+          "options": {
+            "prize": {
+              "name": "preis",
+              "description": "Was gibt es zu gewinnen?"
+            },
+            "duration": {
+              "name": "dauer",
+              "description": "z. B. 30m, 1d, 2d12h"
+            },
+            "winners": {
+              "name": "gewinner",
+              "description": "Anzahl Gewinner (Standard 1)"
+            },
+            "channel": {
+              "name": "kanal",
+              "description": "Kanal"
+            },
+            "description": {
+              "name": "beschreibung",
+              "description": "Zusätzlicher Text"
+            },
+            "role": {
+              "name": "rolle",
+              "description": "Nur Mitglieder mit dieser Rolle dürfen teilnehmen"
+            },
+            "min_level": {
+              "name": "min_level",
+              "description": "Teilnahme erst ab diesem Level"
+            },
+            "min_days": {
+              "name": "min_tage",
+              "description": "Teilnahme erst nach so vielen Tagen auf dem Server"
+            },
+            "bonus_role": {
+              "name": "bonus_rolle",
+              "description": "Diese Rolle bekommt Extra-Lose"
+            },
+            "bonus_entries": {
+              "name": "bonus_lose",
+              "description": "Lose für die Bonus-Rolle (Standard 2)"
+            },
+            "keys": {
+              "name": "keys",
+              "description": "Keys für die Gewinner (getrennt durch Komma/Leerzeichen), nur Gewinner sehen sie"
+            }
+          }
+        },
+        "end": {
+          "name": "ende",
+          "description": "Gewinnspiel sofort beenden",
+          "options": {
+            "message_id": {
+              "name": "nachricht_id",
+              "description": "ID der Gewinnspiel-Nachricht"
+            }
+          }
+        },
+        "reroll": {
+          "name": "reroll",
+          "description": "Neue Gewinner ziehen",
+          "options": {
+            "message_id": {
+              "name": "nachricht_id",
+              "description": "ID der Gewinnspiel-Nachricht"
+            },
+            "count": {
+              "name": "anzahl",
+              "description": "Wie viele neu ziehen? (Standard 1)"
+            }
+          }
+        },
+        "list": {
+          "name": "liste",
+          "description": "Laufende Gewinnspiele"
+        }
+      }
+    },
+    "announce": {
+      "name": "ankuendigung",
+      "description": "Schöne Ankündigung als Embed posten (Text im Eingabefenster)",
+      "options": {
+        "channel": {
+          "name": "kanal",
+          "description": "Kanal"
+        },
+        "ping": {
+          "name": "ping",
+          "description": "Rolle erwähnen (z. B. @everyone)"
+        },
+        "image": {
+          "name": "bild",
+          "description": "Bild im Embed"
+        }
+      }
+    },
+    "say": {
+      "name": "sag",
+      "description": "Der Bot schreibt eine Nachricht",
+      "options": {
+        "text": {
+          "name": "text",
+          "description": "Text (\\n = Zeilenumbruch)"
+        },
+        "channel": {
+          "name": "kanal",
+          "description": "Kanal"
+        }
+      }
+    }
+  }
+}

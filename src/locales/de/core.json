@@ -1,0 +1,89 @@
+{
+  "core": {
+    "noGuild": "❌ Das geht nur auf einem Server, auf dem XXlcoll Bot Mitglied ist. Wurden nur die Befehle hinzugefügt, lade den Bot bitte noch einmal vollständig ein.",
+    "error": "❌ Da ist etwas schiefgelaufen. Versuch es gleich nochmal.",
+    "addedEvent": "➕ XXlcoll Bot wurde zum Server hinzugefügt",
+    "hierarchy": {
+      "self": "Das geht nicht bei dir selbst.",
+      "owner": "Gegen den Server-Eigentümer geht das nicht.",
+      "higher": "Dieses Mitglied hat eine gleich hohe oder höhere Rolle als du.",
+      "bot": "Meine höchste Rolle liegt nicht über der dieses Mitglieds – verschiebe die XXlcoll-Bot-Rolle nach oben."
+    },
+    "channelNotFound": "Kanal nicht gefunden.",
+    "channelMissing": "Dir fehlen in <#{channel}> Rechte: {perms}.",
+    "duration": {
+      "d": "T",
+      "h": "Std",
+      "m": "Min",
+      "s": "Sek"
+    },
+    "errorId": "❌ Da ist etwas schiefgelaufen. Versuch es gleich nochmal. Passiert es wieder, melde die Fehler-ID `{id}` über /feedback."
+  },
+  "perms": {
+    "ViewChannel": "Kanäle ansehen",
+    "SendMessages": "Nachrichten senden",
+    "EmbedLinks": "Links einbetten",
+    "AttachFiles": "Dateien anhängen",
+    "ReadMessageHistory": "Nachrichtenverlauf lesen",
+    "AddReactions": "Reaktionen hinzufügen",
+    "UseExternalEmojis": "Externe Emojis",
+    "ManageMessages": "Nachrichten verwalten",
+    "ManageChannels": "Kanäle verwalten",
+    "ManageRoles": "Rollen verwalten",
+    "ManageNicknames": "Spitznamen verwalten",
+    "ManageGuild": "Server verwalten",
+    "ViewAuditLog": "Audit-Log ansehen",
+    "KickMembers": "Mitglieder kicken",
+    "BanMembers": "Mitglieder bannen",
+    "ModerateMembers": "Timeout vergeben",
+    "MentionEveryone": "@everyone erwähnen",
+    "SendMessagesInThreads": "In Threads schreiben",
+    "CreatePublicThreads": "Öffentliche Threads erstellen",
+    "Connect": "Sprachkanälen beitreten",
+    "MoveMembers": "Mitglieder verschieben",
+    "Administrator": "Administrator",
+    "ManageWebhooks": "Webhooks verwalten"
+  },
+  "rolepolicy": {
+    "noRole": "Rolle gibt es nicht",
+    "cantGrant": "@{role} kann ich nicht vergeben (liegt über meiner Rolle oder gehört einer App)",
+    "dangerous": "@{role} hat Verwaltungs- oder Moderationsrechte und wird deshalb nie automatisch vergeben",
+    "needManageRoles": "Dafür brauchst du auf dem Server das Recht „Rollen verwalten“",
+    "notBelow": "@{role} liegt nicht unter deiner eigenen höchsten Rolle",
+    "needMention": "Um @{role} zu erwähnen, brauchst du das Recht „@everyone, @here und alle Rollen erwähnen“ (oder die Rolle muss erwähnbar sein)"
+  },
+  "defaults": {
+    "welcome": {
+      "message": "Willkommen {user} auf **{server}**! Du bist Mitglied Nr. {count}. 🎮",
+      "leaveMessage": "**{name}** hat den Server verlassen."
+    },
+    "leveling": {
+      "message": "🎉 {user} ist jetzt **Level {level}**!"
+    },
+    "socials": {
+      "postMessage": "{emoji} **{author}** {action}!",
+      "liveMessage": "🔴 **{author}** ist jetzt live auf {platform}!"
+    }
+  },
+  "language": {
+    "current": "🌐 Die Bot-Sprache auf diesem Server ist **{name}**.",
+    "set": "Der Bot spricht auf diesem Server jetzt **{name}**. Nachrichten, Posts und die Standardtexte richten sich danach; private Antworten kommen in der Discord-Sprache des jeweiligen Mitglieds.",
+    "choice": "Sprache"
+  },
+  "commands": {
+    "language": {
+      "name": "sprache",
+      "description": "Sprache des Bots auf diesem Server anzeigen oder ändern",
+      "options": {
+        "language": {
+          "name": "sprache",
+          "description": "Neue Sprache (leer = aktuelle anzeigen)",
+          "choices": {
+            "en": "English",
+            "de": "Deutsch"
+          }
+        }
+      }
+    }
+  }
+}

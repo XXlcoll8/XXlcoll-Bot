@@ -102,4 +102,45 @@ async function gameDetails(gameID) {
   };
 }
 
-module.exports = { fetchDeals, searchGames, gameDetails, STORES, storeName };
+// ---------- Allzeit-Tiefstpreise (für das Abzeichen „Historic low“ in Deal-Posts) ----------
+// /games?ids=a,b,c liefert je Spiel cheapestPriceEver {price, date}; höchstens 25 IDs je Anfrage (CheapShark-Doku).
+// Eigener Cache je gameID (6 h), damit dieselben Spiele über alle Server und Läufe nur einmal abgefragt werden.
+const LOW_BATCH = 25;
+const LOW_TTL = 6 * 3600 * 1000;
+const LOW_MAX = 5000;
+const lowCache = new Map();   // gameID → { low: {price, date}|null, expires }
+
+/**
+ * Allzeit-Tiefstpreise (USD) für viele Spiele. Ausgefallene Abfragen werden übersprungen (nächster Lauf versucht es neu).
+ * @param {Array<string|number>} gameIDs
+ * @returns {Promise<Map<string, {price:number, date:Date|null}|null>>}
+ */
+async function historicLows(gameIDs, now = Date.now()) {
+  const ids = [...new Set((gameIDs ?? []).map(String).filter((id) => /^\d{1,10}$/.test(id)))];
+  const missing = ids.filter((id) => !(lowCache.get(id)?.expires > now));
+  for (let i = 0; i < missing.length; i += LOW_BATCH) {
+    const chunk = missing.slice(i, i + LOW_BATCH);
+    let data;
+    try { data = await getJSON(`${BASE}/games?ids=${chunk.join(',')}`, { ttl: 0 }); } catch { continue; }
+    if (!data || typeof data !== 'object' || Array.isArray(data)) continue;
+    for (const id of chunk) {
+      const c = Object.hasOwn(data, id) ? data[id]?.cheapestPriceEver : null;
+      const price = Number(c?.price);
+      const date = Number(c?.date);
+      const low = c && Number.isFinite(price) && price >= 0 ? { price, date: Number.isFinite(date) && date > 0 ? new Date(date * 1000) : null } : null;
+      lowCache.set(id, { low, expires: now + LOW_TTL });
+    }
+  }
+  if (lowCache.size > LOW_MAX) {
+    for (const [k, v] of lowCache) if (v.expires <= now) lowCache.delete(k);
+    for (const k of lowCache.keys()) { if (lowCache.size <= LOW_MAX) break; lowCache.delete(k); }
+  }
+  const out = new Map();
+  for (const id of ids) if (lowCache.has(id)) out.set(id, lowCache.get(id).low);
+  return out;
+}
+
+/** Ist der Preis ein Allzeit-Tiefstpreis (gleich oder darunter)? */
+const isHistoricLow = (price, low) => !!low && Number.isFinite(price) && Number.isFinite(low.price) && price <= low.price + 0.001;
+
+module.exports = { fetchDeals, searchGames, gameDetails, historicLows, isHistoricLow, STORES, storeName, _lowCache: lowCache };

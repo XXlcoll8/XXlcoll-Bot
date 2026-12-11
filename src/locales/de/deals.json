@@ -1,0 +1,540 @@
+{
+  "deals": {
+    "platformNames": {
+      "drm-free": "DRM-frei",
+      "pc": "Andere PC-Launcher",
+      "steam-weekend": "Steam Free Weekends (nur spielen, nicht behalten)"
+    },
+    "post": {
+      "epicNow": "Epic Games · jetzt GRATIS",
+      "epicSoon": "Epic Games · bald gratis",
+      "free": "Gratis",
+      "price": "Preis",
+      "from": "Ab",
+      "until": "Bis",
+      "epicStore": "Epic Games Store",
+      "viewInStore": "Im Store ansehen",
+      "get": "{title} holen",
+      "freeTag": "GRATIS",
+      "worth": "Wert",
+      "ends": "Endet",
+      "platform": "Plattform",
+      "kind": "Art",
+      "dlc": "DLC / Ingame-Item",
+      "sourceGp": "Quelle: GamerPower",
+      "getNow": "Jetzt holen",
+      "discount": "Rabatt",
+      "steamFooter": "Steam-Angebot · Preise für {country} ({currency})",
+      "toSteam": "Im Steam-Store",
+      "steamRating": "Steam-Bewertung",
+      "csFooter": "Preise in USD laut CheapShark · im Shop gilt der Preis deiner Region",
+      "atStore": "Bei {store}",
+      "lineEpic": "gratis bis",
+      "lineEnds": "endet",
+      "drmFree": "DRM-frei",
+      "pc": "PC",
+      "expired": "Abgelaufen",
+      "ended": "Aktion beendet",
+      "weekendTag": "Free Weekend",
+      "weekendPlay": "**Gratis spielen** – nicht zum Behalten",
+      "weekendUntil": "Gratis spielbar bis",
+      "weekendLimited": "Zeitlich begrenzt",
+      "weekendBuy": "Oder kaufen",
+      "weekendFooter": "Steam Free Weekend · Preise für {country} ({currency})",
+      "weekendButton": "Gratis auf Steam spielen",
+      "lowNew": "📉 **Neuer Allzeit-Tiefstpreis!** Bisher am günstigsten: {price} ({date})",
+      "lowNewNoDate": "📉 **Neuer Allzeit-Tiefstpreis!** Bisher am günstigsten: {price}",
+      "lowSame": "📉 **Allzeit-Tiefstpreis!** So günstig wie nie ({price}), erstmals am {date}",
+      "lowSameNoDate": "📉 **Allzeit-Tiefstpreis!** So günstig wie nie ({price})",
+      "lineLow": "Tiefstpreis",
+      "lineWeekend": "gratis spielbar bis",
+      "lineWeekendOpen": "zeitlich begrenzt gratis spielbar"
+    },
+    "cmd": {
+      "more": "… und {count} weitere",
+      "sourceDown": "❌ Die Deal-Quelle antwortet gerade nicht ({error}). Versuch es gleich nochmal.",
+      "noFree": "Gerade keine Gratis-Spiele gefunden. 😕",
+      "freeTitle": "Gratis-Spiele",
+      "freeSources": "Quellen: Epic Games Store, GamerPower, Steam",
+      "soon": "⏭️ Demnächst gratis",
+      "from": "ab",
+      "epicNothing": "Bei Epic ist gerade nichts gratis.",
+      "noDeals": "Keine passenden Angebote gefunden.",
+      "topDeals": "Top-Deals",
+      "dealsFooter": "Preise in USD laut CheapShark – im Shop gilt der Preis deiner Region",
+      "noSteam": "Keine passenden Steam-Angebote gefunden.",
+      "steamTitle": "Steam-Angebote",
+      "steamFooter": "Preise für {country} ({currency}) · store.steampowered.com",
+      "notFound": "Nichts gefunden für „{query}“.",
+      "steamRegion": "Steam ({country})",
+      "freeWord": "**Kostenlos**",
+      "cheapest": "Günstigste Shops (USD)",
+      "lowest": "Allzeit-Tiefstpreis",
+      "on": "am",
+      "priceSources": "Quellen: Steam Store, CheapShark"
+    },
+    "feed": {
+      "botMissing": "Mir fehlen in <#{channel}> Rechte (Kanal sehen, Nachrichten senden, Links einbetten).",
+      "channelSet": "{what} werden in <#{channel}> gepostet. Mit `/dealfeed jetzt` sofort starten.",
+      "whatFree": "Gratis-Spiele",
+      "whatDeals": "Rabatte",
+      "filterSet": "Filter: ab **-{discount}%**, bis **{price}**, Bewertung ≥ **{rating}%**, max. **{posts}** Posts/Durchlauf, DLCs {dlc}.",
+      "on": "an",
+      "off": "aus",
+      "platformsSet": "Gratis-Spiele: {list}.",
+      "noPlatform": "keine Plattform",
+      "storesSet": "Rabatt-Shops: {list}.",
+      "noStore": "keiner",
+      "rolePinged": "<@&{role}> wird bei {target} gepingt.",
+      "roleRemoved": "Erwähnung entfernt.",
+      "roleTargets": {
+        "_free": "Alle Gratis-Spiele",
+        "_deals": "Rabatt-Posts"
+      },
+      "needChannel": "Erst einen Kanal setzen: `/dealfeed gratis-kanal` oder `/dealfeed rabatt-kanal`.",
+      "done": "Fertig: {free} Gratis-Spiel(e), {deals} Rabatt(e) gepostet.",
+      "nothingNew": "(Nichts Neues – bereits gepostete Deals werden nicht wiederholt.)",
+      "turnedOff": "Feed abgeschaltet.",
+      "sendError": "Senden in #{channel}: {error}",
+      "event": "🎮 Deal-Feed: {free} gratis, {deals} Rabatte gepostet",
+      "status": {
+        "title": "🎮 Deal-Feed",
+        "freeChannel": "Gratis-Kanal",
+        "dealsChannel": "Rabatt-Kanal",
+        "language": "Sprache",
+        "languageValue": "{name} · ändern mit `/sprache`",
+        "interval": "Intervall",
+        "intervalValue": "alle {minutes} Min",
+        "platforms": "Gratis-Plattformen",
+        "stores": "Rabatt-Shops",
+        "filter": "Filter",
+        "filterValue": "ab -{discount}% · bis {price} · Bewertung ≥ {rating}% · max. {posts} Posts · DLCs {dlc}",
+        "pings": "Pings",
+        "pingFree": "Gratis: <@&{role}>",
+        "pingDeals": "Rabatte: <@&{role}>",
+        "none": "keine"
+      }
+    },
+    "self": {
+      "src": {
+        "drm-free": "DRM-frei",
+        "pc": "Andere PC-Launcher",
+        "mobile": "Android / iOS"
+      },
+      "categoryDefault": "Deals",
+      "roleName": "{source} Deals",
+      "allRoleName": "Alle Deals",
+      "topic": "Gratis-Spiele und Rabatte von {source} – Quellen im Deal-Panel auswählen.",
+      "auditSync": "Deal-Feed: Kanäle/Rollen je Quelle eingerichtet",
+      "auditCleanup": "Deal-Feed: ungenutzte Quellen-Kanäle/-Rollen entfernt",
+      "auditPick": "Deal-Feed: Mitglied hat Quellen gewählt",
+      "synced": "Abgeglichen: {channels} Kanal/Kanäle und {roles} Rolle(n) angelegt, {fixed} Berechtigung(en) ergänzt.",
+      "categoryCreated": "Kategorie angelegt.",
+      "cleaned": "{channels} Kanal/Kanäle und {roles} Rolle(n) entfernt.",
+      "cleanFailed": "{count} Eintrag/Einträge ließen sich nicht entfernen (fehlende Rechte oder Rolle über meiner).",
+      "cleanNothing": "Nichts zu entfernen – alle gespeicherten Kanäle und Rollen gehören zu gewählten Quellen.",
+      "cleanConfirm": "Diese gehören zu nicht mehr gewählten Quellen und werden **gelöscht**:\n{list}\nDas lässt sich nicht rückgängig machen.",
+      "cleanButton": "Ungenutzte löschen",
+      "picked": "Du siehst jetzt: {list}",
+      "pickNone": "keine Deal-Kanäle",
+      "pickSkipped": "{count} Rolle(n) übersprungen – die darf ich nicht vergeben (zu hoch oder mit gefährlichen Rechten).",
+      "panel": {
+        "title": "🎮 Wähle deine Deal-Quellen",
+        "text": "Wähle, welche Shops und Plattformen du sehen willst. Jede Quelle hat einen eigenen Kanal mit Gratis-Spielen und Rabatten.",
+        "placeholder": "Quellen wählen …",
+        "all": "Alle",
+        "none": "Keine"
+      },
+      "panelPosted": "Panel in <#{channel}> gepostet.",
+      "panelUpdated": "Panel in <#{channel}> aktualisiert.",
+      "modeSet": "Deal-Modus: **{mode}**.",
+      "modeHint": "Weiter: Quellen mit `/dealfeed selbstwahl quellen` wählen, dann `/dealfeed selbstwahl einrichten` und `/dealfeed selbstwahl panel`.",
+      "modes": {
+        "general": "Allgemein (Gratis- + Rabatt-Kanal)",
+        "self-select": "Selbstwahl (ein Kanal je Quelle)"
+      },
+      "sourcesSet": "Quellen: {list}.",
+      "noSources": "keine",
+      "statusMode": "Modus",
+      "statusSources": "Quellen",
+      "statusChannels": "Kanäle",
+      "err": {
+        "botManageChannels": "Mir fehlt das Recht „Kanäle verwalten“.",
+        "botManageRoles": "Mir fehlt das Recht „Rollen verwalten“.",
+        "actorManage": "Du brauchst selbst „Kanäle verwalten“ und „Rollen verwalten“, um mich Kanäle und Rollen anlegen oder löschen zu lassen.",
+        "actorManageGuild": "Du brauchst „Server verwalten“.",
+        "actorMention": "Um Quellen-Rollen pingen zu lassen, brauchst du selbst „@everyone, @here und alle Rollen erwähnen“.",
+        "noSources": "Wähle zuerst mindestens eine Quelle.",
+        "noRoles": "Es gibt noch keine Quellen-Rollen – zuerst einrichten (Kanäle & Rollen anlegen/abgleichen).",
+        "busy": "Auf diesem Server läuft schon ein Abgleich.",
+        "roleUnusable": "Die Rolle „{role}“ kann ich nicht vergeben (verwaltet, über meiner Rolle oder mit gefährlichen Rechten).",
+        "createRole": "Rolle „{name}“ ließ sich nicht anlegen: {error}",
+        "createCategory": "Die Kategorie ließ sich nicht anlegen: {error}",
+        "createChannel": "Kanal „{name}“ ließ sich nicht anlegen: {error}",
+        "guildOnly": "Geht nur auf einem Server.",
+        "unknown": "Unbekannte Aktion.",
+        "inactive": "Selbstwahl-Deals sind auf diesem Server ausgeschaltet.",
+        "slowDown": "Etwas langsamer – versuch es in ein paar Sekunden erneut.",
+        "pickFailed": "Deine Rollen ließen sich nicht ändern. Bitte später erneut versuchen.",
+        "notSelfSelect": "Der Deal-Modus ist „Allgemein“. Umschalten mit `/dealfeed modus`."
+      }
+    }
+  },
+  "commands": {
+    "free": {
+      "name": "gratis",
+      "description": "Aktuell kostenlose Spiele (Epic, Steam, GOG, Konsolen …)",
+      "options": {
+        "platform": {
+          "name": "plattform",
+          "description": "Nur eine Plattform",
+          "choices": {
+            "epic": "Epic Games",
+            "steam": "Steam",
+            "gog": "GOG",
+            "ubisoft": "Ubisoft Connect",
+            "ea": "EA App",
+            "itchio": "itch.io",
+            "battlenet": "Battle.net",
+            "drm-free": "DRM-frei",
+            "playstation": "PlayStation",
+            "xbox": "Xbox",
+            "switch": "Nintendo Switch",
+            "mobile": "Android / iOS",
+            "pc": "Andere PC-Launcher",
+            "steam-weekend": "Steam Free Weekends"
+          }
+        },
+        "dlc": {
+          "name": "dlc",
+          "description": "Auch DLCs / Ingame-Items zeigen"
+        }
+      }
+    },
+    "epic": {
+      "name": "epic",
+      "description": "Epic Games: jetzt gratis und nächste Woche gratis"
+    },
+    "deals": {
+      "name": "deals",
+      "description": "Aktuelle Top-Rabatte aus vielen Shops",
+      "options": {
+        "store": {
+          "name": "shop",
+          "description": "Nur ein Shop",
+          "choices": {
+            "steam": "Steam",
+            "gmg": "GreenManGaming",
+            "gog": "GOG",
+            "ea": "EA App",
+            "humble": "Humble Store",
+            "ubisoft": "Ubisoft Store",
+            "fanatical": "Fanatical",
+            "epic": "Epic Games",
+            "gamesplanet": "Gamesplanet",
+            "indiegala": "IndieGala",
+            "gamersgate": "GamersGate",
+            "wingamestore": "WinGameStore",
+            "gamebillet": "GameBillet",
+            "blizzard": "Blizzard"
+          }
+        },
+        "min_discount": {
+          "name": "min_rabatt",
+          "description": "Mindest-Rabatt in % (Standard 50)"
+        },
+        "max_price": {
+          "name": "max_preis",
+          "description": "Höchstpreis (USD)"
+        },
+        "sort": {
+          "name": "sortierung",
+          "description": "Sortierung",
+          "choices": {
+            "Deal Rating": "Bester Deal (Standard)",
+            "Savings": "Höchster Rabatt",
+            "Price": "Günstigster Preis",
+            "Reviews": "Beste Bewertung",
+            "Recent": "Neueste"
+          }
+        }
+      }
+    },
+    "steam-sales": {
+      "name": "steam-angebote",
+      "description": "Aktuelle Steam-Angebote mit Preisen deiner Region",
+      "options": {
+        "min_discount": {
+          "name": "min_rabatt",
+          "description": "Mindest-Rabatt in %"
+        }
+      }
+    },
+    "price": {
+      "name": "preis",
+      "description": "Preisvergleich für ein Spiel: Steam (deine Region) + alle Shops (USD) + Tiefstpreis",
+      "options": {
+        "game": {
+          "name": "spiel",
+          "description": "Spielname"
+        }
+      }
+    },
+    "dealfeed": {
+      "name": "dealfeed",
+      "description": "Automatische Deal-Posts einrichten",
+      "options": {
+        "free-channel": {
+          "name": "gratis-kanal",
+          "description": "Kanal für Gratis-Spiele",
+          "options": {
+            "channel": {
+              "name": "kanal",
+              "description": "Kanal"
+            }
+          }
+        },
+        "deals-channel": {
+          "name": "rabatt-kanal",
+          "description": "Kanal für Rabatte (Steam, GOG, Humble …)",
+          "options": {
+            "channel": {
+              "name": "kanal",
+              "description": "Kanal"
+            }
+          }
+        },
+        "filter": {
+          "name": "filter",
+          "description": "Welche Rabatte gepostet werden",
+          "options": {
+            "min_discount": {
+              "name": "min_rabatt",
+              "description": "Mindest-Rabatt in %"
+            },
+            "max_price": {
+              "name": "max_preis",
+              "description": "Höchstpreis"
+            },
+            "min_rating": {
+              "name": "min_bewertung",
+              "description": "Steam-Bewertung mind. % (0 = egal)"
+            },
+            "max_posts": {
+              "name": "max_posts",
+              "description": "Max. Posts pro Durchlauf"
+            },
+            "dlc": {
+              "name": "dlc",
+              "description": "Auch Gratis-DLCs / Ingame-Items"
+            }
+          }
+        },
+        "platform": {
+          "name": "plattform",
+          "description": "Gratis-Spiele einer Plattform an/aus",
+          "options": {
+            "platform": {
+              "name": "plattform",
+              "description": "Plattform",
+              "choices": {
+                "epic": "Epic Games",
+                "steam": "Steam",
+                "gog": "GOG",
+                "ubisoft": "Ubisoft Connect",
+                "ea": "EA App",
+                "itchio": "itch.io",
+                "battlenet": "Battle.net",
+                "drm-free": "DRM-frei",
+                "playstation": "PlayStation",
+                "xbox": "Xbox",
+                "switch": "Nintendo Switch",
+                "mobile": "Android / iOS",
+                "pc": "Andere PC-Launcher",
+                "steam-weekend": "Steam Free Weekends"
+              }
+            },
+            "enabled": {
+              "name": "an",
+              "description": "an/aus"
+            }
+          }
+        },
+        "store": {
+          "name": "shop",
+          "description": "Rabatte eines Shops an/aus",
+          "options": {
+            "store": {
+              "name": "shop",
+              "description": "Shop",
+              "choices": {
+                "steam": "Steam",
+                "gmg": "GreenManGaming",
+                "gog": "GOG",
+                "ea": "EA App",
+                "humble": "Humble Store",
+                "ubisoft": "Ubisoft Store",
+                "fanatical": "Fanatical",
+                "epic": "Epic Games",
+                "gamesplanet": "Gamesplanet",
+                "indiegala": "IndieGala",
+                "gamersgate": "GamersGate",
+                "wingamestore": "WinGameStore",
+                "gamebillet": "GameBillet",
+                "blizzard": "Blizzard"
+              }
+            },
+            "enabled": {
+              "name": "an",
+              "description": "an/aus"
+            }
+          }
+        },
+        "role": {
+          "name": "rolle",
+          "description": "Rolle, die bei neuen Posts gepingt wird",
+          "options": {
+            "for": {
+              "name": "fuer",
+              "description": "Für welche Posts?",
+              "choices": {
+                "_free": "Alle Gratis-Spiele",
+                "_deals": "Rabatt-Posts",
+                "epic": "Epic Games",
+                "steam": "Steam",
+                "gog": "GOG",
+                "ubisoft": "Ubisoft Connect",
+                "ea": "EA App",
+                "itchio": "itch.io",
+                "battlenet": "Battle.net",
+                "drm-free": "DRM-frei",
+                "playstation": "PlayStation",
+                "xbox": "Xbox",
+                "switch": "Nintendo Switch",
+                "mobile": "Android / iOS",
+                "pc": "Andere PC-Launcher",
+                "steam-weekend": "Steam Free Weekends"
+              }
+            },
+            "role": {
+              "name": "rolle",
+              "description": "Rolle (leer = keine Erwähnung)"
+            }
+          }
+        },
+        "now": {
+          "name": "jetzt",
+          "description": "Sofort nach neuen Deals suchen und posten"
+        },
+        "off": {
+          "name": "aus",
+          "description": "Feed abschalten",
+          "options": {
+            "type": {
+              "name": "art",
+              "description": "Welchen?",
+              "choices": {
+                "free": "Gratis-Spiele",
+                "deals": "Rabatte",
+                "both": "Beide"
+              }
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "Zeigt die Feed-Einstellungen"
+        },
+        "mode": {
+          "name": "modus",
+          "description": "Deal-Modus: allgemein oder Selbstwahl je Quelle",
+          "options": {
+            "mode": {
+              "name": "modus",
+              "description": "Modus",
+              "choices": {
+                "general": "Allgemein (Gratis- + Rabatt-Kanal)",
+                "self-select": "Selbstwahl (ein Kanal je Quelle)"
+              }
+            }
+          }
+        },
+        "self-select": {
+          "name": "selbstwahl",
+          "description": "Selbstwahl-Modus: Quellen, Kanäle, Rollen und Panel",
+          "options": {
+            "sources": {
+              "name": "quellen",
+              "description": "Eine Quelle an-/abwählen",
+              "options": {
+                "source": {
+                  "name": "quelle",
+                  "description": "Quelle",
+                  "choices": {
+                    "steam": "Steam",
+                    "epic": "Epic Games",
+                    "gog": "GOG",
+                    "ubisoft": "Ubisoft",
+                    "ea": "EA",
+                    "battlenet": "Battle.net",
+                    "itchio": "itch.io",
+                    "humble": "Humble",
+                    "fanatical": "Fanatical",
+                    "gmg": "Green Man Gaming",
+                    "gamesplanet": "Gamesplanet",
+                    "indiegala": "IndieGala",
+                    "gamersgate": "GamersGate",
+                    "wingamestore": "WinGameStore",
+                    "gamebillet": "GameBillet",
+                    "drm-free": "DRM-free",
+                    "pc": "Other PC launchers",
+                    "playstation": "PlayStation",
+                    "xbox": "Xbox",
+                    "switch": "Nintendo Switch",
+                    "mobile": "Android / iOS"
+                  }
+                },
+                "enabled": {
+                  "name": "an",
+                  "description": "an/aus"
+                }
+              }
+            },
+            "setup": {
+              "name": "einrichten",
+              "description": "Kategorie, Kanäle und Rollen je Quelle anlegen/abgleichen",
+              "options": {
+                "category_name": {
+                  "name": "kategorie_name",
+                  "description": "Name der Kategorie (Standard „Deals“)"
+                },
+                "all_role": {
+                  "name": "alle_rolle",
+                  "description": "Zusätzliche Rolle, die alle Deal-Kanäle sieht"
+                },
+                "ping": {
+                  "name": "ping",
+                  "description": "Quellen-Rolle bei neuen Posts erwähnen"
+                }
+              }
+            },
+            "panel": {
+              "name": "panel",
+              "description": "Auswahl-Panel posten oder aktualisieren",
+              "options": {
+                "channel": {
+                  "name": "kanal",
+                  "description": "Kanal für das Panel"
+                }
+              }
+            },
+            "cleanup": {
+              "name": "aufraeumen",
+              "description": "Kanäle/Rollen nicht mehr gewählter Quellen löschen (mit Bestätigung)"
+            }
+          }
+        }
+      }
+    }
+  }
+}

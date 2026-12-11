@@ -1,0 +1,80 @@
+{
+  "onboarding": {
+    "title": "👋 Thanks for adding XXlcoll Bot!",
+    "intro": "I post free games and deals, catch spam bots with a honeypot and help with moderation, welcome messages, levels, roles, tickets, giveaways and social media alerts.",
+    "dmIntro": "You just added me to **{server}**, but I can't post in any channel there, so here's the quick start by DM.",
+    "quickTitle": "Quick start",
+    "quickDeals": "{cmd} – post free games to a channel",
+    "quickHoneypot": "{cmd} – trap spam bots and hacked accounts",
+    "quickWelcome": "{cmd} – greet new members",
+    "moreTitle": "More",
+    "more": "All commands: {help} · everything else (modules, colors, region, time zone) is in the dashboard.",
+    "language": "🌐 I speak **{name}** on this server – change it with {cmd}.",
+    "dashboardButton": "Open dashboard",
+    "supportButton": "Support server",
+    "contact": "Ideas or questions? Use {feedback} or message the developer directly: {owner}"
+  },
+  "modules": {
+    "disabled": "🔌 **{module}** is turned off on this server.",
+    "hint": "Server admins can turn it back on in the dashboard under **Modules**.",
+    "hintUrl": "Server admins can turn it back on in the dashboard under **Modules**: {url}",
+    "labels": {
+      "deals": "Deals",
+      "moderation": "Moderation",
+      "protection": "Protection",
+      "welcome": "Welcome",
+      "leveling": "Levels",
+      "roles": "Roles",
+      "tickets": "Tickets",
+      "giveaways": "Giveaways",
+      "community": "Community",
+      "starboard": "Starboard",
+      "socials": "Social media",
+      "voice": "Voice channels",
+      "counters": "Counter channels",
+      "scheduler": "Scheduled messages",
+      "autoresponder": "Auto responses",
+      "antinuke": "Anti-Nuke",
+      "modmail": "Modmail",
+      "invites": "Invite tracking",
+      "birthdays": "Birthdays",
+      "utility": "Utilities"
+    },
+    "desc": {
+      "deals": "Free games and deal feed, deal commands",
+      "moderation": "Moderation commands and the message log",
+      "protection": "Honeypot, automod and raid protection",
+      "welcome": "Welcome and goodbye messages, auto role",
+      "leveling": "XP, levels, level rewards, /rank and /leaderboard",
+      "roles": "Role panels, reaction roles and verification",
+      "tickets": "Support tickets",
+      "giveaways": "Giveaways",
+      "community": "Looking for group and suggestions",
+      "starboard": "Starboard",
+      "socials": "YouTube, Twitch and other social media alerts",
+      "voice": "Join-to-create voice channels and voice XP",
+      "counters": "Counter channels (members, boosts …)",
+      "scheduler": "Scheduled and repeating messages",
+      "autoresponder": "Auto responses and tags",
+      "antinuke": "Stops admins or bots that mass-delete channels, roles or members, plus server backups",
+      "modmail": "Members message the team by DM to the bot",
+      "invites": "Who invited whom, invite leaderboard",
+      "birthdays": "Birthday wishes and birthday role",
+      "utility": "Sticky messages, temporary roles, auto-threads, auto-publish"
+    }
+  },
+  "appearance": {
+    "errors": {
+      "badType": "Only PNG, JPEG, GIF or WebP images are allowed.",
+      "tooBig": "The image is too big (max. {max} MB).",
+      "badImage": "The image file is damaged or doesn't match its type.",
+      "nickTooLong": "The nickname can have at most {max} characters.",
+      "bioTooLong": "The bio can have at most {max} characters.",
+      "badValue": "Invalid value.",
+      "noNickPermission": "The bot is missing the \"Change Nickname\" permission on this server.",
+      "noPermission": "Discord refused the change (missing permission).",
+      "rateLimited": "Changed too often – Discord only allows a few profile changes. Please try again later.",
+      "failed": "The profile couldn't be changed. Please try again later."
+    }
+  }
+}

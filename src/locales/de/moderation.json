@@ -1,0 +1,285 @@
+{
+  "moderation": {
+    "noReason": "Kein Grund angegeben",
+    "notMember": "Dieses Mitglied ist nicht auf dem Server.",
+    "ban": {
+      "badDuration": "Ungültige Dauer (1 Minute bis 365 Tage, z. B. `12h`, `7d`).",
+      "dm": "🔨 Du wurdest von **{server}** gebannt.\nGrund: {reason}",
+      "dmTimed": "🔨 Du wurdest von **{server}** für **{duration}** gebannt.\nGrund: {reason}",
+      "auditFor": " (für {duration})",
+      "title": "🔨 Gebannt",
+      "titleTimed": "🔨 Gebannt (zeitlich begrenzt)",
+      "done": "**{user}** wurde gebannt.",
+      "doneTimed": "**{user}** wurde für {duration} gebannt (bis {until})."
+    },
+    "softban": {
+      "title": "🧹 Softban",
+      "done": "**{user}** wurde entfernt, Nachrichten der letzten 24 h gelöscht."
+    },
+    "unban": {
+      "title": "♻️ Entbannt",
+      "done": "**{user}** wurde entbannt.",
+      "notFound": "Kein Bann für diese ID gefunden."
+    },
+    "kick": {
+      "dm": "👢 Du wurdest von **{server}** gekickt.\nGrund: {reason}",
+      "title": "👢 Gekickt",
+      "done": "**{user}** wurde gekickt."
+    },
+    "timeout": {
+      "badDuration": "Ungültige Dauer. Beispiele: `10m`, `2h`, `1d` (max. 28 Tage).",
+      "dm": "🔇 Du bist auf **{server}** für {duration} stummgeschaltet.\nGrund: {reason}",
+      "title": "🔇 Timeout",
+      "done": "**{user}** ist für {duration} stummgeschaltet."
+    },
+    "untimeout": {
+      "audit": "Aufgehoben von {mod}",
+      "title": "🔊 Timeout aufgehoben",
+      "done": "Stummschaltung von **{user}** aufgehoben."
+    },
+    "warn": {
+      "noBots": "Bots können nicht verwarnt werden.",
+      "full": "**{user}** hat bereits {max} Verwarnungen – mehr speichere ich nicht. Entferne zuerst alte mit `/verwarnung-entfernen`.",
+      "cooldown": "Bitte warte noch {seconds} Sekunden bis zur nächsten Verwarnung.",
+      "dm": "⚠️ Du wurdest auf **{server}** verwarnt ({count}. Verwarnung).\nGrund: {reason}",
+      "title": "⚠️ Verwarnung",
+      "done": { "one": "**{user}** verwarnt – jetzt {count} Verwarnung.", "other": "**{user}** verwarnt – jetzt {count} Verwarnungen." },
+      "auto": "\n⚖️ Automatische Strafe: {action}"
+    },
+    "warnings": {
+      "title": "Verwarnungen von {user}",
+      "none": "Keine Verwarnungen. 👍"
+    },
+    "unwarn": {
+      "self": "Deine eigenen Verwarnungen kannst du nicht entfernen.",
+      "notFound": "Keine Verwarnung mit dieser ID.",
+      "title": "🧽 Verwarnung(en) entfernt",
+      "done": { "one": "{count} Verwarnung von **{user}** entfernt.", "other": "{count} Verwarnungen von **{user}** entfernt." }
+    },
+    "clear": {
+      "title": "🧹 Nachrichten gelöscht",
+      "done": { "one": "{count} Nachricht gelöscht.", "other": "{count} Nachrichten gelöscht." },
+      "tooOld": " (Nachrichten älter als 14 Tage kann Discord nicht sammeln-löschen.)"
+    },
+    "purgeUser": {
+      "needGlobal": "Dafür brauchst du „Nachrichten verwalten“ auf dem ganzen Server, nicht nur in diesem Kanal.",
+      "title": "🧹 Nachrichten eines Mitglieds gelöscht",
+      "done": { "one": "{count} Nachricht von **{user}** gelöscht (nur die, die der Bot seit dem Start gesehen hat).", "other": "{count} Nachrichten von **{user}** gelöscht (nur die, die der Bot seit dem Start gesehen hat)." }
+    },
+    "slowmode": {
+      "audit": "Slowmode durch {mod}",
+      "on": { "one": "Slowmode in <#{channel}>: {count} Sekunde.", "other": "Slowmode in <#{channel}>: {count} Sekunden." },
+      "off": "Slowmode in <#{channel}> aus."
+    },
+    "lock": {
+      "defaultReason": "Kanal gesperrt",
+      "notice": "🔒 Dieser Kanal wurde gesperrt.\n**Grund:** {reason}",
+      "title": "🔒 Kanal gesperrt",
+      "done": "<#{channel}> gesperrt."
+    },
+    "unlock": {
+      "notice": "🔓 Dieser Kanal ist wieder offen.",
+      "title": "🔓 Kanal entsperrt",
+      "done": "<#{channel}> entsperrt."
+    },
+    "nick": {
+      "audit": "durch {mod}",
+      "done": "Spitzname geändert."
+    },
+    "tempban": {
+      "audit": "Zeitlich begrenzter Bann abgelaufen",
+      "title": "⏱️ Bann abgelaufen – entbannt"
+    }
+  },
+  "modlog": {
+    "member": "Mitglied",
+    "by": "Durch",
+    "reason": "Grund",
+    "f": {
+      "duration": "Dauer",
+      "ends": "Endet",
+      "count": "Anzahl",
+      "id": "ID",
+      "removed": "Entfernt",
+      "channel": "Kanal",
+      "onlyFrom": "Nur von",
+      "channels": "Kanäle",
+      "action": "Aktion",
+      "content": "Inhalt",
+      "message": "Nachricht",
+      "caughtTotal": "Gefangen gesamt",
+      "accountAge": "Account-Alter",
+      "minimum": "Minimum",
+      "newMembers": "Neue Mitglieder",
+      "protection": "Schutzmodus",
+      "lockdown": "Lockdown",
+      "unlocked": "Entsperrt"
+    },
+    "msg": {
+      "deletedTitle": "🗑️ Nachricht gelöscht",
+      "editedTitle": "✏️ Nachricht bearbeitet",
+      "author": "Autor",
+      "unknown": "unbekannt",
+      "channel": "Kanal",
+      "content": "Inhalt",
+      "emptyOrAttachment": "*(leer / nur Anhang)*",
+      "attachments": "Anhänge",
+      "before": "Vorher",
+      "after": "Nachher",
+      "empty": "*(leer)*",
+      "bulkTitle": { "one": "🧹 {count} Nachricht auf einmal gelöscht", "other": "🧹 {count} Nachrichten auf einmal gelöscht" },
+      "logged": "Mit Inhalt protokolliert",
+      "loggedValue": "{count} (nur Nachrichten seit dem letzten Bot-Start)",
+      "from": "Von",
+      "fileAttachments": "Anhänge: {names}",
+      "fileName": "geloescht"
+    }
+  },
+  "punish": {
+    "label": {
+      "softban": "Softban (Ban + sofortiger Unban, Nachrichten der letzten 24 h gelöscht)",
+      "ban": "Bann (Nachrichten der letzten 24 h gelöscht)",
+      "kick": "Kick",
+      "timeout": "Timeout",
+      "delete": "Nur Nachrichten löschen"
+    },
+    "needPerm": "Für die Strafe „{action}“ brauchst du selbst das Recht „{perm}“.",
+    "cantBan": "Bot darf dieses Mitglied nicht bannen (Rolle/Rechte).",
+    "cantKick": "Bot darf dieses Mitglied nicht kicken (Rolle/Rechte).",
+    "cantTimeout": "Bot darf diesem Mitglied keinen Timeout geben (Rolle/Rechte).",
+    "softbanAudit": "Softban – sofort entbannt",
+    "kicked": { "one": "Kick, {count} Nachricht gelöscht", "other": "Kick, {count} Nachrichten gelöscht" },
+    "timedOut": { "one": "Timeout {duration}, {count} Nachricht gelöscht", "other": "Timeout {duration}, {count} Nachrichten gelöscht" },
+    "deleted": { "one": "{count} Nachricht gelöscht", "other": "{count} Nachrichten gelöscht" },
+    "error": "Fehler: {error}",
+    "warnRule": {
+      "reason": "Automatisch: {count} Verwarnungen",
+      "dm": "⚠️ Du hast auf **{server}** {count} Verwarnungen erreicht. Automatische Maßnahme: {action}.",
+      "title": "⚖️ Automatische Strafe",
+      "failed": "⚖️ Automatische Strafe fehlgeschlagen",
+      "moderator": "Regel: {count} Verwarnungen"
+    }
+  },
+  "commands": {
+    "ban": {
+      "name": "ban",
+      "description": "Bannt ein Mitglied",
+      "options": {
+        "member": { "name": "mitglied", "description": "Wer?" },
+        "reason": { "name": "grund", "description": "Grund" },
+        "delete_messages": { "name": "nachrichten_loeschen", "description": "Nachrichten der letzten … löschen",
+          "choices": { "0": "nichts", "3600": "1 Stunde", "86400": "24 Stunden", "604800": "7 Tage" } },
+        "duration": { "name": "dauer", "description": "Nur für eine Zeit, z. B. 1d, 7d, 30d (leer = dauerhaft)" }
+      }
+    },
+    "softban": {
+      "name": "softban",
+      "description": "Wirft raus und löscht Nachrichten der letzten 24 h (Ban + sofortiger Unban)",
+      "options": {
+        "member": { "name": "mitglied", "description": "Wer?" },
+        "reason": { "name": "grund", "description": "Grund" }
+      }
+    },
+    "unban": {
+      "name": "unban",
+      "description": "Hebt einen Bann auf",
+      "options": {
+        "user_id": { "name": "user_id", "description": "Nutzer-ID" },
+        "reason": { "name": "grund", "description": "Grund" }
+      }
+    },
+    "kick": {
+      "name": "kick",
+      "description": "Wirft ein Mitglied raus",
+      "options": {
+        "member": { "name": "mitglied", "description": "Wer?" },
+        "reason": { "name": "grund", "description": "Grund" }
+      }
+    },
+    "timeout": {
+      "name": "timeout",
+      "description": "Schaltet ein Mitglied stumm (max. 28 Tage)",
+      "options": {
+        "member": { "name": "mitglied", "description": "Wer?" },
+        "duration": { "name": "dauer", "description": "z. B. 10m, 2h, 1d, 1h30m" },
+        "reason": { "name": "grund", "description": "Grund" }
+      }
+    },
+    "untimeout": {
+      "name": "untimeout",
+      "description": "Hebt eine Stummschaltung auf",
+      "options": {
+        "member": { "name": "mitglied", "description": "Wer?" }
+      }
+    },
+    "warn": {
+      "name": "warn",
+      "description": "Verwarnt ein Mitglied",
+      "options": {
+        "member": { "name": "mitglied", "description": "Wer?" },
+        "reason": { "name": "grund", "description": "Grund" }
+      }
+    },
+    "warnings": {
+      "name": "verwarnungen",
+      "description": "Zeigt die Verwarnungen eines Mitglieds",
+      "options": {
+        "member": { "name": "mitglied", "description": "Wer?" }
+      }
+    },
+    "remove-warning": {
+      "name": "verwarnung-entfernen",
+      "description": "Entfernt eine oder alle Verwarnungen",
+      "options": {
+        "member": { "name": "mitglied", "description": "Wer?" },
+        "id": { "name": "id", "description": "ID der Verwarnung (leer = alle)" }
+      }
+    },
+    "clear": {
+      "name": "clear",
+      "description": "Löscht Nachrichten im Kanal",
+      "options": {
+        "amount": { "name": "anzahl", "description": "1–100" },
+        "member": { "name": "mitglied", "description": "Nur Nachrichten von …" }
+      }
+    },
+    "purge-user": {
+      "name": "purge-user",
+      "description": "Löscht alle Nachrichten eines Mitglieds der letzten Stunde in allen Kanälen",
+      "options": {
+        "member": { "name": "mitglied", "description": "Wer?" }
+      }
+    },
+    "slowmode": {
+      "name": "slowmode",
+      "description": "Setzt den Slowmode eines Kanals",
+      "options": {
+        "seconds": { "name": "sekunden", "description": "0 = aus, max. 21600" },
+        "channel": { "name": "kanal", "description": "Standard: dieser Kanal" }
+      }
+    },
+    "lock": {
+      "name": "lock",
+      "description": "Sperrt einen Kanal für @everyone",
+      "options": {
+        "channel": { "name": "kanal", "description": "Standard: dieser Kanal" },
+        "reason": { "name": "grund", "description": "Grund" }
+      }
+    },
+    "unlock": {
+      "name": "unlock",
+      "description": "Entsperrt einen Kanal",
+      "options": {
+        "channel": { "name": "kanal", "description": "Standard: dieser Kanal" }
+      }
+    },
+    "nick": {
+      "name": "nick",
+      "description": "Ändert den Spitznamen eines Mitglieds",
+      "options": {
+        "member": { "name": "mitglied", "description": "Wer?" },
+        "name": { "name": "name", "description": "Neuer Name (leer = zurücksetzen)" }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "help": {
+    "title": "🤖 XXlcoll Bot – Commands",
+    "description": "Deals from Steam, Epic, GOG & co., a honeypot against spam bots, automod and server management.",
+    "groups": {
+      "deals": "🎮 Deals & free games",
+      "moderation": "🛡️ Moderation",
+      "protection": "🍯 Protection",
+      "community": "🏆 Community",
+      "socials": "📣 Social media",
+      "server": "⚙️ Server management",
+      "info": "ℹ️ Info",
+      "other": "➕ More"
+    },
+    "moreTitle": "💬 Feedback & support",
+    "feedback": "Ideas or problems? Tell us with {command}.",
+    "support": "Need help? Join the support server (button below).",
+    "supportButton": "Support server",
+    "contact": "You can also message the developer directly: {owner}"
+  },
+  "info": {
+    "pong": "🏓 Pong! Gateway: {ms} ms",
+    "user": {
+      "created": "Account created",
+      "joined": "Joined",
+      "roles": "Roles ({count})",
+      "timeoutUntil": "🔇 Timed out until"
+    },
+    "server": {
+      "owner": "Owner",
+      "created": "Created",
+      "members": "Members",
+      "channels": "Channels",
+      "channelCounts": "{text} text · {voice} voice",
+      "roles": "Roles",
+      "boosts": "{count} (level {tier})"
+    }
+  }
+}

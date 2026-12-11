@@ -1,0 +1,269 @@
+{
+  "server": {
+    "setup": {
+      "botMissing": "I'm missing permissions in <#{channel}> (View Channel, Send Messages, Embed Links).",
+      "permAuditLog": "\"View Audit Log\"",
+      "permAdmin": "\"Administrator\"",
+      "needPerm": "You need the {perm} permission on the server yourself – the log shows content from channels you might not be allowed to see.",
+      "autoroleAdded": "New members get <@&{role}>.",
+      "autoroleRemoved": "<@&{role}> is no longer an auto role.",
+      "turnedOff": "Turned off.",
+      "saved": "Saved: **{what}** → <#{channel}>.",
+      "what": {
+        "log": "moderation log",
+        "message-log": "message log",
+        "welcome": "welcome",
+        "goodbye": "goodbye"
+      },
+      "cardBadUrl": "The image must be an https link (max. {max} characters).",
+      "cardOff": "Welcome card turned off – the welcome is sent as a normal message again.",
+      "cardOn": "Welcome card turned on. Title: {title} · Image: {image}.",
+      "cardCustom": "custom",
+      "cardDefault": "default",
+      "cardBanner": "server banner (if set)",
+      "cardNoChannel": "No welcome channel is set yet – use /setup welcome.",
+      "cardBadBackground": "The background must be an https link, \"banner\" (server banner) or \"-\" (theme), max. {max} characters.",
+      "cardBadAccent": "The accent color must look like #5865f2 (or \"-\" for the server color).",
+      "cardOnImage": "Welcome card turned on as a generated **image** – theme {theme}, background: {background}, goodbye card: {leave}. Check it with /setup welcome-preview.",
+      "cardThemeBg": "theme",
+      "cardLeaveOn": "on",
+      "cardLeaveOff": "off",
+      "previewWait": "Please wait {seconds} s before the next preview.",
+      "previewWelcome": "Preview of the welcome card – only you can see this.",
+      "previewLeave": "Preview of the goodbye card – only you can see this.",
+      "previewInactive": "Note: the image card is not active right now (turned off or set to embed mode).",
+      "previewFailed": "The card could not be drawn right now. Check the background link and try again."
+    },
+    "overview": {
+      "title": "⚙️ Settings · {server}",
+      "off": "off",
+      "on": "on",
+      "modLog": "Moderation log",
+      "messageLog": "Message log",
+      "welcome": "Welcome",
+      "goodbye": "Goodbye",
+      "autoroles": "Auto roles",
+      "freeFeed": "Free games feed",
+      "dealsFeed": "Deals feed",
+      "tickets": "Category: {category} · Support: {roles}",
+      "footer": "Details: /honeypot status · /automod status · /dealfeed status",
+      "welcomeCard": "card"
+    },
+    "rolePanel": {
+      "badRoles": "These roles can't go into the panel:",
+      "defaultText": "Click a button to get the role – click again to remove it.",
+      "created": "Role panel created in <#{channel}>."
+    },
+    "verification": {
+      "title": "✅ Verification",
+      "defaultText": "Read the rules, then click **Verify** to unlock the server.",
+      "button": "Verify",
+      "created": "Verification set up in <#{channel}> → <@&{role}>.\nTip: remove @everyone's access to the other channels and only allow <@&{role}>."
+    },
+    "ticket": {
+      "needManageGuild": "You need \"Manage Server\" for this.",
+      "panelPosted": "Ticket panel posted in <#{channel}>.",
+      "categorySaved": "Ticket category saved.",
+      "supportRoleInvalid": "Neither @everyone nor the role of an app or integration can be a support role.",
+      "supportRoleNeedsManageRoles": "Support roles can read all tickets – you need \"Manage Roles\" yourself for this.",
+      "supportRoleTooHigh": "<@&{role}> is not below your highest role.",
+      "supportRoleAdded": "<@&{role}> sees new tickets.",
+      "supportRoleRemoved": "<@&{role}> is no longer a support role.",
+      "notOpenTicket": "This is not an open ticket.",
+      "addNotAllowed": "Only the ticket creator or the support team can add someone.",
+      "added": "<@{user}> was added to the ticket."
+    },
+    "giveaway": {
+      "badDuration": "Invalid duration (1 minute to 60 days, e.g. `1d`, `12h`).",
+      "everyoneRole": "@everyone makes no sense as a requirement or bonus role.",
+      "levelingOff": "The level system is off – without levels nobody can enter. Turn it on in the dashboard first.",
+      "keysStored": {
+        "one": "1 key stored encrypted",
+        "other": "{count} keys stored encrypted"
+      },
+      "fewerKeys": " – fewer than winners ({winners}), the rest should contact you",
+      "started": "Giveaway started: {url} (runs {duration}).",
+      "notFound": "There is no giveaway with this message ID on this server.",
+      "ended": "Giveaway ended.",
+      "noRunning": "No running giveaway with this ID.",
+      "noEnded": "No ended giveaway with this ID.",
+      "rerolled": "New winners: {users}",
+      "noneLeft": "No more entrants left.",
+      "listTitle": "🎉 Running giveaways",
+      "listLine": "**{prize}** · <#{channel}> · ends {ends} · {count} entrants · ID `{id}`",
+      "listEmpty": "None."
+    },
+    "announce": {
+      "needEveryone": "To mention @everyone you need the \"Mention @everyone, @here and All Roles\" permission in <#{channel}>.",
+      "modalTitle": "Announcement",
+      "fieldTitle": "Title",
+      "fieldText": "Text (Markdown allowed)",
+      "fieldColor": "Color (hex, optional)",
+      "posted": "Announcement posted in <#{channel}>."
+    },
+    "say": {
+      "sent": "Sent."
+    }
+  },
+  "tickets": {
+    "openButton": "Open ticket",
+    "panelTitle": "🎫 Support",
+    "panelText": "Need help or want to report something? Click **Open ticket** – only you and the team can see the channel.",
+    "creating": "Your ticket is being created – one moment.",
+    "alreadyOpen": "You already have an open ticket: <#{channel}>",
+    "cooldown": {
+      "one": "Please wait 1 more second before opening a new ticket.",
+      "other": "Please wait {count} more seconds before opening a new ticket."
+    },
+    "tooMany": "Too many tickets are open right now ({max}). Please try again later.",
+    "closeButton": "Close ticket",
+    "claimButton": "Claim (team)",
+    "claimed": "Claimed",
+    "topic": "Ticket from {user} ({id})",
+    "createReason": "Ticket from {user}",
+    "createFailed": "❌ Couldn't create the ticket: {error}",
+    "openedTitle": "🎫 Ticket opened",
+    "openedWithAnswers": "Thanks! The team will get back to you shortly.\nThe button below closes the ticket.",
+    "openedText": "Describe your issue – the team will get back to you shortly.\nThe button below closes the ticket.",
+    "yourTicket": "✅ Your ticket: <#{channel}>",
+    "notTicket": "This is not a ticket channel.",
+    "closeNotAllowed": "Only the ticket creator or the support team can close it.",
+    "confirmClose": "Really close the ticket? The channel will be deleted, the history goes to the log as a file.",
+    "confirmButton": "Yes, close",
+    "claimNotAllowed": "Only the support team can claim tickets.",
+    "alreadyClaimed": "<@{user}> is already taking care of it.",
+    "claimedBy": "🙋 <@{user}> is taking care of this ticket.",
+    "alreadyClosing": "This ticket is already being closed.",
+    "closingSoon": "🔒 Ticket will be closed in 5 seconds …",
+    "closedTitle": "🎫 Ticket closed",
+    "closedLog": "**{name}**\nCreator: {owner}\nClosed by: <@{by}>",
+    "unknown": "unknown",
+    "channelField": "Channel",
+    "deleteReason": "Ticket closed by {user}",
+    "transcript": {
+      "title": "Ticket history",
+      "openedBy": "opened by {user}",
+      "claimedBy": "claimed by {user}",
+      "closedBy": "closed by {user}",
+      "messages": {
+        "one": "1 message",
+        "other": "{count} messages"
+      },
+      "empty": "(no messages)"
+    },
+    "moduleOff": "Tickets are turned off on this server."
+  },
+  "giveaways": {
+    "tooManyKeys": "At most {max} keys.",
+    "keyTooLong": "A key can have at most {max} characters.",
+    "req": {
+      "role": "role <@&{role}>",
+      "level": "level {level} or higher",
+      "days": {
+        "one": "at least 1 day on the server",
+        "other": "at least {count} days on the server"
+      },
+      "line": "**Requirement:** {need}",
+      "bonus": "**Bonus:** <@&{role}> enters with **{entries} entries**",
+      "keys": "🔑 The prize is handed over right here: winners reveal their key with a button."
+    },
+    "post": {
+      "winners": "**Winners:** {users}",
+      "noEntrants": "**No valid entrants.**",
+      "running": "Click **Enter**!\nEnds {relative} ({date})",
+      "counts": "Winners: **{winners}** · Entrants: **{entrants}**",
+      "host": "Hosted by <@{user}>",
+      "footerEnded": "Ended",
+      "footerRunning": "Giveaway running",
+      "joinButton": "Enter ({count})",
+      "keyButton": "Reveal key (winners only)",
+      "handKeys": "Click **🔑 Reveal key** – only you can see your key.",
+      "handHost": "Please contact <@{user}>.",
+      "rerolled": "🔁 Rerolled: {users} wins **{prize}**! {hand}",
+      "congrats": "🎉 Congratulations {users}! You won **{prize}**. {hand}",
+      "endedEmpty": "The giveaway **{prize}** has ended – unfortunately there were no entrants."
+    },
+    "join": {
+      "needRole": "Entry only with the role <@&{role}>.",
+      "needLevel": "Entry from level {min} – you are level {level}.",
+      "needDays": "Entry only once you've been on the server for {count} days (so far {days}).",
+      "ended": "This giveaway has ended.",
+      "full": "This giveaway has reached the maximum number of entrants.",
+      "bonus": " Thanks to your role you have **{entries} entries**.",
+      "joined": "🎉 You're in – good luck!",
+      "left": "You withdrew your entry."
+    },
+    "key": {
+      "gone": "This giveaway no longer exists.",
+      "winnersOnly": "🔒 Only winners can reveal a key here.",
+      "noneLeft": "There's no key left for you – please contact <@{user}>.",
+      "decryptFailed": "The key couldn't be decrypted – please contact <@{user}>.",
+      "event": "🔑 Giveaway key revealed: {prize}",
+      "yours": "🔑 Your key for **{prize}**:",
+      "onlyYou": "Only you can see this message. Have fun!"
+    }
+  },
+  "roles": {
+    "notOnPanel": "❌ This button doesn't belong to a role panel.",
+    "roleGone": "❌ This role no longer exists.",
+    "cantGrant": "❌ I can't assign this role (check the role order; I never assign roles with management or moderation permissions via button).",
+    "selfRoleReason": "Self role",
+    "removed": "➖ Role **{role}** removed.",
+    "added": "➕ Role **{role}** added.",
+    "verifyBroken": "❌ Verification is set up incorrectly – please let a team member know.",
+    "alreadyVerified": "✅ You are already verified.",
+    "verifiedReason": "Verified",
+    "verifiedLog": "✅ Verified",
+    "verified": "✅ Verified – welcome!",
+    "captcha": {
+      "lockedWait": {
+        "one": "⏳ Too many wrong attempts. Please wait 1 second.",
+        "other": "⏳ Too many wrong attempts. Please wait {count} seconds."
+      },
+      "intro": "🧩 **Quick check that you're human:** Type this code.",
+      "hint": "Spaces and upper/lower case don't matter. Valid for 5 minutes.",
+      "enterButton": "Enter code",
+      "modalTitle": "Verification",
+      "modalLabel": "Code from the message",
+      "expired": "⌛ The code has expired. Click **Verify** again.",
+      "locked": "⏳ Too many wrong attempts – please wait a moment.",
+      "lockedNow": "❌ Wrong. Three failed attempts – you can try again in 2 minutes.",
+      "wrong": {
+        "one": "❌ Wrong code – 1 attempt left. Click **Enter code** again.",
+        "other": "❌ Wrong code – {count} attempts left. Click **Enter code** again."
+      }
+    },
+    "moduleOff": "Self roles and verification are turned off on this server."
+  },
+  "reactionroles": {
+    "emojiMissing": "Emoji missing",
+    "emojiUnknown": "This server emoji doesn't exist",
+    "emojiInvalid": "Not a valid emoji",
+    "defaultTitle": "Choose roles",
+    "hint": {
+      "normal": "React to get a role – removing the reaction takes it away again.",
+      "unique": "You can only have **one** of these roles.",
+      "verify": "React to get the role."
+    },
+    "reasonAdd": "Reaction role",
+    "reasonUnique": "Reaction role (only one)",
+    "reasonRemove": "Reaction role removed"
+  },
+  "welcome": {
+    "autoroleReason": "Auto role",
+    "joinedLog": "📥 Member joined",
+    "accountCreated": "Account created",
+    "members": "Members",
+    "leftLog": "📤 Member left the server",
+    "memberSince": "Member since",
+    "cardTitle": "Welcome to {server}!"
+  },
+  "welcomecard": {
+    "headline": "WELCOME",
+    "headlineLeave": "GOODBYE",
+    "subtitle": "Member #{count}",
+    "subtitleLeave": "{server} now has {count} members",
+    "unknownName": "New member",
+    "thisServer": "this server"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "community": {
+    "wait": { "one": "Please wait 1 more second.", "other": "Please wait {count} more seconds." },
+    "botCantWrite": "I'm missing permissions to write in <#{channel}>."
+  },
+  "leveling": {
+    "disabled": "The level system is off on this server (Dashboard → Level system).",
+    "disabledShort": "The level system is off on this server.",
+    "level": "Level",
+    "rank": "Rank",
+    "rankOf": "#{rank} of {total}",
+    "messages": "Messages",
+    "progress": "Progress · {into} / {need} XP",
+    "total": "Total {xp} XP",
+    "leaderboardTitle": "🏆 Leaderboard · {server}",
+    "leaderboardLine": "{medal} {user} · Level **{level}** · {xp} XP",
+    "leaderboardEmpty": "Nobody has earned XP yet.",
+    "reasonReached": "Reached level {level}",
+    "reasonHigher": "Higher level reward"
+  },
+  "tags": {
+    "notFound": "❌ The tag \"{name}\" doesn't exist. Tags are created in the dashboard."
+  },
+  "lfg": {
+    "started": "Search started: {url}",
+    "title": "🎮 {game} – {state}",
+    "state": { "closed": "closed", "full": "Group full", "open": "Looking for players" },
+    "when": "🕒 **When:** {when}",
+    "slots": "👥 **Slots:** {have}/{slots}",
+    "host": " (host)",
+    "footerClosed": "Closed",
+    "footerOpen": "Open for 24 hours · Only the creator or the team can close it",
+    "join": "Join",
+    "leave": "Leave",
+    "close": "Close",
+    "tooManyGuild": "Too many searches are running right now ({max}).",
+    "tooManyUser": "You already have {max} open searches – close one first.",
+    "over": "This search is over.",
+    "already": "You're already in.",
+    "full": "The group is already full.",
+    "hostLeave": "You started this search – click **Close** to end it.",
+    "notIn": "You're not in this group.",
+    "closeDenied": "Only the person who started the search (or the team) can close it.",
+    "unknown": "Unknown action.",
+    "groupFull": "✅ The group for **{game}** is full: {members} – have fun!"
+  },
+  "suggestions": {
+    "status": { "open": "Open", "review": "Under review", "accepted": "Accepted", "done": "Implemented", "rejected": "Rejected" },
+    "author": "Suggestion #{n}",
+    "from": "From",
+    "statusField": "Status",
+    "votes": "Votes",
+    "reason": "Team's reason",
+    "thread": "Discussion #{n}: {text}",
+    "unknown": "I don't know this suggestion anymore.",
+    "closed": "Voting on this suggestion has ended.",
+    "maxVotes": "Maximum number of votes reached.",
+    "teamOnly": "The team sets the status (\"Manage Server\" permission).",
+    "statusSet": "Suggestion #{n}: **{status}**.",
+    "notFound": "There is no suggestion with this number (anymore).",
+    "noChannel": "No suggestion channel is set up on this server (Dashboard → Suggestions).",
+    "cantSee": "You can't see the suggestion channel.",
+    "submitted": "Suggestion #{n} submitted: {url}"
+  },
+  "reminders": {
+    "range": "Time: 1 minute to 365 days, e.g. `30m`, `2h`, `3d`.",
+    "maxUser": "At most {max} open reminders.",
+    "full": "Too many reminders are stored right now – please try again later.",
+    "setDm": "I'll remind you {time} ({duration}) by direct message.",
+    "setHere": "I'll remind you {time} ({duration}) here in this channel.",
+    "deleted": "Reminder deleted.",
+    "notFound": "This reminder doesn't exist.",
+    "none": "You have no open reminders.",
+    "listTitle": "⏰ Your reminders",
+    "message": "⏰ **Reminder** (set {created}): {text}"
+  },
+  "starboard": {
+    "jump": "Jump to message"
+  },
+  "scheduler": {
+    "channelNotFound": "Channel not found"
+  },
+  "voice": {
+    "fallbackName": "Channel",
+    "fallbackChannel": "Voice channel",
+    "reasonCreate": "Join-to-Create for {user}",
+    "reasonGone": "Join-to-Create: member is gone",
+    "reasonEmpty": "Join-to-Create: empty"
+  },
+  "counters": {
+    "types": {
+      "members": { "label": "Members", "template": "👥 Members: {count}" },
+      "humans": { "label": "Humans", "template": "🙂 Humans: {count}" },
+      "bots": { "label": "Bots", "template": "🤖 Bots: {count}" },
+      "channels": { "label": "Channels", "template": "💬 Channels: {count}" },
+      "roles": { "label": "Roles", "template": "🏷️ Roles: {count}" },
+      "boosts": { "label": "Boosts", "template": "🚀 Boosts: {count}" }
+    },
+    "unknown": "Unknown counter.",
+    "templateTooLong": "The template can have at most 100 characters.",
+    "max": "At most 10 counters.",
+    "needCount": "The template needs {count}.",
+    "reasonCreate": "XXlcoll Bot counter channel",
+    "reasonRemove": "Counter removed",
+    "reasonUpdate": "Counter updated"
+  }
+}

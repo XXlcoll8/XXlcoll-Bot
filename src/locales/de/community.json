@@ -1,0 +1,181 @@
+{
+  "community": {
+    "wait": { "one": "Bitte warte noch 1 Sekunde.", "other": "Bitte warte noch {count} Sekunden." },
+    "botCantWrite": "Mir fehlen in <#{channel}> Rechte zum Schreiben."
+  },
+  "leveling": {
+    "disabled": "Das Level-System ist auf diesem Server aus (Dashboard → Level-System).",
+    "disabledShort": "Das Level-System ist auf diesem Server aus.",
+    "level": "Level",
+    "rank": "Rang",
+    "rankOf": "#{rank} von {total}",
+    "messages": "Nachrichten",
+    "progress": "Fortschritt · {into} / {need} XP",
+    "total": "Gesamt {xp} XP",
+    "leaderboardTitle": "🏆 Rangliste · {server}",
+    "leaderboardLine": "{medal} {user} · Level **{level}** · {xp} XP",
+    "leaderboardEmpty": "Noch niemand hat XP gesammelt.",
+    "reasonReached": "Level {level} erreicht",
+    "reasonHigher": "Höhere Level-Belohnung"
+  },
+  "tags": {
+    "notFound": "❌ Tag „{name}“ gibt es nicht. Tags legst du im Dashboard an."
+  },
+  "lfg": {
+    "started": "Suche gestartet: {url}",
+    "title": "🎮 {game} – {state}",
+    "state": { "closed": "geschlossen", "full": "Gruppe voll", "open": "Mitspieler gesucht" },
+    "when": "🕒 **Wann:** {when}",
+    "slots": "👥 **Plätze:** {have}/{slots}",
+    "host": " (sucht)",
+    "footerClosed": "Geschlossen",
+    "footerOpen": "Läuft 24 Stunden · Schließen: nur Ersteller oder Team",
+    "join": "Mitmachen",
+    "leave": "Austreten",
+    "close": "Schließen",
+    "tooManyGuild": "Gerade laufen zu viele Suchen ({max}).",
+    "tooManyUser": "Du hast schon {max} offene Suchen – schließe erst eine.",
+    "over": "Diese Suche ist vorbei.",
+    "already": "Du bist schon dabei.",
+    "full": "Die Gruppe ist schon voll.",
+    "hostLeave": "Du hast die Suche gestartet – zum Beenden auf **Schließen** klicken.",
+    "notIn": "Du bist nicht dabei.",
+    "closeDenied": "Nur wer die Suche gestartet hat (oder das Team) kann sie schließen.",
+    "unknown": "Unbekannte Aktion.",
+    "groupFull": "✅ Gruppe für **{game}** ist voll: {members} – viel Spaß!"
+  },
+  "suggestions": {
+    "status": { "open": "Offen", "review": "Wird geprüft", "accepted": "Angenommen", "done": "Umgesetzt", "rejected": "Abgelehnt" },
+    "author": "Vorschlag #{n}",
+    "from": "Von",
+    "statusField": "Status",
+    "votes": "Stimmen",
+    "reason": "Begründung des Teams",
+    "thread": "Diskussion #{n}: {text}",
+    "unknown": "Diesen Vorschlag kenne ich nicht mehr.",
+    "closed": "Über diesen Vorschlag wird nicht mehr abgestimmt.",
+    "maxVotes": "Maximale Stimmenzahl erreicht.",
+    "teamOnly": "Den Status setzt das Team (Recht „Server verwalten“).",
+    "statusSet": "Vorschlag #{n}: **{status}**.",
+    "notFound": "Einen Vorschlag mit dieser Nummer gibt es nicht (mehr).",
+    "noChannel": "Auf diesem Server ist kein Vorschlagskanal eingerichtet (Dashboard → Vorschläge).",
+    "cantSee": "Den Vorschlagskanal kannst du nicht sehen.",
+    "submitted": "Vorschlag #{n} eingereicht: {url}"
+  },
+  "reminders": {
+    "range": "Zeitpunkt: 1 Minute bis 365 Tage, z. B. `30m`, `2h`, `3d`.",
+    "maxUser": "Höchstens {max} offene Erinnerungen.",
+    "full": "Gerade sind zu viele Erinnerungen gespeichert – bitte später erneut.",
+    "setDm": "Ich erinnere dich {time} ({duration}) per Direktnachricht.",
+    "setHere": "Ich erinnere dich {time} ({duration}) hier im Kanal.",
+    "deleted": "Erinnerung gelöscht.",
+    "notFound": "Diese Erinnerung gibt es nicht.",
+    "none": "Du hast keine offenen Erinnerungen.",
+    "listTitle": "⏰ Deine Erinnerungen",
+    "message": "⏰ **Erinnerung** (von {created}): {text}"
+  },
+  "starboard": {
+    "jump": "Zur Nachricht"
+  },
+  "scheduler": {
+    "channelNotFound": "Kanal nicht gefunden"
+  },
+  "voice": {
+    "fallbackName": "Kanal",
+    "fallbackChannel": "Sprachkanal",
+    "reasonCreate": "Join-to-Create für {user}",
+    "reasonGone": "Join-to-Create: Mitglied nicht mehr da",
+    "reasonEmpty": "Join-to-Create: leer"
+  },
+  "counters": {
+    "types": {
+      "members": { "label": "Mitglieder", "template": "👥 Mitglieder: {count}" },
+      "humans": { "label": "Menschen", "template": "🙂 Menschen: {count}" },
+      "bots": { "label": "Bots", "template": "🤖 Bots: {count}" },
+      "channels": { "label": "Kanäle", "template": "💬 Kanäle: {count}" },
+      "roles": { "label": "Rollen", "template": "🏷️ Rollen: {count}" },
+      "boosts": { "label": "Boosts", "template": "🚀 Boosts: {count}" }
+    },
+    "unknown": "Unbekannter Zähler.",
+    "templateTooLong": "Die Vorlage darf höchstens 100 Zeichen haben.",
+    "max": "Höchstens 10 Zähler.",
+    "needCount": "Die Vorlage braucht {count}.",
+    "reasonCreate": "XXlcoll-Bot Zähler-Kanal",
+    "reasonRemove": "Zähler entfernt",
+    "reasonUpdate": "Zähler aktualisiert"
+  },
+  "commands": {
+    "rank": {
+      "name": "rang",
+      "description": "Zeigt Level und XP (deins oder von jemand anderem)",
+      "options": { "member": { "name": "mitglied", "description": "Wer?" } }
+    },
+    "leaderboard": {
+      "name": "rangliste",
+      "description": "Die aktivsten Mitglieder nach XP"
+    },
+    "tag": {
+      "name": "tag",
+      "description": "Zeigt einen gespeicherten Text-Baustein (Tags im Dashboard)",
+      "options": {
+        "name": { "name": "name", "description": "Welcher Tag?" },
+        "for": { "name": "fuer", "description": "Mitglied erwähnen (optional)" }
+      }
+    },
+    "lfg": {
+      "name": "lfg",
+      "description": "Mitspieler suchen – andere klicken auf „Mitmachen“",
+      "options": {
+        "game": { "name": "spiel", "description": "Welches Spiel?" },
+        "slots": { "name": "plaetze", "description": "Wie viele Spieler insgesamt (mit dir)?" },
+        "when": { "name": "wann", "description": "z. B. „jetzt“, „heute 20 Uhr“" },
+        "info": { "name": "info", "description": "Modus, Rang, Plattform …" }
+      }
+    },
+    "suggest": {
+      "name": "vorschlag",
+      "description": "Vorschläge für den Server einreichen und abstimmen",
+      "options": {
+        "new": {
+          "name": "neu",
+          "description": "Neuen Vorschlag einreichen",
+          "options": { "text": { "name": "text", "description": "Was schlägst du vor?" } }
+        },
+        "status": {
+          "name": "status",
+          "description": "Status setzen (Team)",
+          "options": {
+            "number": { "name": "nummer", "description": "Nummer des Vorschlags" },
+            "status": {
+              "name": "status",
+              "description": "Neuer Status",
+              "choices": { "review": "🔎 Wird geprüft", "accepted": "✅ Angenommen", "done": "🚀 Umgesetzt", "rejected": "❌ Abgelehnt" }
+            },
+            "reason": { "name": "grund", "description": "Begründung (erscheint am Vorschlag)" }
+          }
+        }
+      }
+    },
+    "remind": {
+      "name": "erinnerung",
+      "description": "Lass dich später an etwas erinnern",
+      "options": {
+        "new": {
+          "name": "neu",
+          "description": "Neue Erinnerung",
+          "options": {
+            "when": { "name": "wann", "description": "In wie lange? z. B. 30m, 2h, 1d12h" },
+            "text": { "name": "text", "description": "Woran?" },
+            "private": { "name": "privat", "description": "Per Direktnachricht statt hier im Kanal" }
+          }
+        },
+        "list": { "name": "liste", "description": "Deine offenen Erinnerungen" },
+        "delete": {
+          "name": "loeschen",
+          "description": "Erinnerung löschen",
+          "options": { "id": { "name": "id", "description": "Welche?" } }
+        }
+      }
+    }
+  }
+}

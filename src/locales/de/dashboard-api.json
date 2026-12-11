@@ -1,0 +1,335 @@
+{
+  "api": {
+    "quote": "„{x}“",
+    "and": " und ",
+    "http": {
+      "host": "Unerwarteter Host.",
+      "rate": "Zu viele Anfragen – bitte kurz warten.",
+      "rateFetch": "Zu viele Abrufe – bitte eine Minute warten.",
+      "lockout": "Zu viele Fehlversuche – bitte 10 Minuten warten.",
+      "wrongKey": "Zugangsschlüssel ist falsch.",
+      "notLoggedIn": "Nicht angemeldet.",
+      "csrf": "Anfrage abgelehnt (CSRF-Schutz).",
+      "foreignOrigin": "Fremde Herkunft abgelehnt.",
+      "expectJson": "Erwarte JSON.",
+      "tooLarge": "Anfrage zu groß.",
+      "badJson": "Ungültiges JSON.",
+      "expectObject": "Erwarte ein JSON-Objekt.",
+      "useHttps": "Bitte HTTPS verwenden.",
+      "notFound": "Nicht gefunden.",
+      "badAddress": "Ungültige Adresse.",
+      "badId": "Ungültige Kennung.",
+      "notReady": "Bot ist noch nicht verbunden.",
+      "oauthOff": "Discord-Anmeldung ist nicht eingerichtet (DISCORD_CLIENT_SECRET fehlt in .env).",
+      "discord": "Discord meldet: {message}",
+      "internal": "Interner Fehler – Details stehen im Protokoll des Bots.",
+      "invalidValues": "Einige Werte sind ungültig."
+    },
+    "auth": {
+      "sessionExpired": "Sitzung abgelaufen – bitte neu anmelden.",
+      "bremse": "Discord bremst gerade – bitte in ein paar Sekunden erneut versuchen.",
+      "abgelaufen": "Die Discord-Freigabe ist abgelaufen – bitte neu anmelden.",
+      "secret": "Client-Secret ist falsch (DISCORD_CLIENT_SECRET in .env prüfen).",
+      "sonst": "Die Anfrage an Discord ist fehlgeschlagen – bitte später erneut versuchen."
+    },
+    "access": {
+      "noManage": "Dafür brauchst du auf diesem Server das Recht „Server verwalten“.",
+      "botNotIn": "Der Bot ist nicht auf diesem Server.",
+      "needPerm": "Dafür brauchst du auf dem Server selbst das Recht {perms}{note}.",
+      "needPermIn": "Dafür brauchst du in #{channel} selbst das Recht {perms}{note}.",
+      "rewardRolesNote": " (es sind Belohnungsrollen eingestellt)",
+      "cantWriteIn": "In #{channel} darfst du selbst nicht schreiben – dort kann ich nichts für dich senden.",
+      "notGranted": "Deine Rolle gibt dir keinen Zugriff auf diesen Bereich des Dashboards."
+    },
+    "user": {
+      "owner": "Bot-Besitzer",
+      "keyAccess": "Schlüssel-Zugang",
+      "unknown": "Unbekannt",
+      "unknownTag": "Unbekannt ({id})"
+    },
+    "actor": {
+      "owner": "Dashboard (Besitzer)",
+      "user": "{name} (Dashboard)"
+    },
+    "deletedChannel": "gelöschter-kanal",
+    "channel": {
+      "pickText": "Bitte einen Textkanal wählen.",
+      "botMissing": "Mir fehlen in #{channel} Rechte (Kanal sehen, Nachrichten senden, Links einbetten).",
+      "botMissingWrite": "Mir fehlen in #{channel} Schreibrechte.",
+      "botMissingReactions": "Mir fehlt in #{channel} das Recht „Reaktionen hinzufügen“.",
+      "botMissingManageChannels": "Mir fehlt das Recht „Kanäle verwalten“.",
+      "botMissingMentionEveryone": "Mir fehlt in diesem Kanal das Recht „@everyone erwähnen“."
+    },
+    "policy": {
+      "honeypotSystemChannel": "Der System-, Regel- oder Update-Kanal kann kein Honeypot sein – dort schreiben auch normale Mitglieder oder Discord selbst.",
+      "appRole": "Rollen von Apps oder Integrationen können keine Support-Rolle sein.",
+      "notBelow": "@{role} steht nicht unter deiner höchsten Rolle.",
+      "everyoneRole": "@everyone kann nicht die Quarantäne-Rolle sein.",
+      "accessEmpty": "Wähle mindestens einen Bereich für @{role}.",
+      "appRoleAccess": "Rollen von Apps oder Integrationen können keinen Dashboard-Zugriff bekommen."
+    },
+    "config": {
+      "xpMax": "Maximum muss mindestens so groß wie das Minimum sein.",
+      "announceChannel": "Kanal für Level-Ups wählen.",
+      "honeypotChannel": "Zum Einschalten zuerst einen Kanal wählen oder anlegen.",
+      "starboardChannel": "Starboard-Kanal wählen.",
+      "scheduledEmpty": "Jede geplante Nachricht braucht Titel oder Text.",
+      "needChannel": "Zum Einschalten zuerst einen Kanal wählen.",
+      "mustAnnouncement": "#{channel} ist kein Ankündigungskanal – nur diese lassen sich veröffentlichen."
+    },
+    "honeypot": {
+      "exists": "Es gibt schon einen Honeypot-Kanal. Lösche ihn zuerst in Discord oder wähle ihn in der Liste aus."
+    },
+    "deals": {
+      "noChannel": "Erst einen Gratis- oder Rabatt-Kanal einstellen.",
+      "needSelf": "Stell den Deal-Modus zuerst auf Selbstwahl und speichere.",
+      "confirm": "Bitte das Löschen bestätigen."
+    },
+    "warnings": {
+      "own": "Deine eigenen Verwarnungen kannst du nicht entfernen.",
+      "noneFound": "Keine Verwarnungen gefunden.",
+      "notFound": "Verwarnung nicht gefunden."
+    },
+    "levels": {
+      "xpRange": "XP: 0 bis 1.000.000.000",
+      "noMember": "Dieses Mitglied gibt es auf dem Server nicht.",
+      "badUserId": "Ungültige Mitglieds-Kennung."
+    },
+    "rr": {
+      "mode": "Modus wählen",
+      "pairs": "1 bis 20 Emoji-Rollen-Paare",
+      "line": "Zeile {n}: {error}",
+      "dupEmoji": "Emoji doppelt",
+      "pickRole": "Rolle wählen",
+      "max": "Höchstens {max} Reaktionsrollen-Nachrichten – erst alte entfernen.",
+      "defaultTitle": "Rollen auswählen"
+    },
+    "socials": {
+      "roleNotFound": "Rolle nicht gefunden.",
+      "messageMax": "Text: höchstens 500 Zeichen.",
+      "pickPlatform": "Bitte eine Plattform wählen.",
+      "input": "Bitte eine Adresse oder einen Namen angeben (höchstens 300 Zeichen).",
+      "busy": "Es wird gerade schon ein Konto hinzugefügt – bitte kurz warten.",
+      "noChannel": "Erst einen Discord-Kanal wählen und speichern."
+    },
+    "counters": {
+      "unknown": "Unbekannter Zähler.",
+      "templateMax": "Vorlage: höchstens 100 Zeichen.",
+      "busy": "Es wird gerade schon ein Zähler angelegt.",
+      "max": "Höchstens 10 Zähler."
+    },
+    "scheduled": {
+      "saveFirst": "Erst speichern, dann testen."
+    },
+    "giveaways": {
+      "prize": "Preis fehlt (max. 200 Zeichen).",
+      "duration": "Dauer z. B. 30m, 2h, 1d – zwischen 1 Minute und 30 Tagen",
+      "winners": "Gewinner: 1–20",
+      "max": "Höchstens {max} laufende Gewinnspiele gleichzeitig.",
+      "pickRole": "Bitte eine Rolle dieses Servers wählen (nicht @everyone).",
+      "range": "{label}: {min}–{max}",
+      "minLevel": "Mindest-Level",
+      "minDays": "Tage auf dem Server",
+      "bonusEntries": "Bonus-Lose",
+      "levelingOff": "Das Level-System ist aus – erst einschalten.",
+      "keysText": "Keys als Text.",
+      "keysMax": "Höchstens 2000 Zeichen.",
+      "notFound": "Gewinnspiel nicht gefunden.",
+      "ended": "Schon beendet.",
+      "running": "Läuft noch – erst beenden.",
+      "noMore": "Keine weiteren Teilnehmer zum Auslosen."
+    },
+    "message": {
+      "empty": "Titel oder Text angeben",
+      "max": "max. 4000 Zeichen",
+      "noRole": "Rolle gibt es nicht",
+      "fieldMissing": "Feld {n}: Name und Wert sind Pflicht.",
+      "fieldTooLong": "Feld {n}: Name max. {name}, Wert max. {value} Zeichen.",
+      "authorNameMissing": "Ein Autor-Bild braucht einen Autor-Namen.",
+      "footerTextMissing": "Ein Fußzeilen-Bild braucht einen Fußzeilen-Text.",
+      "total": "Discord erlaubt höchstens {max} Zeichen je Embed insgesamt (gerade {n}).",
+      "buttonLabel": "Knopf {n}: Beschriftung ist Pflicht (max. {max} Zeichen).",
+      "buttonUrl": "Knopf {n}: Nur https-Links sind erlaubt."
+    },
+    "sections": {
+      "general": "Allgemein",
+      "honeypot": "Honeypot",
+      "automod": "Automod",
+      "welcome": "Begrüßung",
+      "deals": "Deal-Feed",
+      "tickets": "Tickets",
+      "verify": "Verifizierung",
+      "moderation": "Moderation",
+      "leveling": "Level-System",
+      "autoresponder": "Auto-Antworten",
+      "tags": "Tags",
+      "starboard": "Starboard",
+      "scheduled": "Geplante Nachrichten",
+      "socials": "Social Media",
+      "antiraid": "Raid-Schutz",
+      "voice": "Sprachkanäle",
+      "lfg": "Mitspieler-Suche",
+      "suggestions": "Vorschläge",
+      "antinuke": "Anti-Nuke",
+      "quarantine": "Quarantäne",
+      "stickyRoles": "Klebende Rollen",
+      "nativeAutomod": "Discord-AutoMod",
+      "phishing": "Phishing-Liste",
+      "backups": "Backups",
+      "invites": "Einladungs-Tracking",
+      "appeals": "Entbannungs-Anträge",
+      "modmail": "Modmail",
+      "sticky": "Sticky-Nachrichten",
+      "autothread": "Auto-Threads",
+      "autopublish": "Auto-Veröffentlichen",
+      "birthdays": "Geburtstage",
+      "dashboardAccess": "Dashboard-Zugriff"
+    },
+    "ev": {
+      "configChanged": "⚙️ {section} im Dashboard geändert",
+      "honeypotCreated": "🍯 Honeypot-Kanal #{channel} angelegt",
+      "xpChanged": "🏆 XP im Dashboard geändert",
+      "xpResetOne": "🏆 XP eines Mitglieds zurückgesetzt",
+      "xpResetAll": "🏆 Alle XP zurückgesetzt",
+      "xpValue": "{xp} XP (Level {level})",
+      "rrCreated": "🎭 Reaktionsrollen „{title}“ erstellt",
+      "rrRemoved": "🎭 Reaktionsrollen-Nachricht entfernt",
+      "feedAdded": "📣 {platform}: „{name}“ hinzugefügt",
+      "feedRemoved": "📣 {platform}: „{name}“ entfernt",
+      "counterCreated": "📊 Zähler-Kanal angelegt",
+      "counterDeleted": "📊 Zähler-Kanal gelöscht",
+      "counterRemoved": "📊 Zähler entfernt (Kanal bleibt)",
+      "scheduledTest": "🗓️ Geplante Nachricht testweise gesendet",
+      "gwStarted": "🎉 Gewinnspiel „{prize}“ gestartet",
+      "gwEnded": "🎉 Gewinnspiel „{prize}“ vorzeitig beendet",
+      "gwRerolled": "🎉 Gewinnspiel „{prize}“ neu ausgelost",
+      "messageSent": "📢 Nachricht über das Dashboard gesendet",
+      "field": {
+        "fields": "Felder",
+        "member": "Mitglied",
+        "new": "Neu",
+        "channel": "Kanal",
+        "pairs": "Paare",
+        "type": "Art",
+        "title": "Titel",
+        "nick": "Spitzname",
+        "bio": "Über mich",
+        "avatar": "Avatar",
+        "banner": "Banner",
+        "config": "Bot-Einstellungen",
+        "role": "Rolle",
+        "channels": "Kanäle",
+        "roles": "Rollen"
+      },
+      "appearanceChanged": "🤖 Bot-Profil auf diesem Server geändert",
+      "reset": "(zurückgesetzt)",
+      "backupCreated": "💾 Backup {id} angelegt",
+      "backupRestore": "💾 Wiederherstellung von Backup {id} gestartet",
+      "backupDeleted": "💾 Backup {id} gelöscht",
+      "securityFix": "🛡️ Sicherheits-Check: Korrektur „{key}“ ausgeführt",
+      "antinukeRestore": "🛡️ Anti-Nuke: Rollen zurückgegeben",
+      "caseReason": "📁 Grund von Fall #{id} geändert",
+      "caseDeleted": "📁 Fall #{id} gelöscht",
+      "appealAccepted": "📨 Antrag zu Fall #{id} angenommen",
+      "appealDenied": "📨 Antrag zu Fall #{id} abgelehnt",
+      "modmailUnblocked": "📬 Modmail: Nutzer entsperrt",
+      "tempRoleRemoved": "⏳ Rolle auf Zeit vorzeitig entfernt",
+      "dealsSynced": "Deal-Kanäle/-Rollen abgeglichen",
+      "dealsPanel": "Deal-Auswahl-Panel gepostet",
+      "dealsCleanup": "Ungenutzte Deal-Kanäle/-Rollen entfernt"
+    },
+    "schema": {
+      "bool": "muss an/aus sein",
+      "number": "muss eine Zahl sein",
+      "integer": "muss eine ganze Zahl sein",
+      "range": "muss zwischen {min} und {max} liegen",
+      "text": "muss Text sein",
+      "maxChars": "höchstens {max} Zeichen",
+      "enum": "ungültig (erlaubt: {values})",
+      "list": "muss eine Liste sein",
+      "unknownValues": "unbekannt: {values}",
+      "badChannelId": "ungültige Kanal-ID",
+      "noChannel": "Kanal gibt es auf dem Server nicht",
+      "mustCategory": "muss eine Kategorie sein",
+      "mustVoice": "muss ein Sprachkanal sein",
+      "mustText": "muss ein Textkanal sein",
+      "tooMany": "zu viele Einträge",
+      "unknownChannels": "unbekannte Kanäle: {values}",
+      "noRole": "Rolle gibt es auf dem Server nicht",
+      "unknownRoles": "unbekannte Rollen: {values}",
+      "maxItems": "höchstens {max} Einträge",
+      "wordTooLong": "„{word}…“ ist länger als {max} Zeichen",
+      "badDomain": "keine gültige Domain: {values}",
+      "maxDomains": "höchstens 200 Domains",
+      "map": "muss eine Zuordnung sein",
+      "unknownPlatform": "unbekannte Plattform: {key}",
+      "platformRole": "Rolle für {key} gibt es nicht",
+      "slug": "nur Kleinbuchstaben, Zahlen, - und _ (max. 32)",
+      "emoji": "kein gültiges Emoji",
+      "color": "Farbe als #rrggbb",
+      "time": "ungültige Zeit",
+      "past": "liegt in der Vergangenheit",
+      "future": "höchstens ein Jahr im Voraus",
+      "entryInvalid": "Eintrag {n}: ungültig",
+      "entryMissing": "Eintrag {n}: {field} fehlt",
+      "entryError": "Eintrag {n} ({field}): {error}",
+      "entryUnknown": "Eintrag {n}: unbekanntes Feld {field}",
+      "duplicate": "„{value}“ kommt doppelt vor",
+      "unknownRule": "unbekannte Regel",
+      "unknownSection": "Unbekannter Bereich „{section}“",
+      "expectObject": "Erwarte ein JSON-Objekt",
+      "unknownField": "unbekanntes Feld",
+      "colorInt": "Farbe als #rrggbb (oder leer für die Standardfarbe)",
+      "timezone": "unbekannte Zeitzone",
+      "httpsUrl": "muss eine https://-Adresse sein",
+      "object": "muss ein Objekt sein",
+      "objUnknown": "unbekanntes Feld {field}",
+      "objError": "{field}: {error}",
+      "badUserId": "Keine gültige Nutzer-ID: {values}"
+    },
+    "appearance": {
+      "rate": "Zu viele Profil-Änderungen – bitte in einer Stunde erneut versuchen.",
+      "unavailable": "Das Bot-Profil lässt sich noch nicht ändern (Bot-Update steht aus).",
+      "nothing": "Nichts zu ändern.",
+      "text": "höchstens {max} Zeichen",
+      "imageType": "muss ein PNG-, JPEG-, GIF- oder WebP-Bild sein",
+      "imageSize": "Bild ist größer als {mb} MB",
+      "failed": "Discord hat die Profil-Änderung nicht angenommen.",
+      "reason": "Bot-Profil im Dashboard geändert von {name}"
+    },
+    "module": {
+      "disabled": "Das Modul „{module}“ ist auf diesem Server abgeschaltet. Einschalten unter Anpassung → Module."
+    },
+    "sessions": {
+      "keyOnly": "Sitzungen gibt es nur bei der Anmeldung mit Discord."
+    },
+    "backups": {
+      "rate": "Zu viele Backup-Aktionen – bitte kurz warten.",
+      "notFound": "Backup nicht gefunden.",
+      "confirm": "Bitte das Wiederherstellen bestätigen.",
+      "running": "Auf diesem Server läuft schon eine Wiederherstellung."
+    },
+    "security": {
+      "unknownFix": "Unbekannte Korrektur."
+    },
+    "antinuke": {
+      "notAllowed": "Rollen zurückgeben dürfen nur der Server-Eigentümer und Nutzer auf der Anti-Nuke-Whitelist."
+    },
+    "cases": {
+      "notFound": "Fall nicht gefunden.",
+      "reason": "Grund: max. 400 Zeichen.",
+      "notAllowed": "Den Grund ändern dürfen nur der Moderator dieses Falls oder wer „Server verwalten“ hat."
+    },
+    "appeals": {
+      "notFound": "Antrag nicht gefunden.",
+      "closed": "Über diesen Antrag wurde schon entschieden."
+    },
+    "modmail": {
+      "notStaff": "Das darf nur das Modmail-Team (Team-Rollen oder „Nachrichten verwalten“)."
+    },
+    "welcome": {
+      "previewFailed": "Die Vorschau konnte nicht gezeichnet werden. Prüfe den Link zum Hintergrundbild (https, öffentlich, max. 5 MB, max. 4096 px).",
+      "previewRate": "Zu viele Vorschauen – bitte eine Minute warten."
+    }
+  }
+}

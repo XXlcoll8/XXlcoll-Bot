@@ -1,0 +1,320 @@
+{
+  "securityCore": {
+    "phishing": {
+      "reason": "Bekannte Phishing-Domain ({host})"
+    },
+    "antinuke": {
+      "types": {
+        "channelDelete": "Kanäle gelöscht",
+        "channelCreate": "Kanäle erstellt",
+        "roleDelete": "Rollen gelöscht",
+        "roleCreate": "Rollen erstellt",
+        "ban": "Mitglieder gebannt",
+        "kick": "Mitglieder gekickt",
+        "webhookCreate": "Webhooks erstellt",
+        "emojiDelete": "Emojis gelöscht"
+      },
+      "actions": {
+        "strip": "Alle Rollen entfernen",
+        "quarantine": "Quarantäne",
+        "ban": "Bann",
+        "kick": "Kick"
+      },
+      "botAdd": {
+        "alert": "Nur melden",
+        "kick": "Neuen Bot kicken",
+        "off": "Aus"
+      },
+      "moderator": "Anti-Nuke",
+      "audit": "Anti-Nuke: {type} {count}× in {seconds} s",
+      "botAudit": "Anti-Nuke: Bot von jemandem ohne Whitelist-Eintrag hinzugefügt",
+      "result": {
+        "noMember": "Nicht mehr auf dem Server – nichts zu tun",
+        "exempt": "Eigentümer oder der Bot selbst – keine Aktion",
+        "hierarchy": "Höchste Rolle steht nicht unter der Bot-Rolle",
+        "cantBan": "Bot darf dieses Mitglied nicht bannen (Rolle/Rechte)",
+        "banned": "Gebannt",
+        "cantKick": "Bot darf dieses Mitglied nicht kicken (Rolle/Rechte)",
+        "kicked": "Gekickt",
+        "cantStrip": "Dem Bot fehlt das Recht „Rollen verwalten“",
+        "stripped": { "one": "{count} Rolle entfernt", "other": "{count} Rollen entfernt" },
+        "botKicked": "Bot gekickt",
+        "cantKickBot": "Bot konnte nicht gekickt werden (Rolle/Rechte)",
+        "error": "Fehler: {error}"
+      },
+      "alert": {
+        "title": "🚨 Anti-Nuke hat eingegriffen",
+        "titleFailed": "🚨 Anti-Nuke: Grenze überschritten, Aktion fehlgeschlagen",
+        "botTitle": "🤖 Anti-Nuke: Ein Bot wurde hinzugefügt",
+        "user": "Nutzer",
+        "trigger": "Auslöser",
+        "triggerValue": "{type}: {count} in {seconds} s (Grenze {limit})",
+        "action": "Aktion",
+        "webhooks": "Webhooks gelöscht",
+        "webhooksNoPerm": "Nicht gelöscht – dem Bot fehlt „Webhooks verwalten“",
+        "addedBy": "Hinzugefügt von",
+        "alertOnly": "Nur gemeldet",
+        "restore": "Rollen zurückgeben",
+        "restoreHint": "War es ein Fehlalarm, können der Eigentümer oder Nutzer auf der Whitelist die Rollen hier zurückgeben.",
+        "dmIntro": "Auf deinem Server **{server}**:"
+      },
+      "restore": {
+        "invalid": "Dieser Knopf ist ungültig.",
+        "guildGone": "Der Bot ist nicht mehr auf diesem Server.",
+        "notAllowed": "Das dürfen nur der Server-Eigentümer und Nutzer auf der Anti-Nuke-Whitelist.",
+        "memberGone": "Dieser Nutzer ist nicht mehr auf dem Server.",
+        "nothing": "Es gibt nichts zurückzugeben (schon erledigt?).",
+        "audit": "Anti-Nuke: Rollen zurückgegeben von {user}",
+        "title": "↩️ Anti-Nuke: Rollen zurückgegeben",
+        "roles": "Rollen",
+        "count": { "one": "{count} Rolle zurück, {skipped} übersprungen", "other": "{count} Rollen zurück, {skipped} übersprungen" },
+        "done": { "one": "{count} Rolle zurückgegeben ({skipped} übersprungen: gelöscht, über dem Bot oder über deiner eigenen Rolle).", "other": "{count} Rollen zurückgegeben ({skipped} übersprungen: gelöscht, über dem Bot oder über deiner eigenen Rolle)." }
+      },
+      "cmd": {
+        "needManageGuild": "Dafür brauchst du das Recht „Server verwalten“.",
+        "invalid": "Ungültige Einstellung.",
+        "invalidWindow": "Das Zeitfenster muss zwischen {min} und {max} Sekunden liegen.",
+        "invalidLimit": "Grenzen müssen zwischen {min} und {max} liegen.",
+        "whitelistFull": "Auf der Whitelist stehen höchstens {max} Nutzer.",
+        "ownerOnly": "Nur der Server-Eigentümer darf die Anti-Nuke-Whitelist ändern.",
+        "trustedOnly": "Abschwächen (ausschalten, Grenzen erhöhen, Zeitfenster verkürzen, Bot-Prüfung lockern) dürfen nur der Server-Eigentümer und Nutzer auf der Whitelist.",
+        "needPerm": "Für „{action}“ brauchst du selbst das Recht „{perm}“.",
+        "alertChannelAction": "Alarm-Kanal",
+        "whitelistList": "Whitelist: {users}",
+        "whitelistEmpty": "Die Whitelist ist leer – nie gestoppt werden nur der Eigentümer (und der Bot).",
+        "whitelistAlready": "<@{user}> steht schon auf der Whitelist.",
+        "whitelistMissing": "<@{user}> steht nicht auf der Whitelist.",
+        "whitelistAdded": "<@{user}> steht jetzt auf der Whitelist und wird nie gestoppt.",
+        "whitelistRemoved": "<@{user}> wurde von der Whitelist entfernt.",
+        "enabled": "Anti-Nuke ist **an**.",
+        "disabled": "Anti-Nuke ist **aus**.",
+        "actionSet": "Aktion bei überschrittener Grenze: **{action}**",
+        "limitSet": "Grenze für {type}: **{count}** je {seconds} s",
+        "windowSet": "Zeitfenster: **{seconds} s**",
+        "botAddSet": "Wenn ein Bot hinzugefügt wird: **{mode}**",
+        "alertSet": "Anti-Nuke-Meldungen gehen nach <#{channel}>.",
+        "alertReset": "Anti-Nuke-Meldungen gehen ins Mod-Log.",
+        "missingPerms": "⚠️ Dem Bot fehlt: {perms}",
+        "changedTitle": "🛡️ Anti-Nuke-Einstellungen geändert",
+        "changedField": "Änderung"
+      },
+      "status": {
+        "title": "🛡️ Anti-Nuke",
+        "status": "Status",
+        "action": "Aktion",
+        "window": "Zeitfenster",
+        "seconds": "{seconds} s",
+        "limits": "Grenzen je Zeitfenster",
+        "botAdd": "Bot hinzugefügt",
+        "alertChannel": "Meldungen",
+        "modlog": "Mod-Log",
+        "whitelist": "Whitelist",
+        "ownerOnly": "– (nur Eigentümer)",
+        "missing": "⚠️ Dem Bot fehlt"
+      }
+    },
+    "quarantine": {
+      "roleName": "Quarantäne",
+      "noReason": "kein Grund",
+      "audit": {
+        "role": "Quarantäne-Rolle (keine Rechte, Kanäle ausgeblendet)",
+        "channel": "Quarantäne: Kanal ausblenden",
+        "add": "Quarantäne",
+        "release": "Quarantäne aufgehoben"
+      },
+      "err": {
+        "botManageRoles": "Dem Bot fehlt das Recht „Rollen verwalten“.",
+        "target": "Den Eigentümer und den Bot selbst kann man nicht in Quarantäne setzen.",
+        "hierarchy": "Bot kann dieses Mitglied nicht in Quarantäne setzen (seine Rolle steht nicht unter der Bot-Rolle).",
+        "role": "Quarantäne-Rolle konnte nicht angelegt werden: {error}",
+        "roleTooHigh": "Die Quarantäne-Rolle steht über der Bot-Rolle – schiebe die Bot-Rolle höher.",
+        "failed": "Rollen konnten nicht geändert werden: {error}",
+        "notQuarantined": "Dieses Mitglied ist nicht in Quarantäne."
+      },
+      "done": { "one": "Quarantäne ({count} Rolle entfernt)", "other": "Quarantäne ({count} Rollen entfernt)" },
+      "released": { "one": "Quarantäne aufgehoben, {count} Rolle zurück ({skipped} übersprungen)", "other": "Quarantäne aufgehoben, {count} Rollen zurück ({skipped} übersprungen)" },
+      "cmd": {
+        "needPerms": "Dafür brauchst du „Mitglieder im Timeout“ und „Rollen verwalten“.",
+        "listEmpty": "Niemand ist in Quarantäne.",
+        "listTitle": { "one": "🔒 {count} Mitglied in Quarantäne", "other": "🔒 {count} Mitglieder in Quarantäne" },
+        "notMember": "Dieser Nutzer ist nicht auf diesem Server.",
+        "logAdd": "🔒 Quarantäne",
+        "logRemove": "🔓 Quarantäne aufgehoben",
+        "added": { "one": "<@{user}> ist in Quarantäne ({count} Rolle entfernt).", "other": "<@{user}> ist in Quarantäne ({count} Rollen entfernt)." },
+        "removed": { "one": "<@{user}> wurde freigelassen ({count} Rolle zurück, {skipped} übersprungen).", "other": "<@{user}> wurde freigelassen ({count} Rollen zurück, {skipped} übersprungen)." }
+      }
+    },
+    "sticky": {
+      "audit": "Wiederbeitritt: Rollen/Strafe wiederhergestellt",
+      "title": "🔁 Strafe nach Wiederbeitritt wiederhergestellt",
+      "moderator": "Klebende Rollen",
+      "reapplied": "wieder gesetzt",
+      "failed": "fehlgeschlagen (Bot-Rechte/Rolle)",
+      "f": {
+        "quarantine": "Quarantäne",
+        "timeout": "Timeout bis",
+        "roles": "Rollen"
+      }
+    },
+    "native": {
+      "blocked": "Vom AutoMod des Servers blockiert.",
+      "audit": "XXlcoll Bot: AutoMod-Regeln",
+      "rule": {
+        "keyword": "XXlcoll · Gesperrte Wörter",
+        "invite": "XXlcoll · Einladungslinks",
+        "spam": "XXlcoll · Spam",
+        "mention": "XXlcoll · Erwähnungs-Spam"
+      },
+      "field": {
+        "keywords": "Gesperrte Wörter",
+        "allow": "Erlaubte Wörter"
+      },
+      "err": {
+        "invalid": "Ungültige AutoMod-Einstellungen.",
+        "tooMany": "{field}: höchstens {max}.",
+        "empty": "{field}: leere Einträge sind nicht erlaubt.",
+        "tooLong": "„{word}“ ist zu lang (max. {max} Zeichen).",
+        "wildcard": "„{word}“ würde auf alles passen.",
+        "mention": "Erwähnungs-Grenze: 0 (aus) bis {max}.",
+        "botManageGuild": "Dem Bot fehlt das Recht „Server verwalten“ (nötig für AutoMod-Regeln).",
+        "fetch": "AutoMod-Regeln konnten nicht geladen werden: {error}",
+        "needManageGuild": "Dafür brauchst du das Recht „Server verwalten“."
+      },
+      "state": {
+        "active": "aktiv",
+        "paused": "pausiert",
+        "none": "–",
+        "off": "aus"
+      },
+      "status": {
+        "title": "🛡️ Discord-AutoMod (nativ)",
+        "status": "Status",
+        "keywords": "Gesperrte Wörter",
+        "mentions": "Erwähnungs-Grenze",
+        "spam": "Spam",
+        "invites": "Einladungslinks",
+        "alerts": "Meldungen",
+        "rules": "Regeln",
+        "words": "Wörter"
+      },
+      "cmd": {
+        "keywordAdded": "„{word}“ hinzugefügt. Übernehmen mit `/automod-nativ synchronisieren`.",
+        "keywordRemoved": "„{word}“ entfernt. Übernehmen mit `/automod-nativ synchronisieren`.",
+        "configSaved": "Gespeichert. Übernehmen mit `/automod-nativ synchronisieren`.",
+        "off": { "one": "Nativer AutoMod ist aus, {count} Regel gelöscht.", "other": "Nativer AutoMod ist aus, {count} Regeln gelöscht." }
+      },
+      "sum": {
+        "created": "Angelegt: {rules}",
+        "updated": "Aktualisiert: {rules}",
+        "deleted": "Gelöscht: {rules}",
+        "skipped": "Übersprungen (Discord-Grenze oder der Server hat schon so eine Regel): {rules}",
+        "errors": "Fehler:\n{errors}",
+        "nothing": "Nichts zu tun – keine Regel eingestellt."
+      }
+    }
+  },
+  "punish": {
+    "label": {
+      "quarantine": "Quarantäne (Rollen weg, alle Kanäle ausgeblendet)"
+    },
+    "quarantined": { "one": "Quarantäne ({roles} Rollen entfernt), {count} Nachricht gelöscht", "other": "Quarantäne ({roles} Rollen entfernt), {count} Nachrichten gelöscht" }
+  },
+  "commands": {
+    "honeypot": {
+      "options": {
+        "create": { "options": { "action": { "choices": { "quarantine": "Quarantäne (Rollen weg, alle Kanäle ausgeblendet)" } } } },
+        "action": { "options": { "action": { "choices": { "quarantine": "Quarantäne (Rollen weg, alle Kanäle ausgeblendet)" } } } }
+      }
+    },
+    "automod": {
+      "options": {
+        "compromised-action": { "options": { "action": { "choices": { "quarantine": "Quarantäne (Rollen weg, alle Kanäle ausgeblendet)" } } } }
+      }
+    },
+    "antinuke": {
+      "name": "antinuke",
+      "description": "Stoppt Massen-Löschungen, Banns und Webhook-Spam durch gehackte Admins oder Bots",
+      "options": {
+        "status": { "name": "status", "description": "Zeigt die Anti-Nuke-Einstellungen" },
+        "enable": { "name": "an", "description": "Anti-Nuke einschalten" },
+        "disable": { "name": "aus", "description": "Anti-Nuke ausschalten (nur Eigentümer oder Whitelist)" },
+        "action": {
+          "name": "aktion", "description": "Was passiert mit dem, der eine Grenze überschreitet?",
+          "options": {
+            "action": { "name": "aktion", "description": "Aktion",
+              "choices": { "strip": "Alle Rollen entfernen (empfohlen)", "quarantine": "Quarantäne", "ban": "Bann", "kick": "Kick" } }
+          }
+        },
+        "limit": {
+          "name": "grenze", "description": "Wie viele Aktionen je Zeitfenster sind erlaubt?",
+          "options": {
+            "type": { "name": "art", "description": "Art der Aktion",
+              "choices": { "channelDelete": "Kanäle gelöscht", "channelCreate": "Kanäle erstellt", "roleDelete": "Rollen gelöscht", "roleCreate": "Rollen erstellt",
+                "ban": "Mitglieder gebannt", "kick": "Mitglieder gekickt", "webhookCreate": "Webhooks erstellt", "emojiDelete": "Emojis gelöscht" } },
+            "amount": { "name": "anzahl", "description": "1–100" }
+          }
+        },
+        "window": {
+          "name": "zeitfenster", "description": "Zeitfenster für die Grenzen",
+          "options": { "seconds": { "name": "sekunden", "description": "10–600 (Standard 60)" } }
+        },
+        "whitelist": {
+          "name": "whitelist", "description": "Nutzer, die Anti-Nuke nie stoppt (ändern darf nur der Eigentümer)",
+          "options": {
+            "add": { "name": "hinzufuegen", "description": "Nutzer oder Bot hinzufügen", "options": { "user": { "name": "nutzer", "description": "Nutzer oder Bot" } } },
+            "remove": { "name": "entfernen", "description": "Nutzer oder Bot entfernen", "options": { "user": { "name": "nutzer", "description": "Nutzer oder Bot" } } },
+            "list": { "name": "liste", "description": "Zeigt die Whitelist" }
+          }
+        },
+        "bot-add": {
+          "name": "bot-hinzugefuegt", "description": "Was passiert, wenn jemand einen Bot hinzufügt?",
+          "options": {
+            "mode": { "name": "modus", "description": "Modus", "choices": { "alert": "Nur melden", "kick": "Neuen Bot kicken", "off": "Aus" } }
+          }
+        },
+        "alert-channel": {
+          "name": "alarm-kanal", "description": "Kanal für Anti-Nuke-Meldungen (leer = Mod-Log)",
+          "options": { "channel": { "name": "kanal", "description": "Kanal" } }
+        }
+      }
+    },
+    "quarantine": {
+      "name": "quarantaene",
+      "description": "Mitglied isolieren: Rollen entfernen und alle Kanäle ausblenden",
+      "options": {
+        "add": {
+          "name": "hinzufuegen", "description": "Mitglied in Quarantäne setzen",
+          "options": { "member": { "name": "mitglied", "description": "Wer?" }, "reason": { "name": "grund", "description": "Grund" } }
+        },
+        "remove": {
+          "name": "aufheben", "description": "Mitglied freilassen (Rollen kommen zurück)",
+          "options": { "member": { "name": "mitglied", "description": "Wer?" } }
+        },
+        "list": { "name": "liste", "description": "Zeigt, wer in Quarantäne ist" }
+      }
+    },
+    "automod-native": {
+      "name": "automod-nativ",
+      "description": "Discords eigener AutoMod: blockiert Nachrichten, bevor sie jemand sieht",
+      "options": {
+        "sync": { "name": "synchronisieren", "description": "Einschalten und Regeln aus den Einstellungen anlegen/aktualisieren" },
+        "status": { "name": "status", "description": "Zeigt Einstellungen und Regeln" },
+        "off": { "name": "aus", "description": "Die AutoMod-Regeln des Bots löschen" },
+        "keyword": {
+          "name": "wort", "description": "Gesperrtes Wort hinzufügen / entfernen (*wort* = auch in anderen Wörtern)",
+          "options": { "word": { "name": "wort", "description": "Wort oder Satz" } }
+        },
+        "config": {
+          "name": "einstellungen", "description": "Spam-, Erwähnungs- und Einladungs-Regel, Meldekanal",
+          "options": {
+            "block_spam": { "name": "spam_blockieren", "description": "Vermutlichen Spam blockieren" },
+            "mention_limit": { "name": "erwaehnungen", "description": "Nachrichten mit mehr Erwähnungen blockieren (0 = aus)" },
+            "block_invites": { "name": "einladungen_blockieren", "description": "Discord-Einladungslinks blockieren" },
+            "alert_channel": { "name": "meldekanal", "description": "Kanal für Meldungen" },
+            "no_alerts": { "name": "keine_meldungen", "description": "Meldungen ausschalten" }
+          }
+        }
+      }
+    }
+  }
+}

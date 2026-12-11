@@ -1,0 +1,80 @@
+{
+  "wishlist": {
+    "cmd": {
+      "notFound": "Dieses Spiel habe ich auf Steam nicht gefunden.",
+      "currently": " Aktuell: **{price}**{discount}.",
+      "whenSale": "sobald es im Angebot ist",
+      "whenTarget": "sobald es höchstens {price} kostet",
+      "verbSaved": "gemerkt",
+      "verbUpdated": "aktualisiert",
+      "added": "**{title}** {verb} – ich schreibe dir per Direktnachricht, {when} oder es irgendwo gratis gibt.{price}",
+      "dmNote": "-# Damit das klappt, müssen Direktnachrichten von Server-Mitgliedern bzw. von mir erlaubt sein. Geprüft wird alle 3 Stunden.",
+      "notOnList": "Das Spiel steht nicht auf deiner Wunschliste.",
+      "removed": "**{title}** entfernt.",
+      "cleared": "Deine Wunschliste ist gelöscht – ich habe nichts mehr von dir gespeichert.",
+      "alreadyEmpty": "Deine Wunschliste ist schon leer.",
+      "empty": "Deine Wunschliste ist leer. Mit `/wunschliste hinzufuegen` legst du los.",
+      "priceUnknown": "Preis unbekannt",
+      "free": "kostenlos",
+      "anyDiscount": "bei jedem Rabatt",
+      "goal": "Ziel {price}",
+      "title": "🔔 Deine Wunschliste",
+      "footer": "{count} / {max} Spiele · Preise Steam {country}",
+      "dmBlockedTitle": "⚠️ Direktnachrichten blockiert",
+      "dmBlockedText": "Meine letzte Benachrichtigung kam nicht an. Erlaube Direktnachrichten und füge ein Spiel neu hinzu, dann versuche ich es wieder."
+    },
+    "errors": {
+      "full": "Die Wunschlisten sind gerade voll – bitte später erneut versuchen.",
+      "pickFromList": "Spiel nicht gefunden – bitte aus der Liste wählen.",
+      "max": "Höchstens {max} Spiele auf der Wunschliste.",
+      "alreadyFree": "**{title}** ist schon kostenlos spielbar."
+    },
+    "alert": {
+      "title": "🔔 Wunschliste: Preisalarm",
+      "description": "Diese Spiele von deiner Wunschliste sind jetzt günstiger (oder gratis):",
+      "freeAt": "**Gratis** bei {where} → [Jetzt holen]({url})",
+      "goal": " · Ziel {price}",
+      "footer": "Abbestellen: /wunschliste entfernen oder /wunschliste leeren"
+    }
+  },
+  "commands": {
+    "wishlist": {
+      "name": "wunschliste",
+      "description": "Spiele merken – ich schreibe dir, wenn sie günstiger oder gratis werden",
+      "options": {
+        "add": {
+          "name": "hinzufuegen",
+          "description": "Spiel auf die Wunschliste setzen (Steam)",
+          "options": {
+            "game": {
+              "name": "spiel",
+              "description": "Spielname"
+            },
+            "target_price": {
+              "name": "zielpreis",
+              "description": "Melden, sobald es höchstens so viel kostet (leer = bei jedem Rabatt)"
+            }
+          }
+        },
+        "remove": {
+          "name": "entfernen",
+          "description": "Spiel von der Wunschliste nehmen",
+          "options": {
+            "game": {
+              "name": "spiel",
+              "description": "Welches?"
+            }
+          }
+        },
+        "list": {
+          "name": "liste",
+          "description": "Deine Wunschliste mit aktuellen Preisen"
+        },
+        "clear": {
+          "name": "leeren",
+          "description": "Ganze Wunschliste löschen"
+        }
+      }
+    }
+  }
+}

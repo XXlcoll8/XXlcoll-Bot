@@ -1,0 +1,222 @@
+{
+  "securityCore": {
+    "phishing": {
+      "reason": "Known phishing domain ({host})"
+    },
+    "antinuke": {
+      "types": {
+        "channelDelete": "Channels deleted",
+        "channelCreate": "Channels created",
+        "roleDelete": "Roles deleted",
+        "roleCreate": "Roles created",
+        "ban": "Members banned",
+        "kick": "Members kicked",
+        "webhookCreate": "Webhooks created",
+        "emojiDelete": "Emojis deleted"
+      },
+      "actions": {
+        "strip": "Strip all roles",
+        "quarantine": "Quarantine",
+        "ban": "Ban",
+        "kick": "Kick"
+      },
+      "botAdd": {
+        "alert": "Alert only",
+        "kick": "Kick the new bot",
+        "off": "Off"
+      },
+      "moderator": "Anti-Nuke",
+      "audit": "Anti-Nuke: {type} {count}× in {seconds} s",
+      "botAudit": "Anti-Nuke: bot added by someone not on the whitelist",
+      "result": {
+        "noMember": "Not a member anymore – nothing to do",
+        "exempt": "Owner or bot itself – no action",
+        "hierarchy": "Their highest role is not below the bot's role",
+        "cantBan": "Bot can't ban this member (role/permissions)",
+        "banned": "Banned",
+        "cantKick": "Bot can't kick this member (role/permissions)",
+        "kicked": "Kicked",
+        "cantStrip": "Bot is missing the “Manage Roles” permission",
+        "stripped": { "one": "{count} role removed", "other": "{count} roles removed" },
+        "botKicked": "Bot kicked",
+        "cantKickBot": "Couldn't kick the bot (role/permissions)",
+        "error": "Error: {error}"
+      },
+      "alert": {
+        "title": "🚨 Anti-Nuke stepped in",
+        "titleFailed": "🚨 Anti-Nuke: limit exceeded, action failed",
+        "botTitle": "🤖 Anti-Nuke: a bot was added",
+        "user": "User",
+        "trigger": "Trigger",
+        "triggerValue": "{type}: {count} in {seconds} s (limit {limit})",
+        "action": "Action",
+        "webhooks": "Webhooks deleted",
+        "webhooksNoPerm": "Not deleted – bot is missing “Manage Webhooks”",
+        "addedBy": "Added by",
+        "alertOnly": "Alert only",
+        "restore": "Restore roles",
+        "restoreHint": "If this was a false alarm, the owner or a whitelisted user can give the roles back here.",
+        "dmIntro": "On your server **{server}**:"
+      },
+      "restore": {
+        "invalid": "This button is invalid.",
+        "guildGone": "The bot is no longer on that server.",
+        "notAllowed": "Only the server owner or users on the anti-nuke whitelist can do that.",
+        "memberGone": "That user is no longer on the server.",
+        "nothing": "There's nothing to give back (already restored?).",
+        "audit": "Anti-Nuke: roles restored by {user}",
+        "title": "↩️ Anti-Nuke: roles restored",
+        "roles": "Roles",
+        "count": { "one": "{count} role back, {skipped} skipped", "other": "{count} roles back, {skipped} skipped" },
+        "done": { "one": "{count} role given back ({skipped} skipped: deleted, above the bot or above your own role).", "other": "{count} roles given back ({skipped} skipped: deleted, above the bot or above your own role)." }
+      },
+      "cmd": {
+        "needManageGuild": "You need the “Manage Server” permission for this.",
+        "invalid": "Invalid setting.",
+        "invalidWindow": "The time window must be between {min} and {max} seconds.",
+        "invalidLimit": "Limits must be between {min} and {max}.",
+        "whitelistFull": "The whitelist holds at most {max} users.",
+        "ownerOnly": "Only the server owner can change the anti-nuke whitelist.",
+        "trustedOnly": "Only the server owner or whitelisted users can weaken anti-nuke (turn it off, raise limits, shorten the window, relax the bot check).",
+        "needPerm": "For “{action}” you need the “{perm}” permission yourself.",
+        "alertChannelAction": "Alert channel",
+        "whitelistList": "Whitelist: {users}",
+        "whitelistEmpty": "The whitelist is empty – only the owner (and the bot) are never stopped.",
+        "whitelistAlready": "<@{user}> is already on the whitelist.",
+        "whitelistMissing": "<@{user}> is not on the whitelist.",
+        "whitelistAdded": "<@{user}> is now on the whitelist and will never be stopped.",
+        "whitelistRemoved": "<@{user}> was removed from the whitelist.",
+        "enabled": "Anti-Nuke is **on**.",
+        "disabled": "Anti-Nuke is **off**.",
+        "actionSet": "Action when a limit is exceeded: **{action}**",
+        "limitSet": "Limit for {type}: **{count}** per {seconds} s",
+        "windowSet": "Time window: **{seconds} s**",
+        "botAddSet": "When a bot is added: **{mode}**",
+        "alertSet": "Anti-Nuke alerts go to <#{channel}>.",
+        "alertReset": "Anti-Nuke alerts go to the mod log.",
+        "missingPerms": "⚠️ The bot is missing: {perms}",
+        "changedTitle": "🛡️ Anti-Nuke settings changed",
+        "changedField": "Change"
+      },
+      "status": {
+        "title": "🛡️ Anti-Nuke",
+        "status": "Status",
+        "action": "Action",
+        "window": "Time window",
+        "seconds": "{seconds} s",
+        "limits": "Limits per window",
+        "botAdd": "Bot added",
+        "alertChannel": "Alerts",
+        "modlog": "Mod log",
+        "whitelist": "Whitelist",
+        "ownerOnly": "– (owner only)",
+        "missing": "⚠️ Bot is missing"
+      }
+    },
+    "quarantine": {
+      "roleName": "Quarantine",
+      "noReason": "no reason",
+      "audit": {
+        "role": "Quarantine role (no permissions, hidden channels)",
+        "channel": "Quarantine: hide channel",
+        "add": "Quarantine",
+        "release": "Quarantine lifted"
+      },
+      "err": {
+        "botManageRoles": "Bot is missing the “Manage Roles” permission.",
+        "target": "The owner and the bot itself can't be quarantined.",
+        "hierarchy": "Bot can't quarantine this member (their role is not below the bot's).",
+        "role": "Couldn't create the quarantine role: {error}",
+        "roleTooHigh": "The quarantine role is above the bot's role – move the bot's role higher.",
+        "failed": "Couldn't change roles: {error}",
+        "notQuarantined": "This member is not in quarantine."
+      },
+      "done": { "one": "Quarantine ({count} role removed)", "other": "Quarantine ({count} roles removed)" },
+      "released": { "one": "Quarantine lifted, {count} role back ({skipped} skipped)", "other": "Quarantine lifted, {count} roles back ({skipped} skipped)" },
+      "cmd": {
+        "needPerms": "You need “Timeout Members” and “Manage Roles” for this.",
+        "listEmpty": "Nobody is in quarantine.",
+        "listTitle": { "one": "🔒 {count} member in quarantine", "other": "🔒 {count} members in quarantine" },
+        "notMember": "That user is not on this server.",
+        "logAdd": "🔒 Quarantine",
+        "logRemove": "🔓 Quarantine lifted",
+        "added": { "one": "<@{user}> is in quarantine ({count} role removed).", "other": "<@{user}> is in quarantine ({count} roles removed)." },
+        "removed": { "one": "<@{user}> was released ({count} role back, {skipped} skipped).", "other": "<@{user}> was released ({count} roles back, {skipped} skipped)." }
+      }
+    },
+    "sticky": {
+      "audit": "Rejoined: roles/punishment restored",
+      "title": "🔁 Punishment restored after rejoining",
+      "moderator": "Sticky roles",
+      "reapplied": "applied again",
+      "failed": "failed (bot permissions/role)",
+      "f": {
+        "quarantine": "Quarantine",
+        "timeout": "Timeout until",
+        "roles": "Roles"
+      }
+    },
+    "native": {
+      "blocked": "Blocked by the server's AutoMod.",
+      "audit": "XXlcoll Bot: AutoMod rules",
+      "rule": {
+        "keyword": "XXlcoll · Blocked words",
+        "invite": "XXlcoll · Invite links",
+        "spam": "XXlcoll · Spam",
+        "mention": "XXlcoll · Mention spam"
+      },
+      "field": {
+        "keywords": "Blocked words",
+        "allow": "Allowed words"
+      },
+      "err": {
+        "invalid": "Invalid AutoMod settings.",
+        "tooMany": "{field}: at most {max}.",
+        "empty": "{field}: empty entries aren't allowed.",
+        "tooLong": "“{word}” is too long (max. {max} characters).",
+        "wildcard": "“{word}” would match everything.",
+        "mention": "Mention limit: 0 (off) to {max}.",
+        "botManageGuild": "Bot is missing the “Manage Server” permission (needed for AutoMod rules).",
+        "fetch": "Couldn't load the AutoMod rules: {error}",
+        "needManageGuild": "You need the “Manage Server” permission for this."
+      },
+      "state": {
+        "active": "active",
+        "paused": "paused",
+        "none": "–",
+        "off": "off"
+      },
+      "status": {
+        "title": "🛡️ Discord AutoMod (native)",
+        "status": "Status",
+        "keywords": "Blocked words",
+        "mentions": "Mention limit",
+        "spam": "Spam",
+        "invites": "Invite links",
+        "alerts": "Alerts",
+        "rules": "Rules",
+        "words": "Words"
+      },
+      "cmd": {
+        "keywordAdded": "“{word}” added. Apply it with `/automod-native sync`.",
+        "keywordRemoved": "“{word}” removed. Apply it with `/automod-native sync`.",
+        "configSaved": "Saved. Apply it with `/automod-native sync`.",
+        "off": { "one": "Native AutoMod is off, {count} rule deleted.", "other": "Native AutoMod is off, {count} rules deleted." }
+      },
+      "sum": {
+        "created": "Created: {rules}",
+        "updated": "Updated: {rules}",
+        "deleted": "Deleted: {rules}",
+        "skipped": "Skipped (Discord limit or the server already has such a rule): {rules}",
+        "errors": "Errors:\n{errors}",
+        "nothing": "Nothing to do – no rule is configured."
+      }
+    }
+  },
+  "punish": {
+    "label": {
+      "quarantine": "Quarantine (remove roles, hide all channels)"
+    },
+    "quarantined": { "one": "Quarantine ({roles} roles removed), {count} message deleted", "other": "Quarantine ({roles} roles removed), {count} messages deleted" }
+  }
+}

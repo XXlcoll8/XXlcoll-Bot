@@ -1,0 +1,73 @@
+{
+  "help": {
+    "title": "🤖 XXlcoll Bot – Befehle",
+    "description": "Deals von Steam, Epic, GOG & Co., Honeypot gegen Spam-Bots, Automod und Server-Management.",
+    "groups": {
+      "deals": "🎮 Deals & Gratis-Spiele",
+      "moderation": "🛡️ Moderation",
+      "protection": "🍯 Schutz",
+      "community": "🏆 Community",
+      "socials": "📣 Social Media",
+      "server": "⚙️ Server-Management",
+      "info": "ℹ️ Info",
+      "other": "➕ Weitere"
+    },
+    "moreTitle": "💬 Feedback & Support",
+    "feedback": "Ideen oder Probleme? Sag es uns mit {command}.",
+    "support": "Brauchst du Hilfe? Komm auf den Support-Server (Knopf unten).",
+    "supportButton": "Support-Server",
+    "contact": "Du kannst dem Entwickler auch direkt schreiben: {owner}"
+  },
+  "info": {
+    "pong": "🏓 Pong! Gateway: {ms} ms",
+    "user": {
+      "created": "Account erstellt",
+      "joined": "Beigetreten",
+      "roles": "Rollen ({count})",
+      "timeoutUntil": "🔇 Timeout bis"
+    },
+    "server": {
+      "owner": "Eigentümer",
+      "created": "Erstellt",
+      "members": "Mitglieder",
+      "channels": "Kanäle",
+      "channelCounts": "{text} Text · {voice} Sprache",
+      "roles": "Rollen",
+      "boosts": "{count} (Stufe {tier})"
+    }
+  },
+  "commands": {
+    "help": {
+      "name": "hilfe",
+      "description": "Zeigt alle Befehle des XXlcoll Bots"
+    },
+    "ping": {
+      "name": "ping",
+      "description": "Antwortzeit des Bots"
+    },
+    "userinfo": {
+      "name": "userinfo",
+      "description": "Infos zu einem Mitglied",
+      "options": {
+        "member": {
+          "name": "mitglied",
+          "description": "Standard: du"
+        }
+      }
+    },
+    "serverinfo": {
+      "name": "serverinfo",
+      "description": "Infos zum Server"
+    },
+    "avatar": {
+      "name": "avatar",
+      "description": "Zeigt den Avatar eines Nutzers",
+      "options": {
+        "user": {
+          "name": "nutzer",
+          "description": "Standard: du"
+        }
+      }
+    }
+  }
+}

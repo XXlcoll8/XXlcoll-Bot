@@ -1,0 +1,147 @@
+{
+  "feedback": {
+    "tooShort": "Please write at least 10 characters.",
+    "limitUser": "You've already sent 3 messages this hour. Please try again later.",
+    "limitTotal": "Too much feedback right now. Please try again in a while.",
+    "failed": "Your feedback couldn't be delivered. Please try again later.",
+    "sent": "Thanks! Your feedback was sent to the developer.",
+    "sentId": "Request **#{id}** – you'll get the answer by DM and in the dashboard under **Feedback & questions**.",
+    "directDm": "You can also message the developer directly: {owner}",
+    "support": "Questions or ideas? Join the support server: {url}",
+    "supportButton": "Support server",
+    "types": {
+      "feedback": "Feedback",
+      "question": "Question",
+      "bug": "Bug report"
+    },
+    "statuses": {
+      "open": "Open",
+      "answered": "Answered",
+      "closed": "Done"
+    },
+    "dm": {
+      "titles": {
+        "feedback": "💬 New feedback #{id}",
+        "question": "❓ New question #{id}",
+        "bug": "🐞 New bug report #{id}"
+      },
+      "followUpTitle": "↩️ New message in request #{id}",
+      "server": "Server",
+      "user": "From",
+      "language": "Language",
+      "type": "Type",
+      "source": "Source",
+      "sources": {
+        "command": "Command",
+        "dashboard": "Dashboard"
+      },
+      "request": "Request",
+      "status": "Status",
+      "lastReply": "Your last answer",
+      "noServer": "Direct message"
+    },
+    "owner": {
+      "reply": "Reply",
+      "close": "Done",
+      "reopen": "Reopen",
+      "modalTitle": "Answer to #{id}",
+      "modalLabel": "Your answer",
+      "onlyDm": "Please use this in your DM with the bot.",
+      "notFound": "Request #{id} doesn't exist anymore.",
+      "replySent": "Answer to request #{id} sent to {user}.",
+      "replyNoDm": "Answer to request #{id} saved, but the DM to {user} failed (DMs closed). They can see it in the dashboard under \"My requests\".",
+      "errors": {
+        "notFound": "Request #{id} doesn't exist anymore.",
+        "empty": "The answer is empty.",
+        "tooLong": "The answer can have at most {max} characters."
+      }
+    },
+    "user": {
+      "replyTitle": "💬 Answer to your request #{id}",
+      "yourMessage": "Your message",
+      "footer": "Use the button to reply – you can also see the conversation in the dashboard.",
+      "replyButton": "Reply",
+      "modalTitle": "Reply to request #{id}",
+      "modalLabel": "Your message",
+      "notOwner": "Only the bot developer can use this.",
+      "notYours": "This button isn't for you.",
+      "followUpSent": "Sent! Your message was added to request #{id}.",
+      "errors": {
+        "notYours": "This button isn't for you.",
+        "tooShort": "Please write a bit more.",
+        "tooLong": "Your message can have at most {max} characters."
+      }
+    }
+  },
+  "api": {
+    "feedback": {
+      "keyOnly": "Sending a request needs a Discord login (with the owner key there's no Discord account to answer).",
+      "badType": "Unknown type.",
+      "tooShort": "Please write at least 10 characters.",
+      "tooLong": "At most {max} characters.",
+      "badGuild": "Pick one of your servers or none.",
+      "notOwner": "Only the bot owner can open the inbox.",
+      "notFound": "Request not found.",
+      "limitUser": "You've already sent 3 messages this hour. Please try again later.",
+      "limitTotal": "Too much feedback right now. Please try again in a while.",
+      "badStatus": "Unknown status.",
+      "empty": "The answer is empty."
+    }
+  },
+  "dashboard": {
+    "fb": {
+      "views": {
+        "feedback": { "label": "Feedback & questions", "desc": "Ask the developer or report a bug" },
+        "inbox": { "label": "Feedback inbox", "desc": "All requests to the bot owner" }
+      },
+      "lead": "Send feedback, a question or a bug report to the developer of XXlcoll Bot. You'll get the answer by DM from the bot and here under \"My requests\".",
+      "contactTitle": "Message the developer directly",
+      "contactText": "You can also write to {name} directly on Discord.",
+      "contactButton": "Message on Discord",
+      "contactUnknown": "The developer's account couldn't be loaded right now – please use the form.",
+      "newTitle": "New request",
+      "type": "Type",
+      "types": {
+        "feedback": "Feedback",
+        "question": "Question",
+        "bug": "Bug report"
+      },
+      "server": "Server (optional)",
+      "noServer": "No specific server",
+      "text": "Your message",
+      "textPh": "What's on your mind?",
+      "textHint": "10–1500 characters. Turn on DMs from the bot so the answer can reach you.",
+      "send": "Send",
+      "sent": "Sent! Request #{id}",
+      "tooShort": "Please write at least 10 characters.",
+      "keyOnly": "With the owner key there's no Discord account – log in with Discord to send a request.",
+      "mineTitle": "My requests",
+      "none": "You haven't sent anything yet.",
+      "status": {
+        "open": "Open",
+        "answered": "Answered",
+        "closed": "Done"
+      },
+      "source": {
+        "command": "Command",
+        "dashboard": "Dashboard"
+      },
+      "you": "You",
+      "dev": "Developer",
+      "user": "User",
+      "notDelivered": "not delivered by DM",
+      "request": "Request #{id}",
+      "filterAll": "All",
+      "listTitle": "Requests ({count})",
+      "inboxNone": "No requests here.",
+      "replyPh": "Your answer…",
+      "sendReply": "Send answer",
+      "close": "Mark done",
+      "reopen": "Reopen",
+      "replied": "Answer sent.",
+      "repliedNoDm": "Answer saved – the DM failed (DMs closed). The user sees it in the dashboard.",
+      "closed": "Marked as done.",
+      "reopened": "Reopened."
+    }
+  }
+}

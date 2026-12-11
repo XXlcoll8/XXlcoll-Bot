@@ -1,0 +1,222 @@
+{
+  "sectools": {
+    "notYours": "These buttons belong to someone else.",
+    "backup": {
+      "needAdmin": "Only the server owner or members with **Administrator** can restore or delete backups.",
+      "planTitle": "♻️ Restore backup – preview",
+      "planIntro": "Backup from {date}. This is what would change:",
+      "neverDelete": "-# Nothing is ever deleted: only missing roles and channels are recreated, permissions are reset only for roles below the bot.",
+      "rolesCreate": "Create missing roles ({count})",
+      "rolesUpdate": "Reset role permissions ({count})",
+      "channelsCreate": "Create missing channels ({count})",
+      "overwrites": "Reset channel permissions ({count})",
+      "settings": "Server settings ({count})",
+      "setting": {
+        "name": "Server name",
+        "verificationLevel": "Verification level",
+        "defaultMessageNotifications": "Default notifications",
+        "explicitContentFilter": "Explicit content filter",
+        "afkTimeout": "AFK timeout",
+        "afkChannel": "AFK channel",
+        "systemChannel": "System channel",
+        "rulesChannel": "Rules channel"
+      },
+      "skipped": "Skipped ({count})",
+      "skip": {
+        "botPerms": "the bot lacks the permission",
+        "managed": "managed by an integration",
+        "above": "role is above the bot"
+      },
+      "botMissing": "The bot is missing",
+      "configTitle": "Bot settings",
+      "configChoice": "Can be restored as well – choose the second button.",
+      "configNone": "Not included in this backup.",
+      "btnRestore": "Restore server",
+      "btnRestoreConfig": "Restore server + bot settings",
+      "btnCancel": "Cancel",
+      "cancelled": "Cancelled – nothing was changed.",
+      "running": "A restore is already running on this server.",
+      "progress": "⏳ Restoring… {done}/{total} steps",
+      "doneTitle": "✅ Backup restored",
+      "doneRoles": "Roles: {created} created, {updated} permissions reset",
+      "doneChannels": "Channels: {created} created, {overwrites} permission overwrites reset",
+      "doneSettings": "Server settings changed: {count}",
+      "doneConfig": "Bot settings restored.",
+      "doneNoConfig": "Bot settings unchanged.",
+      "doneFailed": "Failed steps ({count})",
+      "err": {
+        "forbidden": "You are not allowed to restore backups.",
+        "running": "A restore is already running on this server.",
+        "notFound": "Backup not found."
+      },
+      "notFound": "Backup not found. See /backup list.",
+      "logRestored": "♻️ Backup restored",
+      "logId": "Backup",
+      "logResult": "Result",
+      "auto": "automatic",
+      "cooldown": "Please wait {seconds} s before creating another backup.",
+      "created": "Backup `{id}` created: {roles} roles, {channels} channels, {categories} categories.",
+      "listTitle": "🗄️ Backups",
+      "listEmpty": "No backups yet. Create one with /backup create.",
+      "countsShort": "{roles} roles, {channels} channels",
+      "listFooter": "Automatic: {auto} · keeps the newest {keep}",
+      "autoMode": {
+        "off": "off",
+        "daily": "daily",
+        "weekly": "weekly"
+      },
+      "infoTitle": "🗄️ Backup {id}",
+      "infoRoles": "Roles ({count})",
+      "infoChannels": "Channels ({channels}) and categories ({categories})",
+      "infoOverwrites": "Permission overwrites",
+      "infoServer": "Server name",
+      "infoConfigYes": "Included (restore separately).",
+      "deleted": "Backup `{id}` deleted."
+    },
+    "check": {
+      "title": "🛡️ Security check: {score}/100",
+      "intro": "{count} things could be better. Buttons fix what the bot can safely change for you.",
+      "allGood": "Everything looks good.",
+      "okTitle": "In good shape ({count})",
+      "never": "never",
+      "cooldown": "Please wait {seconds} s before running the check again.",
+      "unknownFix": "This cannot be fixed automatically.",
+      "needPerms": "You need these permissions yourself: {perms}",
+      "botNeeds": "The bot is missing: {perms}",
+      "nothingToDo": "Already fixed – nothing to do.",
+      "fixFailed": "Could not apply the fix: {error}",
+      "fixed": {
+        "everyone-perms": "Removed from @everyone: {perms}",
+        "everyone-channels": "Channel permissions of @everyone fixed in {count} channels ({skipped} skipped).",
+        "verification": "Verification level raised to Medium.",
+        "explicit-filter": "Explicit content filter now scans media from all members.",
+        "backups": "Backup `{id}` created.",
+        "automod": "Automod enabled."
+      },
+      "verificationLevels": {
+        "0": "None",
+        "1": "Low",
+        "2": "Medium",
+        "3": "High",
+        "4": "Highest"
+      },
+      "items": {
+        "everyone-perms": {
+          "title": "@everyone permissions",
+          "ok": "@everyone has no dangerous permissions.",
+          "warn": "@everyone can use: {perms}. Anyone can ping the whole server.",
+          "danger": "@everyone has dangerous permissions: {perms}. Every member – including new accounts – can use them.",
+          "fix": "Remove from @everyone"
+        },
+        "everyone-channels": {
+          "title": "@everyone in channel permissions",
+          "ok": "No channel gives @everyone management permissions.",
+          "danger": "{count} channels give @everyone management or mention permissions: {channels}",
+          "fix": "Fix channel permissions"
+        },
+        "admin-roles": {
+          "title": "Administrator roles",
+          "ok": "{count} roles with Administrator: {roles}",
+          "warn": "{count} roles have Administrator: {roles}. Fewer admin roles mean fewer accounts that can wreck the server."
+        },
+        "admin-bots": {
+          "title": "Bots with Administrator",
+          "ok": "No other bot has Administrator.",
+          "warn": "{count} bot roles have Administrator: {roles}. A compromised bot could then do anything."
+        },
+        "bot-position": {
+          "title": "Position of the bot role",
+          "ok": "The bot role is above all regular roles.",
+          "warn": "{count} regular roles are above the bot: {roles}. The bot cannot moderate members with these roles – move its role up."
+        },
+        "bot-perms": {
+          "title": "Bot permissions",
+          "ok": "The bot has all permissions it needs.",
+          "warn": "The bot is missing: {perms}"
+        },
+        "verification": {
+          "title": "Verification level",
+          "ok": "Verification level: {level}.",
+          "warn": "Verification level is only {level}. Medium (account older than 5 minutes) stops many throwaway accounts.",
+          "danger": "No verification ({level}): brand-new accounts without a verified email can post immediately.",
+          "fix": "Raise to Medium"
+        },
+        "explicit-filter": {
+          "title": "Explicit content filter",
+          "ok": "Discord scans media for explicit content.",
+          "warn": "The explicit content filter is off.",
+          "fix": "Turn on for all members"
+        },
+        "mfa": {
+          "title": "2FA for moderation",
+          "ok": "Moderators need two-factor authentication.",
+          "warn": "Moderators do not need 2FA. Only the owner can turn this on: Server Settings → Safety Setup → Require 2FA for moderator actions."
+        },
+        "honeypot": {
+          "title": "Honeypot",
+          "ok": "The honeypot catches spam bots.",
+          "warn": "No honeypot channel. Set one up with /honeypot create – it catches hacked accounts that post everywhere."
+        },
+        "automod": {
+          "title": "Automod",
+          "ok": "Automod is on.",
+          "warn": "Automod is off – scam links and mass mentions are not filtered.",
+          "fix": "Enable automod"
+        },
+        "antinuke": {
+          "title": "Anti-Nuke",
+          "ok": "Anti-Nuke watches for mass deletions and bans.",
+          "warn": "Anti-Nuke is off. Turn it on in the dashboard so mass deletions and bans are stopped."
+        },
+        "backups": {
+          "title": "Backups",
+          "ok": "Last backup: {date}.",
+          "warn": "No backup in the last 14 days (last: {date}).",
+          "fix": "Create backup now"
+        },
+        "modlog": {
+          "title": "Moderation log",
+          "ok": "Moderation actions are logged in {channel}.",
+          "warn": "No moderation log channel. Set one with /setup log."
+        },
+        "links": {
+          "title": "Links for everyone",
+          "ok": "Everyone can post links in {open} of {total} text channels.",
+          "warn": "Everyone can post links and embeds in {open} of {total} text channels while the scam filter is off."
+        },
+        "webhooks": {
+          "title": "Webhooks",
+          "ok": "{count} webhooks on this server.",
+          "warn": "{count} webhooks on this server. Remove the ones you no longer use – anyone with the URL can post.",
+          "noPerm": "Not checked: the bot is missing Manage Webhooks."
+        }
+      }
+    },
+    "invites": {
+      "logTitle": "📥 Member joined",
+      "logJoined": "{user} ({name}) joined.",
+      "invitedBy": "Invited by",
+      "code": "Invite",
+      "inviterTotal": "Their invites",
+      "countsShort": "{total} ({joins} joins, {left} left, {fake} fake)",
+      "counts": "**{total}** invites\n{joins} joins · {left} left · {fake} fake",
+      "unknownInviter": "unknown (invite `{code}`)",
+      "vanity": "Vanity URL",
+      "unknown": "unknown",
+      "noPerm": "unknown – the bot needs **Manage Server** to see invites",
+      "noPermNote": "The bot needs Manage Server to track invites.",
+      "accountAge": "Account created",
+      "fakeTitle": "⚠️ New account",
+      "fakeText": "younger than {days} days – counts as fake",
+      "userTitle": "📨 Invites of {name}",
+      "boardTitle": "🏆 Top inviters",
+      "boardEmpty": "No tracked invites yet.",
+      "whoNone": "No join of {user} was recorded.",
+      "whoBy": "{user} was invited by {inviter} (invite `{code}`, {date}).",
+      "whoVanity": "{user} joined via the vanity URL ({date}).",
+      "whoUnknown": "{user} joined {date}, but the invite is unknown.",
+      "whoFake": "⚠️ Counted as fake (new account).",
+      "whoLeft": "Has left the server since."
+    }
+  }
+}

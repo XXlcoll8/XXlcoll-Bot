@@ -1,0 +1,179 @@
+{
+  "commands": {
+    "case": {
+      "name": "fall",
+      "description": "Zeigt oder bearbeitet einen Moderationsfall",
+      "options": {
+        "show": { "name": "anzeigen", "description": "Zeigt einen Fall", "options": { "id": { "name": "nummer", "description": "Fallnummer" } } },
+        "reason": { "name": "grund", "description": "Ändert den Grund eines Falls (auch im Log)", "options": {
+          "id": { "name": "nummer", "description": "Fallnummer" },
+          "reason": { "name": "grund", "description": "Neuer Grund" } } },
+        "delete": { "name": "loeschen", "description": "Löscht einen Fall (nur Administratoren)", "options": { "id": { "name": "nummer", "description": "Fallnummer" } } }
+      }
+    },
+    "history": {
+      "name": "verlauf",
+      "description": "Zeigt alle Fälle und Verwarnungen eines Mitglieds",
+      "options": { "member": { "name": "mitglied", "description": "Wer?" } }
+    },
+    "modmail": {
+      "name": "modmail",
+      "description": "Modmail-Werkzeuge für das Team",
+      "options": {
+        "close": { "name": "schliessen", "description": "Schließt dieses Modmail-Gespräch und benachrichtigt den Nutzer", "options": {
+          "reason": { "name": "grund", "description": "Grund (geht an den Nutzer)" } } },
+        "note": { "name": "notiz", "description": "Fügt eine interne Notiz hinzu (geht nicht an den Nutzer)", "options": {
+          "text": { "name": "text", "description": "Notiz" } } },
+        "block": { "name": "sperren", "description": "Sperrt einen Nutzer für Modmail auf diesem Server", "options": {
+          "user": { "name": "nutzer", "description": "Wer?" },
+          "reason": { "name": "grund", "description": "Grund (intern)" } } },
+        "unblock": { "name": "entsperren", "description": "Gibt Modmail für einen Nutzer wieder frei", "options": {
+          "user": { "name": "nutzer", "description": "Wer?" } } }
+      }
+    }
+  },
+  "cases": {
+    "prefix": "Fall #{id}",
+    "inReply": " · Fall #{id}",
+    "notFound": "Es gibt keinen Fall #{id} auf diesem Server.",
+    "types": {
+      "ban": "Bann",
+      "softban": "Softban",
+      "unban": "Entbannung",
+      "kick": "Kick",
+      "timeout": "Timeout",
+      "untimeout": "Timeout aufgehoben",
+      "warn": "Verwarnung",
+      "quarantine": "Quarantäne",
+      "automod": "Automod",
+      "honeypot": "Honeypot",
+      "antinuke": "Anti-Nuke",
+      "other": "Sonstiges"
+    },
+    "show": {
+      "title": "Fall #{id} · {type}",
+      "type": "Art",
+      "member": "Mitglied",
+      "moderator": "Moderator",
+      "date": "Datum",
+      "reason": "Grund",
+      "duration": "Dauer",
+      "edits": "Grund geändert",
+      "editsValue": { "one": "{count}-mal, zuletzt von {mod} {when}", "other": "{count}-mal, zuletzt von {mod} {when}" },
+      "log": "Log",
+      "logLink": "Zum Log-Eintrag"
+    },
+    "reason": {
+      "notAllowed": "Den Grund ändern nur der Moderator dieses Falls oder wer **Server verwalten** hat.",
+      "done": "Grund von Fall #{id} geändert.",
+      "logEdited": " Der Log-Eintrag wurde ebenfalls angepasst.",
+      "logNotEdited": " Der Log-Eintrag ließ sich nicht anpassen (gelöscht oder kein Zugriff)."
+    },
+    "delete": {
+      "needAdmin": "Fälle löschen dürfen nur Administratoren.",
+      "done": "Fall #{id} gelöscht.",
+      "logTitle": "🗑️ Fall #{id} gelöscht"
+    },
+    "history": {
+      "title": "Verlauf von {user}",
+      "none": "Keine Fälle oder Verwarnungen. 👍",
+      "warning": "Verwarnung",
+      "footer": "Seite {page}/{pages} · {count} Einträge",
+      "prev": "Zurück",
+      "next": "Weiter",
+      "needPerm": "Dafür brauchst du **Mitglieder im Timeout**."
+    }
+  },
+  "appeals": {
+    "button": "Einspruch",
+    "modal": {
+      "title": "Einspruch gegen Bann · {server}",
+      "label": "Warum solltest du entbannt werden?"
+    },
+    "fail": {
+      "unavailable": "Einsprüche sind für diesen Server gerade nicht möglich.",
+      "notYours": "Dieser Einspruch gehört nicht zu dir.",
+      "notBanned": "Du bist auf diesem Server nicht mehr gebannt.",
+      "already": "Gegen diesen Bann hast du schon Einspruch eingelegt.",
+      "cooldown": "Du kannst {when} wieder Einspruch einlegen.",
+      "channel": "Dein Einspruch konnte nicht zugestellt werden. Bitte versuch es später noch einmal."
+    },
+    "sent": "Dein Einspruch ging an das Team von **{server}**. Die Entscheidung bekommst du per DM.",
+    "post": {
+      "title": "📨 Einspruch gegen Bann · Fall #{id}",
+      "member": "Mitglied",
+      "bannedAt": "Gebannt",
+      "banReason": "Bann-Grund",
+      "accept": "Annehmen (entbannen)",
+      "deny": "Ablehnen",
+      "status": "Status",
+      "statusAccepted": "✅ Angenommen von {mod}",
+      "statusDenied": "❌ Abgelehnt von {mod}",
+      "decisionReason": "Begründung"
+    },
+    "needBan": "Über Einsprüche entscheiden darf nur, wer **Mitglieder bannen** hat.",
+    "botNeedsBan": "Ich konnte den Bann nicht aufheben – mir fehlt **Mitglieder bannen**.",
+    "closed": "Über diesen Einspruch wurde schon entschieden.",
+    "denyModal": {
+      "title": "Einspruch ablehnen",
+      "label": "Begründung (optional, geht an den Nutzer)"
+    },
+    "log": {
+      "accepted": "♻️ Entbannt (Einspruch angenommen)",
+      "acceptedReason": "Einspruch zu Fall #{id} angenommen"
+    },
+    "dm": {
+      "accepted": "✅ Dein Einspruch auf **{server}** wurde angenommen – du bist entbannt.",
+      "denied": "❌ Dein Einspruch auf **{server}** wurde abgelehnt.",
+      "deniedReason": "\nBegründung: {reason}"
+    },
+    "doneAccepted": "Einspruch angenommen – **{user}** ist entbannt.",
+    "doneAcceptedNotBanned": "Einspruch angenommen – **{user}** war nicht mehr gebannt.",
+    "doneDenied": "Einspruch abgelehnt.",
+    "dmFailed": " (Die DM an den Nutzer ging nicht durch.)"
+  },
+  "modmail": {
+    "defaults": {
+      "greeting": "📬 Danke für deine Nachricht! Das Team von **{server}** antwortet dir hier. Alles, was du mir schreibst, geht an das Team.",
+      "closeMessage": "📪 Dein Gespräch mit dem Team von **{server}** wurde geschlossen. Schreib jederzeit wieder, um ein neues zu beginnen."
+    },
+    "staff": "Team",
+    "attachments": "Anhänge",
+    "dm": {
+      "noServer": "📭 Keiner unserer gemeinsamen Server nutzt Modmail.",
+      "blocked": "Du kannst das Team von **{server}** nicht per Modmail erreichen.",
+      "blockedAll": "Du kannst kein Team per Modmail erreichen.",
+      "unavailable": "Modmail von **{server}** ist gerade nicht verfügbar. Bitte versuch es später noch einmal.",
+      "pick": "Du teilst mehrere Server mit Modmail. An welches Team möchtest du schreiben?",
+      "pickPlaceholder": "Server auswählen",
+      "picked": "📨 Deine Nachricht geht an das Team von **{server}**.",
+      "expired": "Diese Auswahl ist abgelaufen – bitte schick deine Nachricht noch einmal.",
+      "slowDown": "⏳ Etwas langsamer bitte – höchstens {max} Nachrichten in 10 Sekunden.",
+      "closedReason": "\nGrund: {reason}"
+    },
+    "thread": {
+      "title": "📬 Modmail: {user}",
+      "howto": "Antworte, indem du in diesen Thread schreibst. Nachrichten mit `!` am Anfang und `/modmail notiz` bleiben intern. Schließen mit `/modmail schliessen`.",
+      "user": "Nutzer",
+      "account": "Konto erstellt",
+      "joined": "Mitglied seit",
+      "notMember": "Nicht auf dem Server",
+      "dmFailed": "⚠️ Diese Nachricht kam nicht an – der Nutzer hat DMs geschlossen oder ist nicht erreichbar.",
+      "closed": "📪 Geschlossen von {mod}.",
+      "closedReason": "Grund: {reason}",
+      "note": "📝 Interne Notiz von {mod}"
+    },
+    "cmd": {
+      "notStaff": "Das darf nur das Modmail-Team (Team-Rollen oder **Nachrichten verwalten**).",
+      "notThread": "Nutze das in einem offenen Modmail-Thread.",
+      "closed": "Gespräch geschlossen, der Nutzer wurde benachrichtigt.",
+      "closedNoDm": "Gespräch geschlossen (die DM an den Nutzer ging nicht durch).",
+      "cantBlock": "Dich selbst oder Bots kannst du nicht sperren.",
+      "blockFull": "Die Sperrliste ist voll (1000 Nutzer).",
+      "blocked": "**{user}** kann Modmail auf diesem Server nicht mehr nutzen.",
+      "alreadyBlocked": "Dieser Nutzer ist schon gesperrt.",
+      "unblocked": "**{user}** kann Modmail wieder nutzen.",
+      "notBlocked": "Dieser Nutzer ist nicht gesperrt."
+    }
+  }
+}
