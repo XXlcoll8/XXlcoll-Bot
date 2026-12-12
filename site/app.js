@@ -3,7 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s);
 
   // Einladungslink (Application-ID und Rechte wie in src/invite.js)
-  const INVITE = 'https://discord.com/oauth2/authorize?client_id=1570358812039192576&permissions=1374792707318&scope=bot+applications.commands';
+  const INVITE = 'https://discord.com/oauth2/authorize?client_id=1570358812039192576&permissions=1409707142390&scope=bot+applications.commands';
   document.querySelectorAll('[data-invite]').forEach(a => { a.href = INVITE; a.target = '_blank'; a.rel = 'noopener'; });
 
   // Vergleichsregler: Ziehen verschiebt die Trennlinie, senkrechtes Wischen scrollt weiter (touch-action: pan-y)
